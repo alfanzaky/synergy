@@ -5,7 +5,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useFormatter } from '@/Composables/useFormatter';
 import { useToast } from '@/Composables/useToast';
-import { Wallet, Copy, Plus } from 'lucide-vue-next';
+import { Wallet, Copy } from 'lucide-vue-next';
 import AddPortfolioModal from '@/Components/Domain/Portfolio/AddPortfolioModal.vue';
 
 const props = defineProps({
@@ -169,18 +169,6 @@ onUnmounted(() => {
                     </Link>
                 </div>
             </div>
-
-            <!-- Add Portfolio Card -->
-            <button 
-                @click="openAddPortfolioModal"
-                class="group rounded-3xl border-2 border-dashed border-gray-200 dark:border-slate-800 p-8 flex flex-col items-center justify-center text-center hover:border-indigo-300 dark:hover:border-indigo-500/30 hover:bg-indigo-50/10 dark:hover:bg-indigo-900/10 transition-colors"
-            >
-                <div class="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-slate-800 flex items-center justify-center text-gray-300 dark:text-slate-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors mb-4">
-                    <Plus class="w-7 h-7" />
-                </div>
-                <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Add Portfolio</h4>
-                <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest opacity-60">Connect New Broker</p>
-            </button>
         </div>
 
         <AddPortfolioModal :show="showAddPortfolioModal" @close="closeAddPortfolioModal" />
