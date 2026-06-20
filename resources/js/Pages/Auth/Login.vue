@@ -5,8 +5,10 @@ import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
 import { useLoadingState } from '@/Composables/useLoadingState';
+import { useUiPreferences } from '@/Composables/useUiPreferences';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+import { onMounted } from 'vue';
 
 defineProps({
     canResetPassword: {
@@ -18,6 +20,11 @@ defineProps({
 });
 
 const { showLoading } = useLoadingState();
+const { initUiPreferences } = useUiPreferences();
+
+onMounted(() => {
+    initUiPreferences();
+});
 
 const form = useForm({
     email: '',
@@ -53,7 +60,7 @@ const submit = () => {
                 <TextInput
                     id="email"
                     type="email"
-                    class="block w-full mt-1 bg-slate-800/40 border-slate-700/50 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-indigo-500/20 rounded-xl transition-all duration-200"
+                    class="block w-full mt-1 bg-slate-800/40 border-slate-700/50 text-white placeholder-slate-600 focus:border-[var(--ut-accent-color)] focus:ring-[var(--ut-accent-soft)] rounded-xl transition-all duration-200"
                     v-model="form.email"
                     required
                     autofocus
@@ -70,7 +77,7 @@ const submit = () => {
                     <Link
                         v-if="canResetPassword"
                         :href="route('password.request')"
-                        class="text-[10px] font-black text-indigo-400 hover:text-indigo-300 uppercase tracking-tighter transition-colors"
+                        class="text-[10px] font-black text-[var(--ut-accent-color)] hover:opacity-80 uppercase tracking-tighter transition"
                     >
                         Lupa Password?
                     </Link>
@@ -79,7 +86,7 @@ const submit = () => {
                 <TextInput
                     id="password"
                     type="password"
-                    class="block w-full mt-1 bg-slate-800/40 border-slate-700/50 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-indigo-500/20 rounded-xl transition-all duration-200"
+                    class="block w-full mt-1 bg-slate-800/40 border-slate-700/50 text-white placeholder-slate-600 focus:border-[var(--ut-accent-color)] focus:ring-[var(--ut-accent-soft)] rounded-xl transition-all duration-200"
                     v-model="form.password"
                     required
                     autocomplete="current-password"
@@ -90,7 +97,7 @@ const submit = () => {
             </div>
 
             <div class="flex items-center ml-1">
-                <Checkbox name="remember" v-model:checked="form.remember" class="rounded-md border-slate-700 bg-slate-800 text-indigo-600 focus:ring-indigo-500/20" />
+                <Checkbox name="remember" v-model:checked="form.remember" class="rounded-md border-slate-700 bg-slate-800 text-[var(--ut-accent-color)] focus:ring-[var(--ut-accent-soft)]" />
                 <label for="remember" class="ml-3 text-sm font-bold text-slate-400 cursor-pointer select-none hover:text-slate-300 transition-colors italic">
                     Ingat saya di perangkat ini
                 </label>
@@ -99,7 +106,8 @@ const submit = () => {
             <div class="pt-4">
                 <PrimaryButton
                     variant="none"
-                    class="w-full py-4 bg-gradient-to-br from-indigo-600 to-violet-700 hover:from-indigo-500 hover:to-violet-600 border-none shadow-xl shadow-indigo-500/20 text-white font-black text-sm uppercase tracking-widest rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+                    class="w-full py-4 border-none bg-[var(--ut-accent-color)] text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
+                    style="box-shadow: 0 22px 45px -18px rgba(var(--ut-accent-rgb), 0.72);"
                     :loading="form.processing"
                 >
                     Sign In to Dashboard
@@ -112,7 +120,7 @@ const submit = () => {
                 Belum punya akun? 
                 <Link
                     :href="route('register')"
-                    class="ml-1 font-black text-indigo-400 hover:text-indigo-300 transition-colors uppercase text-xs tracking-tighter"
+                    class="ml-1 font-black text-[var(--ut-accent-color)] hover:opacity-80 transition uppercase text-xs tracking-tighter"
                 >
                     Daftar Gratis Sekarang
                 </Link>
