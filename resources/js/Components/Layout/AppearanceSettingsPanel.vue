@@ -3,17 +3,17 @@ import { onMounted, onUnmounted } from 'vue';
 import { X, RotateCcw } from 'lucide-vue-next';
 import { useUiPreferences } from '@/Composables/useUiPreferences';
 
-const { 
-  preferences, 
-  isAppearancePanelOpen, 
-  fontOptions, 
-  textScaleOptions, 
-  accentOptions, 
-  densityOptions, 
-  radiusOptions, 
-  setPreference, 
-  resetUiPreferences, 
-  closeAppearancePanel 
+const {
+  preferences,
+  isAppearancePanelOpen,
+  fontOptions,
+  textScaleOptions,
+  accentOptions,
+  densityOptions,
+  radiusOptions,
+  setPreference,
+  resetUiPreferences,
+  closeAppearancePanel
 } = useUiPreferences();
 
 const handleKeydown = (e) => {
@@ -32,7 +32,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- Backdrop -->
   <Transition
     enter-active-class="transition-opacity duration-300"
     enter-from-class="opacity-0"
@@ -41,14 +40,13 @@ onUnmounted(() => {
     leave-from-class="opacity-100"
     leave-to-class="opacity-0"
   >
-    <div 
-      v-if="isAppearancePanelOpen" 
-      class="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-[890]"
+    <div
+      v-if="isAppearancePanelOpen"
+      class="fixed inset-0 z-[890] bg-slate-900/20 backdrop-blur-sm"
       @click="closeAppearancePanel"
     ></div>
   </Transition>
 
-  <!-- Panel -->
   <Transition
     enter-active-class="transition-transform duration-300 ease-out"
     enter-from-class="translate-x-full"
@@ -57,154 +55,160 @@ onUnmounted(() => {
     leave-from-class="translate-x-0"
     leave-to-class="translate-x-full"
   >
-    <div 
+    <div
       v-if="isAppearancePanelOpen"
-      class="fixed inset-y-0 right-0 z-[900] w-full max-w-sm sm:max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
+      class="fixed inset-y-0 right-0 z-[900] flex w-full max-w-sm flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:max-w-md"
     >
-      <!-- Header -->
-      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5 dark:border-slate-800">
         <div>
           <h2 class="text-lg font-bold text-slate-900 dark:text-white">Appearance</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400">Customize how Synergy looks.</p>
         </div>
-        <button 
+        <button
+          type="button"
           @click="closeAppearancePanel"
-          class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          class="rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+          aria-label="Close appearance settings"
         >
-          <X class="w-5 h-5" />
+          <X class="h-5 w-5" />
         </button>
       </div>
 
-      <!-- Scrollable Content -->
-      <div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8">
-        
-        <!-- Font Family -->
-        <div class="space-y-3">
+      <div class="custom-scrollbar flex-1 space-y-8 overflow-y-auto p-6">
+        <section class="space-y-3">
           <label class="block text-sm font-semibold text-slate-900 dark:text-white">Font Family</label>
           <div class="grid grid-cols-2 gap-2">
             <button
               v-for="font in fontOptions"
               :key="font.value"
+              type="button"
               @click="setPreference('fontFamily', font.value)"
-              class="px-3 py-2 text-sm border rounded-lg transition-colors text-center font-medium"
-              :class="preferences.fontFamily === font.value 
-                ? 'border-[var(--ut-accent-color)] text-[var(--ut-accent-color)] bg-[var(--ut-accent-soft)]' 
-                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'"
+              class="rounded-lg border px-3 py-2 text-center text-sm font-medium transition-colors"
+              :class="preferences.fontFamily === font.value
+                ? 'border-[var(--ut-accent-color)] bg-[var(--ut-accent-soft)] text-[var(--ut-accent-color)]'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600'"
               :style="{ fontFamily: font.css }"
             >
               {{ font.label }}
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Text Size -->
-        <div class="space-y-3">
-          <label class="block text-sm font-semibold text-slate-900 dark:text-white">Text Size</label>
-          <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-900 dark:text-white">Font Size</label>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Adjust the whole interface scale.</p>
+            </div>
+            <span class="rounded-full bg-[var(--ut-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--ut-accent-color)]">
+              {{ textScaleOptions.find((size) => size.value === preferences.textScale)?.name || 'Small' }}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2">
             <button
               v-for="size in textScaleOptions"
               :key="size.value"
+              type="button"
               @click="setPreference('textScale', size.value)"
-              class="flex-1 py-1.5 text-sm font-medium rounded-md transition-all"
+              class="flex min-h-16 flex-col items-center justify-center rounded-xl border px-2 py-2 transition-all"
               :class="preferences.textScale === size.value
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'"
+                ? 'border-[var(--ut-accent-color)] bg-[var(--ut-accent-soft)] text-[var(--ut-accent-color)] shadow-sm'
+                : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-300'"
             >
-              {{ size.label }}
+              <span class="font-bold leading-none" :class="size.previewClass">Aa</span>
+              <span class="mt-1 text-[10px] font-semibold uppercase tracking-wide">{{ size.label }}</span>
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Accent Color -->
-        <div class="space-y-3">
+        <section class="space-y-3">
           <label class="block text-sm font-semibold text-slate-900 dark:text-white">Accent Color</label>
           <div class="flex flex-wrap gap-3">
             <button
               v-for="color in accentOptions"
               :key="color.value"
+              type="button"
               @click="setPreference('accentColor', color.value)"
-              class="w-8 h-8 rounded-full flex items-center justify-center transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+              class="flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
               :style="{ backgroundColor: color.hex, '--tw-ring-color': color.hex }"
               :class="{ 'ring-2 ring-offset-2 dark:ring-offset-slate-900': preferences.accentColor === color.value }"
               :title="color.label"
             >
-              <div v-if="preferences.accentColor === color.value" class="w-3 h-3 bg-white rounded-full"></div>
+              <span v-if="preferences.accentColor === color.value" class="h-3 w-3 rounded-full bg-white"></span>
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Density -->
-        <div class="space-y-3">
+        <section class="space-y-3">
           <label class="block text-sm font-semibold text-slate-900 dark:text-white">Interface Density</label>
-          <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
             <button
               v-for="density in densityOptions"
               :key="density.value"
+              type="button"
               @click="setPreference('density', density.value)"
-              class="flex-1 py-1.5 text-sm font-medium rounded-md transition-all"
+              class="flex-1 rounded-md py-1.5 text-sm font-medium transition-all"
               :class="preferences.density === density.value
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'"
+                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'"
             >
               {{ density.label }}
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Corners -->
-        <div class="space-y-3">
+        <section class="space-y-3">
           <label class="block text-sm font-semibold text-slate-900 dark:text-white">Corners</label>
-          <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
             <button
               v-for="radius in radiusOptions"
               :key="radius.value"
+              type="button"
               @click="setPreference('radius', radius.value)"
               class="flex-1 py-1.5 text-sm font-medium transition-all"
               :class="[
                 preferences.radius === radius.value
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300',
+                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300',
                 radius.value === 'sharp' ? 'rounded-sm' : radius.value === 'rounded' ? 'rounded-md' : 'rounded-xl'
               ]"
             >
               {{ radius.label }}
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Reduce Motion -->
-        <div class="flex items-center justify-between">
+        <section class="flex items-center justify-between gap-4">
           <div>
             <label class="block text-sm font-semibold text-slate-900 dark:text-white">Reduce Motion</label>
             <p class="text-xs text-slate-500 dark:text-slate-400">Minimize animations and transitions.</p>
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
             class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--ut-accent-color)] focus:ring-offset-2 dark:focus:ring-offset-slate-900"
             :class="preferences.reduceMotion ? 'bg-[var(--ut-accent-color)]' : 'bg-slate-200 dark:bg-slate-700'"
             @click="setPreference('reduceMotion', !preferences.reduceMotion)"
           >
             <span class="sr-only">Use setting</span>
-            <span 
+            <span
               class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
               :class="preferences.reduceMotion ? 'translate-x-5' : 'translate-x-0'"
             ></span>
           </button>
-        </div>
-
+        </section>
       </div>
 
-      <!-- Footer -->
-      <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between gap-3">
-        <button 
+      <div class="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900/50">
+        <button
+          type="button"
           @click="resetUiPreferences"
-          class="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors w-full"
+          class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
         >
-          <RotateCcw class="w-4 h-4" />
+          <RotateCcw class="h-4 w-4" />
           Reset to default
         </button>
       </div>
-
     </div>
   </Transition>
 </template>
