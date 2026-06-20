@@ -39,7 +39,7 @@ defineProps({
                 <!-- Text Loading State -->
                 <div class="mt-8 flex flex-col items-center">
                     <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-[0.3em] ml-[0.3em]">
-                        UltraTrader
+                        Synergy
                     </h3>
                     <div class="mt-3 flex gap-1.5">
                         <div class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce [animation-delay:-0.3s]"></div>

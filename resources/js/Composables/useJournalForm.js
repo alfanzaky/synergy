@@ -102,11 +102,14 @@ export function useJournalForm(props, options = {}) {
 
     const submit = () => {
         if (mode === 'edit' && entryData.value) {
-            form.post(route('journal.update', entryData.value.id));
+            form.post(route('journal.update', entryData.value.id), {
+                forceFormData: true,
+            });
             return;
         }
 
         form.post(route('journal.store'), {
+            forceFormData: true,
             onSuccess: () => {
                 resetForm();
             },
