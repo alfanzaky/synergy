@@ -4,7 +4,15 @@ import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
+import { useUiPreferences } from '@/Composables/useUiPreferences';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { onMounted } from 'vue';
+
+const { initUiPreferences } = useUiPreferences();
+
+onMounted(() => {
+    initUiPreferences();
+});
 
 const form = useForm({
     name: '',
