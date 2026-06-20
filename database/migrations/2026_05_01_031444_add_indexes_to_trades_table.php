@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('trades', function (Blueprint $table) {
+            $table->index('closed_at');
+            $table->index(['user_id', 'status', 'closed_at'], 'trades_user_status_closed_at_idx');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('trades', function (Blueprint $table) {
+            $table->dropIndex(['closed_at']);
+            $table->dropIndex('trades_user_status_closed_at_idx');
+        });
+    }
+};

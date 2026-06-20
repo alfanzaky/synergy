@@ -1,0 +1,20 @@
+{
+    "agents": [
+        "gemini"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "sail": false,
+    "skills": [
+        "laravel-best-practices",
+        "mcp-development",
+        "inertia-vue-development",
+        "echo-development",
+        "tailwindcss-development",
+        "frontend-design",
+        "mt5-realtime-sync",
+        "trading-journal-management"
+    ]
+}
