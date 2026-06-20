@@ -18,6 +18,23 @@ use Inertia\Response;
 
 class JournalController extends Controller
 {
+    private const REVIEW_TRADE_COLUMNS = [
+        'id',
+        'symbol',
+        'status',
+        'type',
+        'volume',
+        'entry_price',
+        'exit_price',
+        'sl',
+        'tp',
+        'profit_loss',
+        'swap',
+        'commission',
+        'opened_at',
+        'closed_at',
+    ];
+
     /**
      * Display a listing of the resource.
      */
@@ -63,32 +80,13 @@ class JournalController extends Controller
     {
         $user = $request->user();
         $selectedTradeId = $request->filled('trade_id') ? (int) $request->input('trade_id') : null;
+        $trades = $this->reviewTradesForUser($user, $selectedTradeId);
 
         return Inertia::render('Journal/Create', [
-            'trades' => $user->trades()
-                ->select(
-                    'id',
-                    'symbol',
-                    'status',
-                    'type',
-                    'volume',
-                    'entry_price',
-                    'exit_price',
-                    'sl',
-                    'tp',
-                    'profit_loss',
-                    'swap',
-                    'commission',
-                    'opened_at',
-                    'closed_at'
-                )
-                ->closed()
-                ->orderBy('opened_at', 'desc')
-                ->limit(50)
-                ->get(),
+            'trades' => $trades,
             'defaults' => [
                 'type' => $selectedTradeId ? 'trade_review' : $request->input('type', 'trade_review'),
-                'trade_id' => $selectedTradeId && $user->trades()->closed()->whereKey($selectedTradeId)->exists()
+                'trade_id' => $selectedTradeId && $trades->contains('id', $selectedTradeId)
                     ? $selectedTradeId
                     : null,
             ],
@@ -120,33 +118,7 @@ class JournalController extends Controller
 
         return Inertia::render('Journal/Edit', [
             'entry' => new JournalEntryResource($journal),
-            'trades' => $user->trades()
-                ->select(
-                    'id',
-                    'symbol',
-                    'status',
-                    'type',
-                    'volume',
-                    'entry_price',
-                    'exit_price',
-                    'sl',
-                    'tp',
-                    'profit_loss',
-                    'swap',
-                    'commission',
-                    'opened_at',
-                    'closed_at'
-                )
-                ->where(function ($query) use ($journal) {
-                    $query->where('status', 'closed');
-
-                    if ($journal->trade_id) {
-                        $query->orWhere('id', $journal->trade_id);
-                    }
-                })
-                ->orderBy('opened_at', 'desc')
-                ->limit(50)
-                ->get(),
+            'trades' => $this->reviewTradesForUser($user, $journal->trade_id, includeSelectedRegardlessOfStatus: true),
         ]);
     }
 
@@ -181,5 +153,36 @@ class JournalController extends Controller
 
         return redirect()->route('journal.index')
             ->with('success', 'Journal entry deleted successfully.');
+    }
+
+    private function reviewTradesForUser($user, ?int $selectedTradeId = null, bool $includeSelectedRegardlessOfStatus = false)
+    {
+        $selectedTrade = null;
+
+        if ($selectedTradeId) {
+            $selectedTradeQuery = $user->trades()
+                ->select(self::REVIEW_TRADE_COLUMNS)
+                ->whereKey($selectedTradeId);
+
+            if (! $includeSelectedRegardlessOfStatus) {
+                $selectedTradeQuery->closed();
+            }
+
+            $selectedTrade = $selectedTradeQuery->first();
+        }
+
+        $trades = $user->trades()
+            ->select(self::REVIEW_TRADE_COLUMNS)
+            ->closed()
+            ->when($selectedTrade, fn ($query) => $query->where('id', '!=', $selectedTrade->id))
+            ->orderBy('opened_at', 'desc')
+            ->limit($selectedTrade ? 49 : 50)
+            ->get();
+
+        if ($selectedTrade) {
+            $trades->prepend($selectedTrade);
+        }
+
+        return $trades;
     }
 }
