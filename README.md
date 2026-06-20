@@ -1,58 +1,50 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Synergy
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Synergy adalah aplikasi *trading journal* dan *portfolio management* premium yang dikembangkan menggunakan arsitektur aplikasi berbasis web modern. Sistem ini dirancang untuk memfasilitasi para *trader* dalam melacak performa historis, merencanakan eksekusi perdagangan, dan memantau pergerakan pasar secara presisi dan seketika (*real-time*).
 
-## About Laravel
+## Teknologi Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sistem Synergy dibangun di atas landasan teknologi modern untuk memastikan stabilitas, kecepatan, dan skalabilitas yang tinggi:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+*   **Backend:** Laravel 13 (Berbasis PHP 8.3)
+*   **Frontend:** Vue 3 terintegrasi dengan Inertia.js 2.0
+*   **Styling:** Tailwind CSS 4.0
+*   **Sistem Basis Data:** MySQL
+*   **Komunikasi Real-time:** Polling teroptimasi melalui Backend Proxy (OKX & Yahoo Finance)
+*   **Visualisasi Data:** TradingView Lightweight Charts & ApexCharts
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Unggulan
 
-## Learning Laravel
+Aplikasi Synergy menyediakan berbagai fitur analitik dan manajemen tingkat lanjut, meliputi:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1.  **Sinkronisasi Real-time dengan MetaTrader 5**
+    Terdapat integrasi langsung dengan MetaTrader 5 melalui *Expert Advisor* (EA) UltraSync. Transaksi, margin, dan ekuitas terekam secara otomatis tanpa memerlukan penyegaran halaman.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2.  **Sistem Pemantauan Harga Tingkat Lanjut**
+    Arsitektur penarikan harga (*price feed*) didesain tangguh menggunakan sistem *multi-provider fallback*. Aplikasi secara otomatis beralih antar penyedia data (seperti OKX, CoinGecko, Yahoo Finance, dan ExchangeRate-Host) untuk menjamin ketersediaan data secara berkesinambungan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+3.  **Analisis Performa Terstruktur**
+    Platform ini mengalkulasi probabilitas keberhasilan secara matematis. Parameter analitik utama meliputi *Winrate*, *Risk-to-Reward Ratio (RR) Rata-rata*, hingga *Profit Factor*, disajikan dalam laporan komprehensif.
 
-## Agentic Development
+4.  **Jurnal Perdagangan Presisi**
+    Modul jurnal memungkinkan dokumentasi rencana perdagangan yang terintegrasi dengan peninjauan kondisi psikologis pengguna, lengkap dengan kemampuan pelampiran tangkapan layar untuk kebutuhan evaluasi menyeluruh.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Struktur dan Arsitektur Aplikasi
 
-```bash
-composer require laravel/boost --dev
+Synergy mengadopsi struktur direktori yang modular dan terkelola dengan baik:
 
-php artisan boost:install
-```
+*   `app/Services`: Komponen yang bertanggung jawab atas logika integrasi dengan berbagai antarmuka pemrograman aplikasi (API) eksternal.
+*   `resources/js/Composables`: Penyimpanan pustaka fungsi *state management* pada sisi klien (*frontend*) yang dapat digunakan ulang.
+*   `resources/js/Pages`: Komponen antarmuka pengguna berbasis Inertia untuk setiap halaman spesifik (misalnya, Dasbor, Riwayat Transaksi, Jurnal).
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Panduan Pengembang
 
-## Contributing
+Bagi tim teknis dan pengembang yang akan melakukan kontribusi atau konfigurasi lebih lanjut pada repositori Synergy, sangat disarankan untuk merujuk pada dokumen-dokumen teknis berikut yang tersedia pada direktori `docs/`:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+*   **Persiapan Lingkungan Lokal:** Baca panduan instalasi di `docs/GETTING_STARTED.md`.
+*   **Pedoman Pengembangan:** Ikuti standar penulisan kode di `docs/DEVELOPMENT_GUIDELINES.md`.
+*   **Arsitektur Terperinci:** Pelajari alur data selengkapnya di `docs/ARCHITECTURE.md`.
+*   **Rencana Pembaruan (Roadmap):** Lihat fokus pengembangan mendatang pada `docs/ROADMAP.md`.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+*Dokumen ini dikelola secara internal untuk keperluan tim pengembang Synergy.*
