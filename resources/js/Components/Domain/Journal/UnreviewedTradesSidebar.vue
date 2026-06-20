@@ -52,6 +52,23 @@ const buildPageHref = (page) => {
     return url.toString();
 };
 
+const formatVolume = (volume) => {
+    if (volume === null || volume === undefined || volume === '') {
+        return '—';
+    }
+
+    const num = Number(volume);
+
+    if (Number.isNaN(num)) {
+        return volume;
+    }
+
+    return new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    }).format(num);
+};
+
 const formatPnl = (pnl) => {
     if (pnl === null || pnl === undefined) return '—';
 
@@ -119,7 +136,7 @@ const pnlClass = (pnl) => {
                                     {{ trade.type }}
                                 </span>
                                 <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">
-                                    {{ trade.volume }} Lots
+                                    {{ formatVolume(trade.volume) }} Lots
                                 </span>
                             </div>
                             <p class="mt-1 text-xs font-medium text-slate-400 dark:text-slate-500">
@@ -167,14 +184,14 @@ const pnlClass = (pnl) => {
                         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Previous pending review page"
                     >
-                        ‹
+                        &lt;
                     </Link>
                     <span
                         v-else
                         class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
-                        ‹
+                        &lt;
                     </span>
 
                     <span class="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-indigo-600 px-2.5 font-black text-white shadow-sm">
@@ -189,14 +206,14 @@ const pnlClass = (pnl) => {
                         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Next pending review page"
                     >
-                        ›
+                        &gt;
                     </Link>
                     <span
                         v-else
                         class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
-                        ›
+                        &gt;
                     </span>
                 </div>
             </div>
