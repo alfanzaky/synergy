@@ -181,17 +181,17 @@ const pnlClass = (pnl) => {
                         :href="buildPageHref(currentPage - 1)"
                         preserve-scroll
                         preserve-state
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                        class="inline-flex h-8 min-w-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-2 font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Previous pending review page"
                     >
-                        Back
+                        Prev
                     </Link>
                     <span
                         v-else
-                        class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
+                        class="inline-flex h-8 min-w-12 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-2 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
-                        Back
+                        Prev
                     </span>
 
                     <span class="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-indigo-600 px-2.5 font-black text-white shadow-sm">
@@ -203,14 +203,14 @@ const pnlClass = (pnl) => {
                         :href="buildPageHref(currentPage + 1)"
                         preserve-scroll
                         preserve-state
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                        class="inline-flex h-8 min-w-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-2 font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Next pending review page"
                     >
                         Next
                     </Link>
                     <span
                         v-else
-                        class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
+                        class="inline-flex h-8 min-w-12 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-2 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
                         Next
