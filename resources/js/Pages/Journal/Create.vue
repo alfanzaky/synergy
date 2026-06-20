@@ -309,7 +309,7 @@ onMounted(() => {
             <form
                 @submit.prevent="submit"
                 class="grid min-h-[calc(100vh-14rem)] grid-cols-1 gap-4"
-                :class="form.type === 'trade_review' ? '2xl:grid-cols-[minmax(0,1fr)_300px]' : '2xl:grid-cols-1'"
+                :class="form.type === 'trade_review' ? '2xl:grid-cols-[minmax(0,1fr)_280px]' : '2xl:grid-cols-1'"
             >
                 <section class="flex min-h-[calc(100vh-14rem)] flex-col overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                     <div class="border-b border-gray-100 bg-gray-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/40">
@@ -343,46 +343,45 @@ onMounted(() => {
                         </div>
                     </div>
 
-                    <div class="grid flex-1 grid-cols-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_410px]">
-                        <div class="min-w-0 space-y-3">
+                    <div class="grid flex-1 grid-cols-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_380px]">
+                        <div class="min-w-0 space-y-4">
                             <template v-if="form.type === 'trade_review'">
-                                <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
-                                    <div>
-                                        <div class="flex items-center justify-between gap-3">
-                                            <InputLabel for="trade_id" value="Linked Trade" class="ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                            <span v-if="hasSelectedTrade" class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
-                                                {{ formatDirection(selectedTrade.type) }}
-                                            </span>
-                                        </div>
-                                        <select
-                                            id="trade_id"
-                                            v-model="form.trade_id"
-                                            class="mt-1 block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10"
-                                        >
-                                            <option :value="null">No trade selected</option>
-                                            <option v-for="trade in trades" :key="trade.id" :value="trade.id">
-                                                {{ tradeOptionLabel(trade) }}
-                                            </option>
-                                        </select>
-                                        <InputError class="mt-1" :message="form.errors.trade_id" />
+                                <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <InputLabel for="trade_id" value="Linked Trade" class="ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                        <span v-if="hasSelectedTrade" class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
+                                            {{ formatDirection(selectedTrade.type) }}
+                                        </span>
                                     </div>
 
-                                    <div v-if="hasSelectedTrade" class="grid grid-cols-4 gap-1.5">
-                                        <div v-for="stat in selectedTradeStats" :key="stat.label" class="rounded-xl bg-gray-50 px-2 py-2 dark:bg-slate-950/60">
-                                            <p class="text-[8px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">{{ stat.label }}</p>
-                                            <p class="mt-0.5 truncate text-xs font-black" :class="stat.class">{{ stat.value }}</p>
+                                    <select
+                                        id="trade_id"
+                                        v-model="form.trade_id"
+                                        class="mt-1 block h-11 w-full appearance-none rounded-xl border-none bg-white px-3 text-sm font-bold text-gray-700 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-slate-300 dark:focus:ring-emerald-500/10"
+                                    >
+                                        <option :value="null">No trade selected</option>
+                                        <option v-for="trade in trades" :key="trade.id" :value="trade.id">
+                                            {{ tradeOptionLabel(trade) }}
+                                        </option>
+                                    </select>
+                                    <InputError class="mt-1" :message="form.errors.trade_id" />
+
+                                    <div v-if="hasSelectedTrade" class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                                        <div v-for="stat in selectedTradeStats" :key="stat.label" class="rounded-xl bg-white px-3 py-2 shadow-sm dark:bg-slate-900/80">
+                                            <p class="text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">{{ stat.label }}</p>
+                                            <p class="mt-1 truncate text-sm font-black" :class="stat.class">{{ stat.value }}</p>
                                         </div>
                                     </div>
 
-                                    <div v-else class="rounded-xl border border-dashed border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-500 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
+                                    <div v-else class="mt-3 rounded-xl border border-dashed border-gray-200 bg-white px-3 py-3 text-xs font-medium text-gray-500 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
                                         Select a closed trade. The detail panel will update automatically.
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+                                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
                                     <div>
                                         <InputLabel for="setup_type" value="Setup" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <select id="setup_type" v-model="form.setup_type" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <select id="setup_type" v-model="form.setup_type" class="block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
                                             <option value="">Select Strategy</option>
                                             <option v-for="opt in setupOptions" :key="opt" :value="opt">{{ opt }}</option>
                                         </select>
@@ -391,7 +390,7 @@ onMounted(() => {
 
                                     <div>
                                         <InputLabel for="session" value="Session" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <select id="session" v-model="form.session" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <select id="session" v-model="form.session" class="block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
                                             <option value="">Select Session</option>
                                             <option v-for="opt in sessionOptions" :key="opt" :value="opt">{{ opt }}</option>
                                         </select>
@@ -400,7 +399,7 @@ onMounted(() => {
 
                                     <div>
                                         <InputLabel for="market_condition" value="Condition" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <select id="market_condition" v-model="form.market_condition" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <select id="market_condition" v-model="form.market_condition" class="block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
                                             <option value="">Select Condition</option>
                                             <option v-for="opt in marketConditionOptions" :key="opt" :value="opt">{{ opt }}</option>
                                         </select>
@@ -409,7 +408,7 @@ onMounted(() => {
 
                                     <div>
                                         <InputLabel for="market_bias" value="Bias" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <select id="market_bias" v-model="form.market_bias" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <select id="market_bias" v-model="form.market_bias" class="block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
                                             <option value="">Select Bias</option>
                                             <option v-for="opt in marketBiasOptions" :key="opt" :value="opt">{{ opt }}</option>
                                         </select>
@@ -417,14 +416,14 @@ onMounted(() => {
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 gap-3 lg:grid-cols-[250px_minmax(0,1fr)]">
-                                    <div class="grid grid-cols-2 gap-2 lg:grid-cols-1">
-                                        <div class="grid grid-cols-2 gap-2">
+                                <div class="grid grid-cols-1 gap-3 2xl:grid-cols-[330px_minmax(0,1fr)]">
+                                    <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+                                        <div class="grid grid-cols-2 gap-3">
                                             <div>
                                                 <InputLabel value="Plan" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                                                 <div class="grid grid-cols-2 gap-1.5">
-                                                    <button type="button" @click="form.followed_plan = true" class="h-8 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
-                                                    <button type="button" @click="form.followed_plan = false" class="h-8 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
+                                                    <button type="button" @click="form.followed_plan = true" class="h-9 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-white text-gray-700 dark:bg-slate-900 dark:text-slate-300'">Yes</button>
+                                                    <button type="button" @click="form.followed_plan = false" class="h-9 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-white text-gray-700 dark:bg-slate-900 dark:text-slate-300'">No</button>
                                                 </div>
                                                 <InputError class="mt-1" :message="form.errors.followed_plan" />
                                             </div>
@@ -432,17 +431,17 @@ onMounted(() => {
                                             <div>
                                                 <InputLabel value="Risk" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                                                 <div class="grid grid-cols-2 gap-1.5">
-                                                    <button type="button" @click="form.respected_risk = true" class="h-8 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
-                                                    <button type="button" @click="form.respected_risk = false" class="h-8 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
+                                                    <button type="button" @click="form.respected_risk = true" class="h-9 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-white text-gray-700 dark:bg-slate-900 dark:text-slate-300'">Yes</button>
+                                                    <button type="button" @click="form.respected_risk = false" class="h-9 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-white text-gray-700 dark:bg-slate-900 dark:text-slate-300'">No</button>
                                                 </div>
                                                 <InputError class="mt-1" :message="form.errors.respected_risk" />
                                             </div>
                                         </div>
 
-                                        <div class="grid grid-cols-[minmax(0,1fr)_94px] gap-2">
+                                        <div class="mt-3 grid grid-cols-[minmax(0,1fr)_110px] gap-3">
                                             <div>
                                                 <InputLabel for="emotion" value="Emotion" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                                <select id="emotion" v-model="form.emotion" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                                <select id="emotion" v-model="form.emotion" class="block h-10 w-full appearance-none rounded-xl border-none bg-white px-3 text-sm font-bold text-gray-700 dark:bg-slate-900 dark:text-slate-300">
                                                     <option value="">Select</option>
                                                     <option v-for="opt in emotionOptions" :key="opt" :value="opt">{{ opt }}</option>
                                                 </select>
@@ -451,7 +450,7 @@ onMounted(() => {
 
                                             <div>
                                                 <InputLabel value="Score" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                                <select v-model="form.discipline_score" class="block h-9 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-black text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                                <select v-model="form.discipline_score" class="block h-10 w-full appearance-none rounded-xl border-none bg-white px-3 text-sm font-black text-gray-700 dark:bg-slate-900 dark:text-slate-300">
                                                     <option :value="null">—</option>
                                                     <option v-for="score in 10" :key="score" :value="score">{{ score }}/10</option>
                                                 </select>
@@ -460,16 +459,16 @@ onMounted(() => {
                                         </div>
                                     </div>
 
-                                    <div>
-                                        <InputLabel value="Mistake Tags" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <div class="flex max-h-[76px] flex-wrap gap-1.5 overflow-hidden">
+                                    <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+                                        <InputLabel value="Mistake Tags" class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                        <div class="flex max-h-[134px] flex-wrap gap-2 overflow-y-auto pr-1">
                                             <button
                                                 v-for="mistakeOpt in mistakeOptions"
                                                 :key="mistakeOpt"
                                                 type="button"
                                                 @click="toggleMistakeTag(mistakeOpt)"
-                                                class="h-7 rounded-lg border px-2.5 text-[11px] font-bold transition-all"
-                                                :class="form.mistake_tags.includes(mistakeOpt) ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/20 dark:text-rose-400' : 'border-gray-200 bg-gray-50 text-gray-600 hover:bg-white dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800'"
+                                                class="h-8 rounded-xl border px-3 text-[11px] font-bold transition-all"
+                                                :class="form.mistake_tags.includes(mistakeOpt) ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/20 dark:text-rose-400' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800'"
                                             >
                                                 {{ mistakeOpt }}
                                             </button>
@@ -478,16 +477,16 @@ onMounted(() => {
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+                                <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                                     <div>
                                         <InputLabel for="lesson" value="Main Lesson" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="lesson" v-model="form.lesson" rows="3" class="block min-h-[96px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="One lesson from this trade."></textarea>
+                                        <textarea id="lesson" v-model="form.lesson" rows="4" class="block min-h-[140px] w-full resize-none rounded-2xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="One lesson from this trade."></textarea>
                                         <InputError class="mt-1" :message="form.errors.lesson" />
                                     </div>
 
                                     <div>
                                         <InputLabel for="content" value="Execution Notes" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="content" v-model="form.content" rows="3" class="block min-h-[96px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="Setup, confirmation, execution quality, mistake, next improvement." required></textarea>
+                                        <textarea id="content" v-model="form.content" rows="4" class="block min-h-[140px] w-full resize-none rounded-2xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="Setup, confirmation, execution quality, mistake, next improvement." required></textarea>
                                         <InputError class="mt-1" :message="form.errors.content" />
                                     </div>
                                 </div>
