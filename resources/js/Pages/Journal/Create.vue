@@ -8,6 +8,7 @@ import InputError from '@/Components/Common/InputError.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useJournalForm } from '@/Composables/useJournalForm';
 import JournalTopBar from '@/Components/Domain/Journal/JournalTopBar.vue';
+import JournalTradeDetailPanel from '@/Components/Domain/Journal/JournalTradeDetailPanel.vue';
 
 const props = defineProps({
     trades: {
@@ -94,9 +95,27 @@ const marketBiasOptions = [
 ];
 
 const typeOptions = [
-    { label: 'Trade Review', value: 'trade_review' },
-    { label: 'Daily Review', value: 'daily_note' },
-    { label: 'Free Note', value: 'free_note' },
+    {
+        label: 'Trade Review',
+        value: 'trade_review',
+        title: 'Write Trade Review',
+        subtitle: 'Review one closed execution, attach the chart, and save the lesson.',
+        saveLabel: 'Save Review',
+    },
+    {
+        label: 'Daily Note',
+        value: 'daily_note',
+        title: 'Write Daily Note',
+        subtitle: 'Summarize the trading day, market behavior, discipline, and next focus.',
+        saveLabel: 'Save Daily Note',
+    },
+    {
+        label: 'Free Note',
+        value: 'free_note',
+        title: 'Write Free Note',
+        subtitle: 'Capture ideas, strategy drafts, observations, or general trading notes.',
+        saveLabel: 'Save Note',
+    },
 ];
 
 const isTitleManuallyEdited = ref(false);
@@ -112,14 +131,7 @@ const selectedTrade = computed(() => {
 });
 
 const hasSelectedTrade = computed(() => form.type === 'trade_review' && selectedTrade.value);
-
-const formatFallback = (value, fallback = '—') => {
-    if (value === null || value === undefined || value === '') {
-        return fallback;
-    }
-
-    return value;
-};
+const activeType = computed(() => typeOptions.find((type) => type.value === form.type) ?? typeOptions[0]);
 
 const formatNumber = (value, digits = 2) => {
     if (value === null || value === undefined || value === '') {
@@ -141,28 +153,7 @@ const formatNumber = (value, digits = 2) => {
 const formatPrice = (value) => formatNumber(value, 5);
 const formatMoney = (value) => formatNumber(value, 2);
 const formatVolume = (value) => formatNumber(value, 2);
-
 const formatDirection = (value) => (value ? String(value).toUpperCase() : 'TRADE');
-
-const formatDateTime = (value) => {
-    if (!value) {
-        return '—';
-    }
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(date);
-};
 
 const tradeOptionLabel = (trade) => (
     `${trade.symbol} · ${formatDirection(trade.type)} · Vol ${formatVolume(trade.volume)} · #${trade.id}`
@@ -216,30 +207,12 @@ const selectedTradeStats = computed(() => {
     ];
 });
 
-const tradeDetailRows = computed(() => {
-    if (!selectedTrade.value) {
-        return [];
-    }
-
-    const trade = selectedTrade.value;
-
-    return [
-        { label: 'Trade ID', value: `#${trade.id}` },
-        { label: 'Status', value: formatFallback(trade.status) },
-        { label: 'Volume', value: formatVolume(trade.volume) },
-        { label: 'Entry Price', value: formatPrice(trade.entry_price) },
-        { label: 'Exit Price', value: formatPrice(trade.exit_price) },
-        { label: 'Stop Loss', value: formatPrice(trade.sl) },
-        { label: 'Take Profit', value: formatPrice(trade.tp) },
-        { label: 'Swap', value: formatMoney(trade.swap) },
-        { label: 'Commission', value: formatMoney(trade.commission) },
-        { label: 'Opened', value: formatDateTime(trade.opened_at) },
-        { label: 'Closed', value: formatDateTime(trade.closed_at) },
-    ];
-});
-
 const handleTitleInput = () => {
     isTitleManuallyEdited.value = true;
+};
+
+const switchJournalType = (type) => {
+    form.type = type;
 };
 
 const toggleMistakeTag = (tag) => {
@@ -304,33 +277,50 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head title="Write Trade Review" />
+    <Head :title="activeType.title" />
 
     <AuthenticatedLayout>
         <JournalTopBar
-            title="Write Trade Review"
-            subtitle="Review the execution, attach the chart, and save the lesson in one workspace."
+            :title="activeType.title"
+            :subtitle="activeType.subtitle"
             :back-href="route('journal.index')"
             back-label="Back to Journal"
             :show-icon="true"
-        />
+        >
+            <template #subnav>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        v-for="typeOpt in typeOptions"
+                        :key="typeOpt.value"
+                        type="button"
+                        @click="switchJournalType(typeOpt.value)"
+                        class="rounded-full px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
+                        :class="form.type === typeOpt.value
+                            ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 dark:bg-emerald-500 dark:text-slate-950'
+                            : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-900 dark:hover:text-white'"
+                    >
+                        {{ typeOpt.label }}
+                    </button>
+                </div>
+            </template>
+        </JournalTopBar>
 
-        <div class="mt-3">
+        <div class="mt-3 min-h-[calc(100vh-14rem)]">
             <form
                 @submit.prevent="submit"
-                class="grid grid-cols-1 gap-4"
+                class="grid min-h-[calc(100vh-14rem)] grid-cols-1 gap-4"
                 :class="form.type === 'trade_review' ? '2xl:grid-cols-[minmax(0,1fr)_300px]' : '2xl:grid-cols-1'"
             >
-                <section class="overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <section class="flex min-h-[calc(100vh-14rem)] flex-col overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                     <div class="border-b border-gray-100 bg-gray-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/40">
-                        <div class="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_170px_310px]">
+                        <div class="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_180px]">
                             <div>
-                                <InputLabel for="title" value="Review Title" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <InputLabel for="title" value="Title" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                                 <TextInput
                                     id="title"
                                     v-model="form.title"
                                     type="text"
-                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-900 dark:text-white dark:focus:ring-indigo-500/10"
+                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
                                     placeholder="e.g. XAUUSD London rejection"
                                     required
                                     autofocus
@@ -345,31 +335,15 @@ onMounted(() => {
                                     id="entry_date"
                                     v-model="form.entry_date"
                                     type="date"
-                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-900 dark:text-white dark:focus:ring-indigo-500/10"
+                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
                                     required
                                 />
                                 <InputError class="mt-1" :message="form.errors.entry_date" />
                             </div>
-
-                            <div>
-                                <InputLabel value="Journal Type" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <div class="grid h-10 grid-cols-3 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gray-100 dark:bg-slate-900 dark:ring-slate-800">
-                                    <button
-                                        v-for="typeOpt in typeOptions"
-                                        :key="typeOpt.value"
-                                        type="button"
-                                        @click="form.type = typeOpt.value"
-                                        class="rounded-lg px-2 text-[10px] font-black uppercase tracking-widest transition-all"
-                                        :class="form.type === typeOpt.value ? 'bg-indigo-600 text-white shadow-sm' : 'text-gray-400 hover:text-gray-700 dark:text-slate-500 dark:hover:text-slate-300'"
-                                    >
-                                        {{ typeOpt.label }}
-                                    </button>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_390px]">
+                    <div class="grid flex-1 grid-cols-1 gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_410px]">
                         <div class="min-w-0 space-y-3">
                             <template v-if="form.type === 'trade_review'">
                                 <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -383,7 +357,7 @@ onMounted(() => {
                                         <select
                                             id="trade_id"
                                             v-model="form.trade_id"
-                                            class="mt-1 block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10"
+                                            class="mt-1 block h-10 w-full appearance-none rounded-xl border-none bg-gray-50 px-3 text-sm font-bold text-gray-700 transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10"
                                         >
                                             <option :value="null">No trade selected</option>
                                             <option v-for="trade in trades" :key="trade.id" :value="trade.id">
@@ -507,13 +481,13 @@ onMounted(() => {
                                 <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
                                     <div>
                                         <InputLabel for="lesson" value="Main Lesson" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="lesson" v-model="form.lesson" rows="2" class="block w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="One lesson from this trade."></textarea>
+                                        <textarea id="lesson" v-model="form.lesson" rows="3" class="block min-h-[96px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="One lesson from this trade."></textarea>
                                         <InputError class="mt-1" :message="form.errors.lesson" />
                                     </div>
 
                                     <div>
                                         <InputLabel for="content" value="Execution Notes" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="content" v-model="form.content" rows="3" class="block w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="Setup, confirmation, execution quality, mistake, next improvement." required></textarea>
+                                        <textarea id="content" v-model="form.content" rows="3" class="block min-h-[96px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-emerald-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-emerald-500/10" placeholder="Setup, confirmation, execution quality, mistake, next improvement." required></textarea>
                                         <InputError class="mt-1" :message="form.errors.content" />
                                     </div>
                                 </div>
@@ -551,20 +525,20 @@ onMounted(() => {
                                 <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                                     <div>
                                         <InputLabel for="trading_plan" value="Trading Plan" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="trading_plan" v-model="form.trading_plan" rows="3" class="block w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="What was the plan before trading today?"></textarea>
+                                        <textarea id="trading_plan" v-model="form.trading_plan" rows="5" class="block min-h-[170px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="What was the plan before trading today?"></textarea>
                                         <InputError class="mt-1" :message="form.errors.trading_plan" />
                                     </div>
 
                                     <div>
                                         <InputLabel for="tomorrow_focus" value="Tomorrow Focus" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <textarea id="tomorrow_focus" v-model="form.tomorrow_focus" rows="3" class="block w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Main adjustment for next session."></textarea>
+                                        <textarea id="tomorrow_focus" v-model="form.tomorrow_focus" rows="5" class="block min-h-[170px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Main adjustment for next session."></textarea>
                                         <InputError class="mt-1" :message="form.errors.tomorrow_focus" />
                                     </div>
                                 </div>
 
                                 <div>
                                     <InputLabel for="daily_content" value="Daily Review Notes" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                    <textarea id="daily_content" v-model="form.content" rows="4" class="block w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="General summary of the day's trades, emotions, or market behavior." required></textarea>
+                                    <textarea id="daily_content" v-model="form.content" rows="8" class="block min-h-[240px] w-full resize-none rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="General summary of the day's trades, emotions, or market behavior." required></textarea>
                                     <InputError class="mt-1" :message="form.errors.content" />
                                 </div>
                             </template>
@@ -572,7 +546,7 @@ onMounted(() => {
                             <template v-if="form.type === 'free_note'">
                                 <div>
                                     <InputLabel for="free_content" value="Note Content" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                    <textarea id="free_content" v-model="form.content" rows="10" class="block w-full rounded-xl border-none bg-gray-50 p-3 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Write general notes, ideas, strategy drafts, or trading topics." required></textarea>
+                                    <textarea id="free_content" v-model="form.content" rows="18" class="block min-h-[520px] w-full resize-none rounded-xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Write general notes, ideas, strategy drafts, or trading topics." required></textarea>
                                     <InputError class="mt-1" :message="form.errors.content" />
                                 </div>
                             </template>
@@ -582,88 +556,53 @@ onMounted(() => {
                             <div class="flex items-center justify-between gap-3">
                                 <InputLabel value="Chart Screenshot" class="ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                                 <div v-if="screenshotPreview" class="flex items-center gap-3">
-                                    <button type="button" class="text-[10px] font-black uppercase tracking-widest text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-300" @click="isScreenshotExpanded = true">View Large</button>
+                                    <button type="button" class="text-[10px] font-black uppercase tracking-widest text-emerald-600 transition hover:text-emerald-700 dark:text-emerald-300" @click="isScreenshotExpanded = true">View Large</button>
                                     <button type="button" class="text-[10px] font-black uppercase tracking-widest text-rose-500 transition hover:text-rose-600" @click="removeScreenshot">Remove</button>
                                 </div>
                             </div>
 
                             <div
-                                class="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-dashed border-gray-200 bg-slate-950/5 text-center transition-all hover:border-indigo-300 hover:bg-slate-950/10 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-indigo-500/40"
-                                :class="screenshotPreview ? 'aspect-video' : 'aspect-video min-h-[220px]'"
+                                class="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-dashed border-gray-200 bg-slate-950/5 text-center transition-all hover:border-emerald-300 hover:bg-slate-950/10 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-emerald-500/40"
+                                :class="screenshotPreview ? 'aspect-video' : 'aspect-video min-h-[260px]'"
                                 @click="handleScreenshotCardClick"
                             >
                                 <input ref="fileInput" type="file" class="hidden" accept="image/*" @change="handleScreenshotChange" />
 
                                 <div v-if="!screenshotPreview" class="flex h-full flex-col items-center justify-center px-4">
-                                    <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gray-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:text-indigo-500 dark:bg-slate-800 dark:text-slate-500">
+                                    <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gray-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:text-emerald-500 dark:bg-slate-800 dark:text-slate-500">
                                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2 1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                         </svg>
                                     </div>
                                     <p class="text-xs font-black uppercase tracking-widest text-gray-400 transition-colors group-hover:text-gray-600 dark:text-slate-500 dark:group-hover:text-slate-400">Upload Screenshot</p>
-                                    <p class="mt-1 max-w-[240px] text-[11px] leading-relaxed text-gray-400 dark:text-slate-600">The preview keeps the chart ratio and uses object-contain, so your chart never stretches.</p>
+                                    <p class="mt-1 max-w-[260px] text-[11px] leading-relaxed text-gray-400 dark:text-slate-600">Preview keeps the chart ratio and uses object-contain, so your chart never stretches.</p>
                                 </div>
 
                                 <img v-else :src="screenshotPreview" class="h-full w-full object-contain p-1.5" />
 
                                 <div v-if="screenshotPreview" class="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl bg-black/60 p-1.5 opacity-0 backdrop-blur transition group-hover:opacity-100">
-                                    <button type="button" class="rounded-lg bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-indigo-600 shadow-sm transition hover:bg-indigo-50" @click.stop="isScreenshotExpanded = true">View</button>
+                                    <button type="button" class="rounded-lg bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-600 shadow-sm transition hover:bg-emerald-50" @click.stop="isScreenshotExpanded = true">View</button>
                                     <button type="button" class="rounded-lg bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-gray-700 shadow-sm transition hover:bg-gray-50" @click.stop="triggerScreenshotPicker">Replace</button>
                                 </div>
                             </div>
                             <InputError class="mt-1" :message="form.errors.screenshot" />
 
-                            <div class="mt-auto grid grid-cols-2 gap-2">
+                            <div class="mt-auto grid grid-cols-2 gap-2 pt-2">
                                 <Link :href="route('journal.index')" class="inline-flex h-10 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-xs font-bold uppercase tracking-widest text-gray-700 transition-colors hover:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">
                                     Cancel
                                 </Link>
                                 <PrimaryButton type="submit" class="h-10 justify-center rounded-xl px-4 text-xs font-bold" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                                    {{ form.processing ? 'Saving...' : 'Save Review' }}
+                                    {{ form.processing ? 'Saving...' : activeType.saveLabel }}
                                 </PrimaryButton>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <aside v-if="form.type === 'trade_review'" class="2xl:sticky 2xl:top-24 2xl:self-start">
-                    <div class="rounded-[1.5rem] border border-gray-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <template v-if="hasSelectedTrade">
-                            <div class="flex items-start justify-between gap-4">
-                                <div class="min-w-0">
-                                    <p class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
-                                    <h3 class="mt-1 truncate text-lg font-black text-gray-900 dark:text-white">{{ selectedTrade.symbol }}</h3>
-                                    <p class="mt-0.5 text-xs font-bold text-gray-400 dark:text-slate-500">#{{ selectedTrade.id }}</p>
-                                </div>
-
-                                <span class="shrink-0 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
-                                    {{ formatDirection(selectedTrade.type) }}
-                                </span>
-                            </div>
-
-                            <div class="mt-3 rounded-2xl bg-gray-50 p-3 dark:bg-slate-950/60">
-                                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Net PnL</p>
-                                <p class="mt-1 text-2xl font-black" :class="pnlClass">{{ formatMoney(pnlValue) }}</p>
-                            </div>
-
-                            <div class="mt-3 divide-y divide-gray-100 dark:divide-slate-800">
-                                <div v-for="row in tradeDetailRows" :key="row.label" class="flex items-center justify-between gap-4 py-1.5">
-                                    <span class="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">{{ row.label }}</span>
-                                    <span class="text-right text-xs font-bold text-gray-800 dark:text-slate-200">{{ row.value }}</span>
-                                </div>
-                            </div>
-                        </template>
-
-                        <template v-else>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
-                            <div class="mt-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 text-center dark:border-slate-800 dark:bg-slate-950/50">
-                                <h3 class="text-sm font-black text-gray-900 dark:text-white">No trade selected</h3>
-                                <p class="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
-                                    Choose a closed trade from the dropdown. Only trade detail appears in this sidebar.
-                                </p>
-                            </div>
-                        </template>
-                    </div>
-                </aside>
+                <JournalTradeDetailPanel
+                    v-if="form.type === 'trade_review'"
+                    :trade="selectedTrade"
+                />
             </form>
         </div>
 
