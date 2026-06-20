@@ -107,7 +107,8 @@ const submit = () => {
             <div class="pt-4">
                 <PrimaryButton
                     variant="none"
-                    class="w-full py-4 bg-gradient-to-br from-indigo-600 to-violet-700 hover:from-indigo-500 hover:to-violet-600 border-none shadow-xl shadow-indigo-500/20 text-white font-black text-sm uppercase tracking-widest rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+                    class="w-full py-4 border-none bg-[var(--ut-accent-color)] text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
+                    style="box-shadow: 0 22px 45px -18px rgba(var(--ut-accent-rgb), 0.72);"
                     :loading="form.processing"
                 >
                     Create Free Account
@@ -120,7 +121,7 @@ const submit = () => {
                 Sudah memiliki akun? 
                 <Link
                     :href="route('login')"
-                    class="ml-1 font-black text-indigo-400 hover:text-indigo-300 transition-colors uppercase text-xs tracking-tighter"
+                    class="ml-1 font-black text-[var(--ut-accent-color)] hover:opacity-80 transition uppercase text-xs tracking-tighter"
                 >
                     Masuk di sini
                 </Link>
