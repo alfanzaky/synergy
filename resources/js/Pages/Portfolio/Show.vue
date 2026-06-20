@@ -5,7 +5,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import Tabs from '@/Components/Common/Tabs.vue';
 import { useMt5 } from '@/Composables/useMt5';
 import {
-    LayoutDashboard,
+    Link2,
     Settings,
     ArrowLeft
 } from 'lucide-vue-next';
@@ -34,7 +34,7 @@ const props = defineProps({
 });
 
 const { isConnected } = useMt5();
-const activeTab = ref('overview');
+const activeTab = ref('connection');
 
 const mt5StatusText = computed(() => isConnected.value ? 'MT5 Live' : 'MT5 Offline');
 const mt5StatusLedClass = computed(() => isConnected.value ? 'bg-emerald-500' : 'bg-rose-500');
@@ -66,7 +66,7 @@ const backToIndex = () => {
                 <Tabs
                     v-model="activeTab"
                     :tabs="[
-                        { id: 'overview', icon: LayoutDashboard, label: 'Overview' },
+                        { id: 'connection', icon: Link2, label: 'MT5 Connection' },
                         { id: 'settings', icon: Settings, label: 'Settings' }
                     ]"
                 />
@@ -94,9 +94,9 @@ const backToIndex = () => {
 
         <!-- Content -->
         <div>
-            <!-- Tab: Overview -->
+            <!-- Tab: MT5 Connection -->
             <PortfolioMt5Overview
-                v-if="activeTab === 'overview'"
+                v-if="activeTab === 'connection'"
                 :portfolio="portfolio"
                 :overview="mt5Overview"
             />
