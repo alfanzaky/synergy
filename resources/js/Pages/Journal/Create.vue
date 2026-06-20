@@ -93,6 +93,19 @@ const marketBiasOptions = [
     'No Trade',
 ];
 
+const typeOptions = [
+    { label: 'Trade Review', value: 'trade_review', description: 'Review one closed execution.' },
+    { label: 'Daily Review', value: 'daily_note', description: 'Summarize the full trading day.' },
+    { label: 'Free Note', value: 'free_note', description: 'Capture ideas or general notes.' },
+];
+
+const reviewSteps = [
+    { number: '01', title: 'Link trade', description: 'Start from the actual closed trade.' },
+    { number: '02', title: 'Check context', description: 'Record setup, session, and condition.' },
+    { number: '03', title: 'Audit discipline', description: 'Compare execution with the plan.' },
+    { number: '04', title: 'Extract lesson', description: 'Write what to repeat or avoid.' },
+];
+
 const isTitleManuallyEdited = ref(false);
 const fileInput = ref(null);
 
@@ -132,7 +145,10 @@ const formatNumber = (value, digits = 2) => {
 };
 
 const formatPrice = (value) => formatNumber(value, 5);
+const formatMoney = (value) => formatNumber(value, 2);
 const formatVolume = (value) => formatNumber(value, 2);
+
+const formatDirection = (value) => (value ? String(value).toUpperCase() : 'TRADE');
 
 const formatDateTime = (value) => {
     if (!value) {
@@ -154,6 +170,10 @@ const formatDateTime = (value) => {
     }).format(date);
 };
 
+const tradeOptionLabel = (trade) => (
+    `${trade.symbol} · ${formatDirection(trade.type)} · Vol ${formatVolume(trade.volume)} · #${trade.id}`
+);
+
 const tradeDirectionClass = computed(() => {
     if (selectedTrade.value?.type === 'buy') {
         return 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:ring-emerald-900';
@@ -171,7 +191,10 @@ const pnlValue = computed(() => {
         return null;
     }
 
-    return selectedTrade.value.profit_loss ?? selectedTrade.value.calculated_profit_loss ?? selectedTrade.value.gross_profit_loss ?? null;
+    return selectedTrade.value.profit_loss
+        ?? selectedTrade.value.calculated_profit_loss
+        ?? selectedTrade.value.gross_profit_loss
+        ?? null;
 });
 
 const pnlClass = computed(() => {
@@ -182,6 +205,21 @@ const pnlClass = computed(() => {
     }
 
     return value > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+});
+
+const selectedTradeStats = computed(() => {
+    if (!selectedTrade.value) {
+        return [];
+    }
+
+    const trade = selectedTrade.value;
+
+    return [
+        { label: 'PnL', value: formatMoney(pnlValue.value), class: pnlClass.value },
+        { label: 'Volume', value: formatVolume(trade.volume), class: 'text-gray-900 dark:text-white' },
+        { label: 'Entry', value: formatPrice(trade.entry_price), class: 'text-gray-900 dark:text-white' },
+        { label: 'Exit', value: formatPrice(trade.exit_price), class: 'text-gray-900 dark:text-white' },
+    ];
 });
 
 const tradeDetailRows = computed(() => {
@@ -199,8 +237,8 @@ const tradeDetailRows = computed(() => {
         { label: 'Exit Price', value: formatPrice(trade.exit_price) },
         { label: 'Stop Loss', value: formatPrice(trade.sl) },
         { label: 'Take Profit', value: formatPrice(trade.tp) },
-        { label: 'Swap', value: formatNumber(trade.swap) },
-        { label: 'Commission', value: formatNumber(trade.commission) },
+        { label: 'Swap', value: formatMoney(trade.swap) },
+        { label: 'Commission', value: formatMoney(trade.commission) },
         { label: 'Opened', value: formatDateTime(trade.opened_at) },
         { label: 'Closed', value: formatDateTime(trade.closed_at) },
     ];
@@ -255,191 +293,241 @@ onMounted(() => {
     <AuthenticatedLayout>
         <JournalTopBar
             title="Write Trade Review"
-            subtitle="Capture the setup, emotion, mistake, and lesson behind this trade."
+            subtitle="Review the selected trade with context, discipline, mistakes, and lessons."
             :back-href="route('journal.index')"
             back-label="Back to Journal"
             :show-icon="true"
         />
 
         <div class="mt-6 space-y-6">
-            <div class="flex flex-wrap gap-2">
+            <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
                 <button
-                    v-for="typeOpt in [
-                        { label: 'Trade Review', value: 'trade_review' },
-                        { label: 'Daily Review', value: 'daily_note' },
-                        { label: 'Free Note', value: 'free_note' },
-                    ]"
+                    v-for="typeOpt in typeOptions"
                     :key="typeOpt.value"
                     type="button"
                     @click="form.type = typeOpt.value"
-                    class="h-11 rounded-xl border px-5 text-xs font-bold uppercase tracking-wider transition-all"
+                    class="rounded-2xl border p-4 text-left transition-all"
                     :class="[
                         form.type === typeOpt.value
-                            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
-                            : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-850'
+                            ? 'border-indigo-500 bg-indigo-50 shadow-sm ring-1 ring-indigo-100 dark:border-indigo-500/70 dark:bg-indigo-950/30 dark:ring-indigo-500/20'
+                            : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800'
                     ]"
                 >
-                    {{ typeOpt.label }}
+                    <p class="text-xs font-black uppercase tracking-widest" :class="form.type === typeOpt.value ? 'text-indigo-600 dark:text-indigo-300' : 'text-gray-400 dark:text-slate-500'">
+                        {{ typeOpt.label }}
+                    </p>
+                    <p class="mt-2 text-sm font-medium text-gray-600 dark:text-slate-300">
+                        {{ typeOpt.description }}
+                    </p>
                 </button>
             </div>
 
             <form
                 @submit.prevent="submit"
-                class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]"
+                class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]"
             >
-                <div class="space-y-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
-                        <div class="md:col-span-3">
-                            <InputLabel for="title" value="Review Title" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <TextInput
-                                id="title"
-                                v-model="form.title"
-                                type="text"
-                                class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 text-base font-bold text-gray-900 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/10"
-                                placeholder="e.g. London Session Review - Gold Breakout"
-                                required
-                                autofocus
-                                @input="handleTitleInput"
-                            />
-                            <InputError class="mt-2" :message="form.errors.title" />
-                        </div>
-
-                        <div>
-                            <InputLabel for="entry_date" value="Review Date" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <TextInput
-                                id="entry_date"
-                                v-model="form.entry_date"
-                                type="date"
-                                class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/10"
-                                required
-                            />
-                            <InputError class="mt-2" :message="form.errors.entry_date" />
-                        </div>
-                    </div>
-
-                    <div v-if="form.type === 'trade_review'" class="space-y-6">
-                        <div>
-                            <InputLabel for="trade_id" value="Linked Trade" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <select
-                                id="trade_id"
-                                v-model="form.trade_id"
-                                class="mt-1 block h-14 w-full appearance-none rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10"
-                            >
-                                <option :value="null">No trade selected</option>
-                                <option v-for="trade in trades" :key="trade.id" :value="trade.id">
-                                    {{ trade.symbol }} · {{ trade.type?.toUpperCase() }} · Vol {{ trade.volume }} · #{{ trade.id }}
-                                </option>
-                            </select>
-                            <InputError class="mt-2" :message="form.errors.trade_id" />
-                        </div>
-
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                            <div>
-                                <InputLabel for="setup_type" value="Setup / Strategy" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <select id="setup_type" v-model="form.setup_type" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
-                                    <option value="">Select Strategy</option>
-                                    <option v-for="opt in setupOptions" :key="opt" :value="opt">{{ opt }}</option>
-                                </select>
-                                <InputError class="mt-2" :message="form.errors.setup_type" />
+                <div class="space-y-6">
+                    <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
+                            <div class="md:col-span-3">
+                                <InputLabel for="title" value="Review Title" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <TextInput
+                                    id="title"
+                                    v-model="form.title"
+                                    type="text"
+                                    class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 text-base font-bold text-gray-900 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/10"
+                                    placeholder="e.g. London Session Review - Gold Breakout"
+                                    required
+                                    autofocus
+                                    @input="handleTitleInput"
+                                />
+                                <InputError class="mt-2" :message="form.errors.title" />
                             </div>
 
                             <div>
-                                <InputLabel for="session" value="Trading Session" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <select id="session" v-model="form.session" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
-                                    <option value="">Select Session</option>
-                                    <option v-for="opt in sessionOptions" :key="opt" :value="opt">{{ opt }}</option>
-                                </select>
-                                <InputError class="mt-2" :message="form.errors.session" />
-                            </div>
-
-                            <div>
-                                <InputLabel for="market_condition" value="Market Condition" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <select id="market_condition" v-model="form.market_condition" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
-                                    <option value="">Select Condition</option>
-                                    <option v-for="opt in marketConditionOptions" :key="opt" :value="opt">{{ opt }}</option>
-                                </select>
-                                <InputError class="mt-2" :message="form.errors.market_condition" />
+                                <InputLabel for="entry_date" value="Review Date" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <TextInput
+                                    id="entry_date"
+                                    v-model="form.entry_date"
+                                    type="date"
+                                    class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/10"
+                                    required
+                                />
+                                <InputError class="mt-2" :message="form.errors.entry_date" />
                             </div>
                         </div>
+                    </section>
 
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                            <div>
-                                <InputLabel value="Followed Trade Plan?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <div class="flex gap-2">
-                                    <button type="button" @click="form.followed_plan = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
-                                    <button type="button" @click="form.followed_plan = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
+                    <template v-if="form.type === 'trade_review'">
+                        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">1. Link Trade</p>
+                                    <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">Select the trade being reviewed</h2>
+                                    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
+                                        The selected trade is pinned from the finished-trade action, then shown here with clean execution data.
+                                    </p>
                                 </div>
-                                <InputError class="mt-2" :message="form.errors.followed_plan" />
+
+                                <span v-if="hasSelectedTrade" class="inline-flex rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
+                                    {{ formatDirection(selectedTrade.type) }}
+                                </span>
                             </div>
 
-                            <div>
-                                <InputLabel value="Respected Risk?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <div class="flex gap-2">
-                                    <button type="button" @click="form.respected_risk = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
-                                    <button type="button" @click="form.respected_risk = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
-                                </div>
-                                <InputError class="mt-2" :message="form.errors.respected_risk" />
-                            </div>
-
-                            <div>
-                                <InputLabel for="emotion" value="Predominant Emotion" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <select id="emotion" v-model="form.emotion" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
-                                    <option value="">Select Emotion</option>
-                                    <option v-for="opt in emotionOptions" :key="opt" :value="opt">{{ opt }}</option>
+                            <div class="mt-5">
+                                <InputLabel for="trade_id" value="Linked Trade" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <select
+                                    id="trade_id"
+                                    v-model="form.trade_id"
+                                    class="mt-1 block h-14 w-full appearance-none rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 transition-all focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10"
+                                >
+                                    <option :value="null">No trade selected</option>
+                                    <option v-for="trade in trades" :key="trade.id" :value="trade.id">
+                                        {{ tradeOptionLabel(trade) }}
+                                    </option>
                                 </select>
-                                <InputError class="mt-2" :message="form.errors.emotion" />
+                                <InputError class="mt-2" :message="form.errors.trade_id" />
                             </div>
-                        </div>
 
-                        <div>
-                            <InputLabel value="Discipline Score" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <div class="flex flex-wrap gap-1.5">
-                                <button
-                                    v-for="score in 10"
-                                    :key="score"
-                                    type="button"
-                                    @click="form.discipline_score = score"
-                                    class="h-10 w-10 rounded-xl border text-xs font-bold transition-all"
-                                    :class="form.discipline_score === score ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900'"
-                                >
-                                    {{ score }}
-                                </button>
+                            <div v-if="hasSelectedTrade" class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                                <div v-for="stat in selectedTradeStats" :key="stat.label" class="rounded-2xl bg-gray-50 p-4 dark:bg-slate-950/60">
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">{{ stat.label }}</p>
+                                    <p class="mt-2 text-lg font-black" :class="stat.class">{{ stat.value }}</p>
+                                </div>
                             </div>
-                            <InputError class="mt-2" :message="form.errors.discipline_score" />
-                        </div>
 
-                        <div>
-                            <InputLabel value="Mistake Tags" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <div class="flex flex-wrap gap-2">
-                                <button
-                                    v-for="mistakeOpt in mistakeOptions"
-                                    :key="mistakeOpt"
-                                    type="button"
-                                    @click="toggleMistakeTag(mistakeOpt)"
-                                    class="h-8 rounded-lg border px-3 text-xs font-bold transition-all"
-                                    :class="form.mistake_tags.includes(mistakeOpt) ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/20 dark:text-rose-400' : 'border-gray-200 bg-white text-gray-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'"
-                                >
-                                    {{ mistakeOpt }}
-                                </button>
+                            <div v-else class="mt-5 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 text-sm text-gray-500 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
+                                Choose a closed trade so this review can use actual trade data.
                             </div>
-                            <InputError class="mt-2" :message="form.errors.mistake_tags" />
-                        </div>
+                        </section>
 
+                        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">2. Market Context</p>
+                            <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">Why did this setup deserve attention?</h2>
+
+                            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                                <div>
+                                    <InputLabel for="setup_type" value="Setup / Strategy" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <select id="setup_type" v-model="form.setup_type" class="mt-1 block h-14 w-full appearance-none rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <option value="">Select Strategy</option>
+                                        <option v-for="opt in setupOptions" :key="opt" :value="opt">{{ opt }}</option>
+                                    </select>
+                                    <InputError class="mt-2" :message="form.errors.setup_type" />
+                                </div>
+
+                                <div>
+                                    <InputLabel for="session" value="Trading Session" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <select id="session" v-model="form.session" class="mt-1 block h-14 w-full appearance-none rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <option value="">Select Session</option>
+                                        <option v-for="opt in sessionOptions" :key="opt" :value="opt">{{ opt }}</option>
+                                    </select>
+                                    <InputError class="mt-2" :message="form.errors.session" />
+                                </div>
+
+                                <div>
+                                    <InputLabel for="market_condition" value="Market Condition" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <select id="market_condition" v-model="form.market_condition" class="mt-1 block h-14 w-full appearance-none rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <option value="">Select Condition</option>
+                                        <option v-for="opt in marketConditionOptions" :key="opt" :value="opt">{{ opt }}</option>
+                                    </select>
+                                    <InputError class="mt-2" :message="form.errors.market_condition" />
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">3. Execution Discipline</p>
+                            <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">Did the execution match the plan?</h2>
+
+                            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                                <div>
+                                    <InputLabel value="Followed Trade Plan?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <div class="flex gap-2">
+                                        <button type="button" @click="form.followed_plan = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
+                                        <button type="button" @click="form.followed_plan = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
+                                    </div>
+                                    <InputError class="mt-2" :message="form.errors.followed_plan" />
+                                </div>
+
+                                <div>
+                                    <InputLabel value="Respected Risk?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <div class="flex gap-2">
+                                        <button type="button" @click="form.respected_risk = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === true ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">Yes</button>
+                                        <button type="button" @click="form.respected_risk = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === false ? 'border-rose-600 bg-rose-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 dark:bg-slate-950 dark:text-slate-300'">No</button>
+                                    </div>
+                                    <InputError class="mt-2" :message="form.errors.respected_risk" />
+                                </div>
+
+                                <div>
+                                    <InputLabel for="emotion" value="Predominant Emotion" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <select id="emotion" v-model="form.emotion" class="mt-1 block h-12 w-full appearance-none rounded-xl border-none bg-gray-50 px-4 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
+                                        <option value="">Select Emotion</option>
+                                        <option v-for="opt in emotionOptions" :key="opt" :value="opt">{{ opt }}</option>
+                                    </select>
+                                    <InputError class="mt-2" :message="form.errors.emotion" />
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <InputLabel value="Discipline Score" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button
+                                        v-for="score in 10"
+                                        :key="score"
+                                        type="button"
+                                        @click="form.discipline_score = score"
+                                        class="h-10 w-10 rounded-xl border text-xs font-bold transition-all"
+                                        :class="form.discipline_score === score ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'"
+                                    >
+                                        {{ score }}
+                                    </button>
+                                </div>
+                                <InputError class="mt-2" :message="form.errors.discipline_score" />
+                            </div>
+                        </section>
+
+                        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">4. Mistakes & Lesson</p>
+                            <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">What should change after this trade?</h2>
+
+                            <div class="mt-5">
+                                <InputLabel value="Mistake Tags" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <div class="flex flex-wrap gap-2">
+                                    <button
+                                        v-for="mistakeOpt in mistakeOptions"
+                                        :key="mistakeOpt"
+                                        type="button"
+                                        @click="toggleMistakeTag(mistakeOpt)"
+                                        class="h-8 rounded-lg border px-3 text-xs font-bold transition-all"
+                                        :class="form.mistake_tags.includes(mistakeOpt) ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/20 dark:text-rose-400' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800'"
+                                    >
+                                        {{ mistakeOpt }}
+                                    </button>
+                                </div>
+                                <InputError class="mt-2" :message="form.errors.mistake_tags" />
+                            </div>
+
+                            <div class="mt-5">
+                                <InputLabel for="lesson" value="Trading Lesson" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <textarea id="lesson" v-model="form.lesson" rows="3" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="One clear lesson from this trade."></textarea>
+                                <InputError class="mt-2" :message="form.errors.lesson" />
+                            </div>
+
+                            <div class="mt-5">
+                                <InputLabel for="content" value="Detailed Review Notes" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <textarea id="content" v-model="form.content" rows="5" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="Write setup context, entry confirmation, execution quality, mistake, and next improvement." required></textarea>
+                                <InputError class="mt-2" :message="form.errors.content" />
+                            </div>
+                        </section>
+                    </template>
+
+                    <section v-if="form.type === 'daily_note'" class="space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div>
-                            <InputLabel for="lesson" value="Trading Lesson" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <textarea id="lesson" v-model="form.lesson" rows="3" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="What lesson should you repeat or remember from this execution?"></textarea>
-                            <InputError class="mt-2" :message="form.errors.lesson" />
+                            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Daily Review</p>
+                            <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">Summarize the whole trading day</h2>
                         </div>
 
-                        <div>
-                            <InputLabel for="content" value="Detailed Review Notes" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <textarea id="content" v-model="form.content" rows="5" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 focus:ring-2 focus:ring-indigo-100 dark:bg-slate-950 dark:text-slate-300 dark:focus:ring-indigo-500/10" placeholder="Write the setup, reason, execution quality, mistake, and lesson..." required></textarea>
-                            <InputError class="mt-2" :message="form.errors.content" />
-                        </div>
-                    </div>
-
-                    <div v-if="form.type === 'daily_note'" class="space-y-6">
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div>
                                 <InputLabel for="daily_session" value="Trading Session" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                                 <select id="daily_session" v-model="form.session" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-700 dark:bg-slate-950 dark:text-slate-300">
@@ -457,16 +545,16 @@ onMounted(() => {
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div>
                                 <InputLabel for="total_trades" value="Total Trades Logged" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <TextInput id="total_trades" v-model="form.total_trades" type="text" inputmode="numeric" min="0" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 dark:bg-slate-950 dark:text-white" placeholder="e.g. 3" />
+                                <TextInput id="total_trades" v-model="form.total_trades" type="text" inputmode="numeric" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 dark:bg-slate-950 dark:text-white" placeholder="e.g. 3" />
                                 <InputError class="mt-2" :message="form.errors.total_trades" />
                             </div>
 
                             <div>
                                 <InputLabel for="net_pnl" value="Net PnL ($)" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <TextInput id="net_pnl" v-model="form.net_pnl" type="text" inputmode="decimal" step="0.01" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 dark:bg-slate-950 dark:text-white" placeholder="e.g. 150.00 or -50.25" />
+                                <TextInput id="net_pnl" v-model="form.net_pnl" type="text" inputmode="decimal" class="mt-1 block h-14 w-full rounded-2xl border-none bg-gray-50 px-6 font-bold text-gray-900 dark:bg-slate-950 dark:text-white" placeholder="e.g. 150.00 or -50.25" />
                                 <InputError class="mt-2" :message="form.errors.net_pnl" />
                             </div>
                         </div>
@@ -479,43 +567,49 @@ onMounted(() => {
 
                         <div>
                             <InputLabel for="tomorrow_focus" value="Tomorrow's Focus" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <textarea id="tomorrow_focus" v-model="form.tomorrow_focus" rows="3" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="What is your main goal or adjustment for tomorrow's session?"></textarea>
+                            <textarea id="tomorrow_focus" v-model="form.tomorrow_focus" rows="3" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="What is the main adjustment for the next session?"></textarea>
                             <InputError class="mt-2" :message="form.errors.tomorrow_focus" />
                         </div>
 
                         <div>
                             <InputLabel for="daily_content" value="Daily Review / Notes" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <textarea id="daily_content" v-model="form.content" rows="5" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="General summary of the day's trades, emotions, or market behavior..." required></textarea>
+                            <textarea id="daily_content" v-model="form.content" rows="5" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="General summary of the day's trades, emotions, or market behavior." required></textarea>
                             <InputError class="mt-2" :message="form.errors.content" />
                         </div>
-                    </div>
+                    </section>
 
-                    <div v-if="form.type === 'free_note'" class="space-y-6">
+                    <section v-if="form.type === 'free_note'" class="space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Free Note</p>
+                            <h2 class="mt-2 text-xl font-black text-gray-900 dark:text-white">Write a flexible trading note</h2>
+                        </div>
+
                         <div>
                             <InputLabel for="free_content" value="Note Content" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                            <textarea id="free_content" v-model="form.content" rows="12" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Write general notes, ideas, strategies drafts, or general trading topics..." required></textarea>
+                            <textarea id="free_content" v-model="form.content" rows="12" class="mt-1 block w-full rounded-2xl border-none bg-gray-50 p-4 text-sm font-medium leading-relaxed text-gray-700 dark:bg-slate-950 dark:text-slate-300" placeholder="Write general notes, ideas, strategy drafts, or trading topics." required></textarea>
                             <InputError class="mt-2" :message="form.errors.content" />
                         </div>
-                    </div>
+                    </section>
                 </div>
 
-                <aside class="space-y-6 xl:sticky xl:top-24">
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <aside class="space-y-6 xl:sticky xl:top-24 xl:self-start">
+                    <div v-if="form.type === 'trade_review'" class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <template v-if="hasSelectedTrade">
                             <div class="flex items-start justify-between gap-4">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Trade Details</p>
+                                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Selected Trade</p>
                                     <h3 class="mt-2 text-xl font-black text-gray-900 dark:text-white">{{ selectedTrade.symbol }}</h3>
+                                    <p class="mt-1 text-xs font-bold text-gray-400 dark:text-slate-500">#{{ selectedTrade.id }}</p>
                                 </div>
 
                                 <span class="rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
-                                    {{ selectedTrade.type || 'Trade' }}
+                                    {{ formatDirection(selectedTrade.type) }}
                                 </span>
                             </div>
 
                             <div class="mt-5 rounded-2xl bg-gray-50 p-4 dark:bg-slate-950/60">
                                 <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Net PnL</p>
-                                <p class="mt-1 text-2xl font-black" :class="pnlClass">{{ formatNumber(pnlValue) }}</p>
+                                <p class="mt-1 text-2xl font-black" :class="pnlClass">{{ formatMoney(pnlValue) }}</p>
                             </div>
 
                             <div class="mt-5 divide-y divide-gray-100 dark:divide-slate-800">
@@ -524,41 +618,37 @@ onMounted(() => {
                                     <span class="text-right text-sm font-bold text-gray-800 dark:text-slate-200">{{ row.value }}</span>
                                 </div>
                             </div>
-
-                            <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/60 dark:bg-amber-950/20">
-                                <p class="text-xs font-bold leading-relaxed text-amber-800 dark:text-amber-200">
-                                    Review the execution, not just the result. Profit can still be a bad trade, and loss can still be good discipline. Annoying, yes. Useful, also yes.
-                                </p>
-                            </div>
-                        </template>
-
-                        <template v-else-if="form.type === 'trade_review'">
-                            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Trade Details</p>
-                            <div class="mt-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 text-center dark:border-slate-800 dark:bg-slate-950/50">
-                                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gray-400 shadow-sm dark:bg-slate-900 dark:text-slate-500">
-                                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6h13M9 5v6H2m7-6 4 4m-4-4-4 4m4 8 4-4m-4 4-4-4" />
-                                    </svg>
-                                </div>
-                                <h3 class="mt-4 text-sm font-black text-gray-900 dark:text-white">No trade selected</h3>
-                                <p class="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
-                                    Select one closed trade from the linked trade dropdown. The execution detail will appear here so the review is based on real data, not memory theater.
-                                </p>
-                            </div>
                         </template>
 
                         <template v-else>
-                            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Journal Guidance</p>
-                            <div class="mt-4 space-y-3">
-                                <div class="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600 dark:bg-slate-950/60 dark:text-slate-300">Write the market condition clearly.</div>
-                                <div class="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600 dark:bg-slate-950/60 dark:text-slate-300">Record the lesson you can repeat tomorrow.</div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Selected Trade</p>
+                            <div class="mt-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 text-center dark:border-slate-800 dark:bg-slate-950/50">
+                                <h3 class="text-sm font-black text-gray-900 dark:text-white">No trade selected</h3>
+                                <p class="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+                                    Choose a closed trade from the dropdown. The selected trade detail will appear here.
+                                </p>
                             </div>
                         </template>
                     </div>
 
                     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                        <h3 class="text-sm font-bold text-gray-900 dark:text-white">Review Flow</h3>
+                        <div class="mt-4 space-y-3">
+                            <div v-for="step in reviewSteps" :key="step.number" class="flex gap-3 rounded-2xl bg-gray-50 p-3 dark:bg-slate-950/60">
+                                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[10px] font-black text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-300">
+                                    {{ step.number }}
+                                </div>
+                                <div>
+                                    <p class="text-sm font-black text-gray-900 dark:text-white">{{ step.title }}</p>
+                                    <p class="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">{{ step.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <h3 class="text-sm font-bold text-gray-900 dark:text-white">Chart Screenshot</h3>
-                        <p class="mt-1 text-xs text-gray-500 dark:text-slate-400">Attach the chart context for this review.</p>
+                        <p class="mt-1 text-xs text-gray-500 dark:text-slate-400">Attach chart context for this review.</p>
 
                         <div
                             class="group relative mt-4 cursor-pointer rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-4 text-center transition-all hover:border-indigo-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950/30 dark:hover:border-indigo-500/30 dark:hover:bg-slate-900"
