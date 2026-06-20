@@ -23,8 +23,11 @@ const emit = defineEmits(['verify']);
                     {{ setupLabel }}
                 </p>
                 <h2 class="mt-2 text-lg font-black text-slate-950 dark:text-white">
-                    Follow these steps in MT5
+                    Ikuti langkah ini di MT5
                 </h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+                    Kerjakan berurutan. Setelah EA ditempel ke chart, klik Verify untuk memastikan payload benar-benar masuk ke aplikasi.
+                </p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a
