@@ -28,8 +28,7 @@ const {
     tradesOpen,
     toggleTradesMenu,
     menuItems,
-    tradesSubmenu,
-    isPro
+    tradesSubmenu
 } = useSidebar();
 
 </script>
@@ -183,16 +182,7 @@ const {
 
     </nav>
 
-    <!-- Footer Branding -->
-    <div class="p-6">
-      <div v-if="sidebarOpen" class="rounded-2xl p-4 text-center relative overflow-hidden group transition-all" :class="[isPro ? 'bg-indigo-500/10 border border-indigo-500/20' : 'bg-white/5 border border-white/5']">
-        <div v-if="isPro" class="absolute top-0 right-0 w-16 h-16 bg-indigo-500/10 rounded-full -mr-8 -mt-8 blur-2xl"></div>
-        <div class="relative z-10">
-          <p class="text-[9px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1.5">{{ isPro ? 'Pro Member' : 'Free Plan' }}</p>
-          <p class="text-[11px] font-medium text-slate-400 leading-tight">{{ isPro ? 'Unlimited Access Active' : 'Upgrade to Pro for more' }}</p>
-        </div>
-      </div>
-    </div>
+
   </aside>
 
   <!-- Add Portfolio Modal Extracted -->
