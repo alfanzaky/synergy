@@ -5,14 +5,13 @@ const LEGACY_STORAGE_KEY = 'ultrader_ui_preferences';
 
 const defaultPreferences = {
     fontFamily: 'inter',
-    textScale: 'compact',
+    textScale: 'sm',
     accentColor: 'indigo',
     density: 'comfortable',
     radius: 'rounded',
     reduceMotion: false
 };
 
-// Singleton state
 const preferences = ref({ ...defaultPreferences });
 const isAppearancePanelOpen = ref(false);
 
@@ -24,10 +23,18 @@ const fontOptions = [
 ];
 
 const textScaleOptions = [
-    { value: 'compact', label: 'Compact', css: '14px' },
-    { value: 'normal', label: 'Normal', css: '15px' },
-    { value: 'large', label: 'Large', css: '16px' },
+    { value: 'xs', label: 'XS', name: 'Extra Small', css: '13px', previewClass: 'text-xs' },
+    { value: 'sm', label: 'S', name: 'Small', css: '14px', previewClass: 'text-sm' },
+    { value: 'md', label: 'M', name: 'Medium', css: '15px', previewClass: 'text-base' },
+    { value: 'lg', label: 'L', name: 'Large', css: '16px', previewClass: 'text-lg' },
+    { value: 'xl', label: 'XL', name: 'Extra Large', css: '17px', previewClass: 'text-xl' },
 ];
+
+const legacyTextScaleMap = {
+    compact: 'sm',
+    normal: 'md',
+    large: 'lg',
+};
 
 const accentOptions = [
     { value: 'indigo', label: 'Indigo', hex: '#4f46e5', rgb: '79, 70, 229' },
@@ -64,6 +71,10 @@ const normalizePreferenceValue = (key, value) => {
         return Boolean(value);
     }
 
+    if (key === 'textScale' && legacyTextScaleMap[value]) {
+        return legacyTextScaleMap[value];
+    }
+
     if (!allowedValues[key]?.includes(value)) {
         return defaultPreferences[key];
     }
@@ -87,16 +98,14 @@ const applyPreferencesToDom = () => {
     const root = document.documentElement;
     const prefs = preferences.value;
 
-    // Apply font family
     const font = fontOptions.find(f => f.value === prefs.fontFamily) || fontOptions[0];
     root.style.setProperty('--ut-font-family', font.css);
     root.dataset.uiFont = font.value;
 
-    // Apply text size
-    const size = textScaleOptions.find(s => s.value === prefs.textScale) || textScaleOptions[0];
+    const size = textScaleOptions.find(s => s.value === prefs.textScale) || textScaleOptions[1];
     root.style.setProperty('--ut-font-size', size.css);
+    root.dataset.uiTextScale = size.value;
 
-    // Apply accent color
     const accent = accentOptions.find(a => a.value === prefs.accentColor) || accentOptions[0];
     root.style.setProperty('--ut-accent-color', accent.hex);
     root.style.setProperty('--ut-accent-rgb', accent.rgb);
@@ -104,7 +113,6 @@ const applyPreferencesToDom = () => {
     root.style.setProperty('--ut-accent-muted', `rgba(${accent.rgb}, 0.18)`);
     root.dataset.accentColor = accent.value;
 
-    // Apply datasets for density, radius, reduce motion
     root.dataset.uiDensity = prefs.density;
     root.dataset.uiRadius = prefs.radius;
     root.dataset.reduceMotion = prefs.reduceMotion ? 'true' : 'false';
