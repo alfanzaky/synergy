@@ -184,14 +184,14 @@ const pnlClass = (pnl) => {
                         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Previous pending review page"
                     >
-                        &lt;
+                        Back
                     </Link>
                     <span
                         v-else
                         class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
-                        &lt;
+                        Back
                     </span>
 
                     <span class="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-indigo-600 px-2.5 font-black text-white shadow-sm">
@@ -206,14 +206,14 @@ const pnlClass = (pnl) => {
                         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white font-black text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         aria-label="Next pending review page"
                     >
-                        &gt;
+                        Next
                     </Link>
                     <span
                         v-else
                         class="inline-flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 font-black text-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-700"
                         aria-disabled="true"
                     >
-                        &gt;
+                        Next
                     </span>
                 </div>
             </div>
