@@ -39,11 +39,14 @@ class JournalCreateSelectedTradeTest extends TestCase
             'closed_at' => '2026-01-01 10:00:00',
         ]);
 
-        foreach (range(1, 55) as $day) {
+        foreach (range(1, 55) as $offset) {
+            $month = $offset <= 28 ? 3 : 4;
+            $day = $offset <= 28 ? $offset : $offset - 28;
+
             $this->createTradeRecord($user->id, $portfolio->id, [
                 'symbol' => 'EURUSD',
-                'opened_at' => sprintf('2026-03-%02d 09:00:00', $day),
-                'closed_at' => sprintf('2026-03-%02d 10:00:00', $day),
+                'opened_at' => sprintf('2026-%02d-%02d 09:00:00', $month, $day),
+                'closed_at' => sprintf('2026-%02d-%02d 10:00:00', $month, $day),
             ]);
         }
 
