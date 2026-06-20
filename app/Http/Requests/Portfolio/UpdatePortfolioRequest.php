@@ -20,6 +20,11 @@ class UpdatePortfolioRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'currency' => ['required', 'string', 'max:10'],
+            'connection_type' => ['nullable', 'string', Rule::in(['manual', 'broker', 'webhook'])],
+            'broker_platform' => ['nullable', 'string', Rule::in(['mt4', 'mt5', 'other'])],
+            'broker_name' => ['nullable', 'string', 'max:255'],
+            'broker_server' => ['nullable', 'string', 'max:255'],
+            'meta_api_account_id' => ['nullable', 'string', 'max:255'],
             'broker_timezone' => ['nullable', 'integer', 'between:-12,14'],
             'broker_timezone_mode' => ['nullable', 'string', Rule::in([
                 BrokerTimeResolver::MODE_FIXED_OFFSET,
