@@ -30,7 +30,7 @@ defineProps({
             <div class="max-w-7xl mx-auto flex items-center justify-between">
                 <Link href="/" class="flex items-center gap-3 group">
                     <ApplicationLogo class="h-10 w-10 fill-indigo-500 drop-shadow-[0_0_10px_rgba(99,102,241,0.5)] group-hover:drop-shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300" />
-                    <span class="text-2xl font-bold tracking-tight text-white italic">ULTRA<span class="text-indigo-400">TRADER</span></span>
+                    <span class="text-2xl font-bold tracking-tight text-white italic">SYN<span class="text-indigo-400">ERGY</span></span>
                 </Link>
 
                 <div v-if="canLogin" class="flex gap-4 items-center">
@@ -157,7 +157,7 @@ defineProps({
         <footer class="py-10 border-t border-slate-900 text-center relative z-10">
             <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-xs text-slate-500 font-medium">
-                    &copy; 2026 UltraTrader Pro. All rights reserved.
+                    &copy; 2026 Synergy. All rights reserved.
                 </p>
                 <div class="text-[10px] text-slate-600 font-bold uppercase tracking-widest">
                     Laravel v{{ laravelVersion }} &bull; PHP v{{ phpVersion }}

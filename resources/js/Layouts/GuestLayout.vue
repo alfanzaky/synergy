@@ -18,7 +18,7 @@ const { isPageLoading } = useLoadingState();
             <img 
                 src="/images/auth-bg.png" 
                 class="absolute inset-0 h-full w-full object-cover brightness-[0.4] contrast-125"
-                alt="UltraTrader Background"
+                alt="Synergy Background"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
             
@@ -27,7 +27,7 @@ const { isPageLoading } = useLoadingState();
                     <Link href="/">
                         <div class="flex items-center gap-3">
                             <ApplicationLogo class="h-16 w-16 fill-indigo-500 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]" />
-                            <span class="text-3xl font-bold tracking-tight text-white italic">ULTRA<span class="text-indigo-400">TRADER</span></span>
+                            <span class="text-3xl font-bold tracking-tight text-white italic">SYN<span class="text-indigo-400">ERGY</span></span>
                         </div>
                     </Link>
                 </div>
@@ -50,7 +50,7 @@ const { isPageLoading } = useLoadingState();
                 <div class="mb-10 lg:hidden">
                     <Link href="/" class="flex items-center justify-center gap-3">
                         <ApplicationLogo class="h-12 w-12 fill-indigo-500" />
-                        <span class="text-2xl font-bold tracking-tight text-white italic">ULTRA<span class="text-indigo-400">TRADER</span></span>
+                        <span class="text-2xl font-bold tracking-tight text-white italic">SYN<span class="text-indigo-400">ERGY</span></span>
                     </Link>
                 </div>
 

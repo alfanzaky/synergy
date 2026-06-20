@@ -25,7 +25,7 @@ const submit = () => {
         <Head title="Create Account" />
 
         <div class="mb-10">
-            <h2 class="text-3xl font-black text-white tracking-tight">Join UltraTrader</h2>
+            <h2 class="text-3xl font-black text-white tracking-tight">Join Synergy</h2>
             <p class="mt-2 text-slate-400 font-medium italic">Mulai dokumentasi perjalanan trading profesional Anda hari ini.</p>
         </div>
 
