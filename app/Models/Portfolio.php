@@ -20,6 +20,7 @@ class Portfolio extends Model
         'currency',
         'connection_type',
         'broker_platform',
+        'broker_name',
         'meta_api_account_id',
         'broker_server',
         'connection_status',
