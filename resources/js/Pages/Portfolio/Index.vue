@@ -4,8 +4,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useFormatter } from '@/Composables/useFormatter';
-import { useToast } from '@/Composables/useToast';
-import { Wallet, Copy } from 'lucide-vue-next';
+import { Wallet } from 'lucide-vue-next';
 import AddPortfolioModal from '@/Components/Domain/Portfolio/AddPortfolioModal.vue';
 
 const props = defineProps({
@@ -16,21 +15,10 @@ const props = defineProps({
 });
 
 const { formatCurrency, formatDateTime: formatDate } = useFormatter();
-const toast = useToast();
-
-const showToken = ref({});
-const toggleToken = (id) => {
-    showToken.value[id] = !showToken.value[id];
-};
 
 const showAddPortfolioModal = ref(false);
 const openAddPortfolioModal = () => showAddPortfolioModal.value = true;
 const closeAddPortfolioModal = () => showAddPortfolioModal.value = false;
-
-const copyToken = (token) => {
-    navigator.clipboard.writeText(token);
-    toast.success('Webhook token berhasil disalin ke clipboard');
-};
 
 // --- Live Data Refresh Section ---
 let refreshInterval = null;
