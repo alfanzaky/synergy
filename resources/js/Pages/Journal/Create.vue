@@ -286,59 +286,62 @@ onMounted(() => {
             :back-href="route('journal.index')"
             back-label="Back to Journal"
             :show-icon="true"
-        >
-            <template #subnav>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button
-                        v-for="typeOpt in typeOptions"
-                        :key="typeOpt.value"
-                        type="button"
-                        @click="switchJournalType(typeOpt.value)"
-                        class="rounded-full px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
-                        :class="form.type === typeOpt.value
-                            ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 dark:bg-emerald-500 dark:text-slate-950'
-                            : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-900 dark:hover:text-white'"
-                    >
-                        {{ typeOpt.label }}
-                    </button>
-                </div>
-            </template>
-        </JournalTopBar>
+        />
 
-        <div class="mt-3 min-h-[calc(100vh-14rem)]">
+        <div class="mt-3 min-h-[calc(100vh-12.5rem)]">
             <form
                 @submit.prevent="submit"
-                class="grid min-h-[calc(100vh-14rem)] grid-cols-1 gap-4"
+                class="grid min-h-[calc(100vh-12.5rem)] grid-cols-1 gap-4"
                 :class="form.type === 'trade_review' ? '2xl:grid-cols-[minmax(0,1fr)_280px]' : '2xl:grid-cols-1'"
             >
-                <section class="flex min-h-[calc(100vh-14rem)] flex-col overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div class="border-b border-gray-100 bg-gray-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/40">
-                        <div class="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_180px]">
-                            <div>
-                                <InputLabel for="title" value="Title" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <TextInput
-                                    id="title"
-                                    v-model="form.title"
-                                    type="text"
-                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
-                                    placeholder="e.g. XAUUSD London rejection"
-                                    required
-                                    autofocus
-                                    @input="handleTitleInput"
-                                />
-                                <InputError class="mt-1" :message="form.errors.title" />
+                <section class="flex min-h-[calc(100vh-12.5rem)] flex-col overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div class="border-b border-gray-100 bg-gray-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/40">
+                        <div class="flex flex-col gap-3 2xl:flex-row 2xl:items-end 2xl:justify-between">
+                            <div class="grid min-w-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_180px]">
+                                <div>
+                                    <InputLabel for="title" value="Title" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <TextInput
+                                        id="title"
+                                        v-model="form.title"
+                                        type="text"
+                                        class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
+                                        placeholder="e.g. XAUUSD London rejection"
+                                        required
+                                        autofocus
+                                        @input="handleTitleInput"
+                                    />
+                                    <InputError class="mt-1" :message="form.errors.title" />
+                                </div>
+
+                                <div>
+                                    <InputLabel for="entry_date" value="Date" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                    <TextInput
+                                        id="entry_date"
+                                        v-model="form.entry_date"
+                                        type="date"
+                                        class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
+                                        required
+                                    />
+                                    <InputError class="mt-1" :message="form.errors.entry_date" />
+                                </div>
                             </div>
 
-                            <div>
-                                <InputLabel for="entry_date" value="Date" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                <TextInput
-                                    id="entry_date"
-                                    v-model="form.entry_date"
-                                    type="date"
-                                    class="block h-10 w-full rounded-xl border-none bg-white px-3 text-sm font-black text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-emerald-100 dark:bg-slate-900 dark:text-white dark:focus:ring-emerald-500/10"
-                                    required
-                                />
-                                <InputError class="mt-1" :message="form.errors.entry_date" />
+                            <div class="shrink-0">
+                                <InputLabel value="Journal Type" class="mb-1 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                                <div class="grid grid-cols-3 overflow-hidden rounded-2xl bg-white p-1 shadow-sm ring-1 ring-gray-200 dark:bg-slate-900 dark:ring-slate-800">
+                                    <button
+                                        v-for="typeOpt in typeOptions"
+                                        :key="typeOpt.value"
+                                        type="button"
+                                        @click="switchJournalType(typeOpt.value)"
+                                        class="h-9 whitespace-nowrap rounded-xl px-3 text-[10px] font-black uppercase tracking-widest transition-all"
+                                        :class="form.type === typeOpt.value
+                                            ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 dark:bg-emerald-500 dark:text-slate-950'
+                                            : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
+                                    >
+                                        {{ typeOpt.label }}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
