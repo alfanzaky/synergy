@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import {
     ChevronLeft,
@@ -355,15 +356,12 @@ const {
                             </span>
                         </div>
                     </div>
-                    <span
-                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-wider mt-1"
-                        :class="form.type === 'buy'
+                    <Badge  :variant="form.type === 'buy'
                             ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                            : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400'"
-                    >
+                            : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400'" size="sm">
                         <component :is="form.type === 'buy' ? TrendingUp : TrendingDown" class="h-3 w-3" />
                         {{ form.type }}
-                    </span>
+                    </Badge>
                 </div>
 
                 <!-- Stat Grid -->

@@ -4,6 +4,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { useFormatter } from '@/Composables/useFormatter';
 import { Wallet } from 'lucide-vue-next';
+import Badge from '@/Components/Common/Badge.vue';
 import AddPortfolioModal from '@/Components/Domain/Portfolio/AddPortfolioModal.vue';
 
 const props = defineProps({
@@ -45,18 +46,18 @@ const statusClasses = (status) => {
     const normalized = String(status || '').toLowerCase();
 
     if (['connected', 'completed', 'success', 'healthy', 'synced'].includes(normalized)) {
-        return 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800/50';
+        return 'success';
     }
 
     if (['failed', 'error', 'disconnected', 'stale'].includes(normalized)) {
-        return 'bg-rose-50 text-rose-600 border-rose-100 dark:bg-rose-900/20 dark:text-rose-400 dark:border-rose-800/50';
+        return 'danger';
     }
 
     if (['running', 'processing', 'pending', 'queued', 'syncing'].includes(normalized)) {
-        return 'bg-sky-50 text-sky-600 border-sky-100 dark:bg-sky-900/20 dark:text-sky-400 dark:border-sky-800/50';
+        return 'info';
     }
 
-    return 'bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800/50';
+    return 'warning';
 };
 
 const brokerTimezoneText = (portfolio) => {
@@ -146,12 +147,13 @@ onUnmounted(() => {
                             <span v-if="portfolio.is_default" class="text-2xs font-bold text-indigo-500 uppercase tracking-widest mt-1.5 block">Primary</span>
                         </div>
                     </div>
-                    <span 
-                        class="px-2 py-0.5 rounded-full text-2xs font-bold uppercase tracking-widest border shrink-0"
-                        :class="portfolio.connection_type === 'broker' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50' : 'bg-gray-50 dark:bg-slate-800 text-gray-500 dark:text-slate-500 border-gray-100 dark:border-slate-700'"
+                    <Badge 
+                        size="sm"
+                        class="shrink-0"
+                        :variant="portfolio.connection_type === 'broker' ? 'success' : 'secondary'"
                     >
                         {{ connectionModeLabel(portfolio) }}
-                    </span>
+                    </Badge>
                 </div>
 
                 <!-- Financial Snapshot -->
@@ -214,24 +216,24 @@ onUnmounted(() => {
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Connection</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.connection_status)">
+                            <Badge size="sm" :variant="statusClasses(portfolio.connection_status)">
                                 {{ statusLabel(portfolio.connection_status) }}
-                            </span>
+                            </Badge>
                         </div>
                         <div class="text-right">
                             <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">MT5 Sync</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.mt5_sync_status)">
+                            <Badge size="sm" :variant="statusClasses(portfolio.mt5_sync_status)">
                                 {{ statusLabel(portfolio.mt5_sync_status) }}
-                            </span>
+                            </Badge>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Symbol Specs</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.symbol_specs_status)">
+                            <Badge size="sm" :variant="statusClasses(portfolio.symbol_specs_status)">
                                 {{ statusLabel(portfolio.symbol_specs_status) }}
-                            </span>
+                            </Badge>
                         </div>
                         <div class="text-right">
                             <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Server TZ</div>

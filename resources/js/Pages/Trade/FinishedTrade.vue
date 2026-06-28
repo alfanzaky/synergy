@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Deferred, Link } from '@inertiajs/vue3';
 import FilterBar from '@/Components/Shared/FilterBar.vue';
@@ -128,14 +129,9 @@ const finishedTradeFilterFields = [
               </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
-              <span
-                class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide border"
-                :class="trade.type === 'buy'
-                  ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50'
-                  : 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-800/50'"
-              >
+              <Badge  :variant="trade.type === 'buy' ? 'success' : 'danger'" size="lg">
                 {{ trade.type === 'buy' ? 'Long' : 'Short' }}
-              </span>
+              </Badge>
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               <div class="text-slate-700 dark:text-slate-300">In: <span class="text-slate-500 dark:text-slate-400 font-medium">{{ formatDate(trade.opened_at) }}</span></div>

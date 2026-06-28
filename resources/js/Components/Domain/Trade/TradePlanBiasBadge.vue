@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { computed } from 'vue';
 import { TrendingUp, TrendingDown, Minus, HelpCircle, MoveHorizontal } from 'lucide-vue-next';
 
@@ -23,11 +24,8 @@ const config = computed(() => {
 </script>
 
 <template>
-    <span
-        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1"
-        :class="config.class"
-    >
+    <Badge  :variant="config.class" size="sm">
         <component :is="config.icon" class="w-3 h-3" />
         {{ config.label }}
-    </span>
+    </Badge>
 </template>

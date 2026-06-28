@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import Modal from '@/Components/Common/Modal.vue';
 import { computed, watch } from 'vue';
 import { useSymbolSearch } from '@/Composables/useSymbolSearch';
@@ -185,17 +186,13 @@ watch(
                                             {{ symbolLabel(item) }}
                                         </h4>
 
-                                        <span
-                                            v-if="item.broker_spec_status_label"
-                                            class="hidden rounded-full px-2 py-0.5 text-2xs font-black uppercase tracking-wide sm:inline-flex"
-                                            :class="item.broker_spec_tone === 'success'
+                                        <Badge v-if="item.broker_spec_status_label" :variant="item.broker_spec_tone === 'success'
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
                                                 : item.broker_spec_tone === 'warning'
                                                     ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'
-                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'"
-                                        >
+                                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'" size="sm">
                                             {{ item.broker_spec_status_label }}
-                                        </span>
+                                        </Badge>
                                     </div>
 
                                     <p class="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">

@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { Link } from '@inertiajs/vue3';
 import { useFormatter } from '@/Composables/useFormatter';
 
@@ -51,12 +52,9 @@ const tradeDirectionClass = (type) => type === 'buy'
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span
-                        class="inline-flex rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1"
-                        :class="entryTypeClass(entry.type)"
-                    >
+                    <Badge  :variant="entryTypeClass(entry.type)" size="sm">
                         {{ entryTypeLabel(entry.type) }}
-                    </span>
+                    </Badge>
                     <span class="text-xs font-bold text-slate-400 dark:text-slate-500">
                         {{ formatDate(entry.entry_date) }}
                     </span>
@@ -98,13 +96,10 @@ const tradeDirectionClass = (type) => type === 'buy'
                 </div>
 
                 <div v-if="entry.mistake_tags?.length" class="mt-3 flex flex-wrap gap-1.5">
-                    <span
-                        v-for="tag in entry.mistake_tags"
-                        :key="tag"
-                        class="rounded-full bg-rose-50 px-2.5 py-1 text-2xs font-black uppercase tracking-widest text-rose-600 dark:bg-rose-500/10 dark:text-rose-300"
-                    >
+                    <Badge v-for="tag in entry.mistake_tags"
+                        :key="tag" variant="danger" size="sm">
                         {{ tag }}
-                    </span>
+                    </Badge>
                 </div>
             </div>
 

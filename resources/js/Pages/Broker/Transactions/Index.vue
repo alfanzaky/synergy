@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Deferred } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -125,12 +126,9 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                         {{ formatDateTime(tx.transacted_at) }}
                     </td>
                     <td class="px-6 py-4">
-                        <span
-                            class="inline-flex items-center px-3 py-1 rounded-full text-2xs font-black uppercase tracking-widest border"
-                            :class="getTrendClass(tx.type, 'badge')"
-                        >
+                        <Badge  :variant="getTrendClass(tx.type, 'badge')" size="sm">
                             {{ tx.type }}
-                        </span>
+                        </Badge>
                     </td>
                     <td class="px-6 py-4 text-right font-black whitespace-nowrap text-base antialiased tracking-tight" :class="getTrendClass(tx.type, 'text')">
                         {{ getAmountSign(tx.type) }}{{ formatCurrency(tx.amount, currency) }}

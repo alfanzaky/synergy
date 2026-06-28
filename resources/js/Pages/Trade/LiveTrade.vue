@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import FilterBar from '@/Components/Shared/FilterBar.vue';
 import Table from '@/Components/Common/Table.vue';
+import Badge from '@/Components/Common/Badge.vue';
 import { TrendingUp, RefreshCw } from 'lucide-vue-next';
 import { useMt5Trade } from '@/Composables/useMt5Trade';
 import { useFormatter } from '@/Composables/useFormatter';
@@ -89,7 +90,7 @@ watch(tradeEventTrigger, reloadData);
         </template>
         <template #row="{ item: trade }">
           <td class="px-6 py-4 whitespace-nowrap"><button @click="selectSymbol(trade.symbol)" class="font-bold text-slate-900 dark:text-white border shadow-sm px-2.5 py-1 rounded-md text-xs transition-all duration-150" :class="selectedSymbol === trade.symbol ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-900/25 ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-500'">{{ trade.symbol }}</button></td>
-          <td class="px-6 py-4 whitespace-nowrap"><span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide border w-fit" :class="trade.type === 'buy' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50' : 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-800/50'">{{ trade.type === 'buy' ? 'Long' : 'Short' }}</span><span v-if="trade.is_virtual" class="ml-2 text-2xs font-bold text-indigo-500 uppercase tracking-tighter">Syncing...</span></td>
+          <td class="px-6 py-4 whitespace-nowrap"><Badge :variant="trade.type === 'buy' ? 'success' : 'danger'" size="lg">{{ trade.type === 'buy' ? 'Long' : 'Short' }}</Badge><span v-if="trade.is_virtual" class="ml-2 text-2xs font-bold text-indigo-500 uppercase tracking-tighter">Syncing...</span></td>
           <td class="px-6 py-4 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium text-xs"><div>{{ formatDate(trade.opened_at) }}</div><div class="mt-1 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{{ displayTimezoneLabel }}</div></td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-slate-700 dark:text-slate-300 font-medium">{{ trade.volume }}</td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-xs"><div class="text-slate-900 dark:text-white font-medium">{{ formatCurrency(trade.entry_price, trade.portfolio?.currency) }}</div></td>
@@ -114,13 +115,13 @@ watch(tradeEventTrigger, reloadData);
         </template>
         <template #row="{ item: order }">
           <td class="px-6 py-4 whitespace-nowrap"><button @click="selectSymbol(order.symbol)" class="font-bold text-slate-900 dark:text-white border shadow-sm px-2.5 py-1 rounded-md text-xs transition-all duration-150" :class="selectedSymbol === order.symbol ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-900/25 ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-500'">{{ order.symbol }}</button></td>
-          <td class="px-6 py-4 whitespace-nowrap"><span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide border w-fit" :class="order.type.includes('buy') ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50' : 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-800/50'">{{ order.type_label }}</span></td>
+          <td class="px-6 py-4 whitespace-nowrap"><Badge :variant="order.type.includes('buy') ? 'success' : 'danger'" size="lg">{{ order.type_label }}</Badge></td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-slate-700 dark:text-slate-300 font-medium">{{ order.volume }}</td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-xs text-slate-900 dark:text-white font-semibold">{{ formatCurrency(order.price_order, $page.props.currentPortfolio?.currency) }}</td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-xs"><div class="text-rose-600 dark:text-rose-400 font-semibold">{{ order.sl ? formatCurrency(order.sl, $page.props.currentPortfolio?.currency) : '—' }}</div></td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-xs"><div class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ order.tp ? formatCurrency(order.tp, $page.props.currentPortfolio?.currency) : '—' }}</div></td>
           <td class="px-6 py-4 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium text-xs"><div>{{ order.placed_at ? formatDate(order.placed_at) : '—' }}</div><div v-if="order.placed_at" class="mt-1 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{{ displayTimezoneLabel }}</div></td>
-          <td class="px-6 py-4 whitespace-nowrap text-center"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-bold uppercase tracking-wider" :class="order.is_live ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400 border border-indigo-100/50 dark:border-indigo-850' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'"><span class="w-1.5 h-1.5 rounded-full" :class="order.is_live ? 'bg-indigo-500 animate-pulse' : 'bg-slate-400'"></span>{{ order.is_live ? 'Live' : 'Synced' }}</span></td>
+          <td class="px-6 py-4 whitespace-nowrap text-center"><Badge :variant="order.is_live ? 'primary' : 'secondary'" size="sm" :dot="true" :pulsing="order.is_live">{{ order.is_live ? 'Live' : 'Synced' }}</Badge></td>
           <td class="px-6 py-4 whitespace-nowrap text-right text-xs font-semibold text-slate-700 dark:text-slate-300">{{ getOrderDistance(order) ? formatCurrency(getOrderDistance(order), $page.props.currentPortfolio?.currency) : '—' }}</td>
         </template>
       </Table>

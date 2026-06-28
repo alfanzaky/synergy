@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { Deferred, Link } from '@inertiajs/vue3';
 import { useFormatter } from '@/Composables/useFormatter';
 import { computed } from 'vue';
@@ -112,9 +113,9 @@ const pnlClass = (pnl) => {
                         Trades that need a lesson
                     </h2>
                 </div>
-                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-black text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
+                <Badge  variant="primary" size="lg">
                     {{ totalTrades }}
-                </span>
+                </Badge>
             </div>
 
             <div v-if="tradeList.length > 0" class="mt-4 max-h-[420px] space-y-3 overflow-y-auto pr-1">

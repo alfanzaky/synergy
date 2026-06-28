@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -32,10 +33,7 @@ const config = computed(() => {
 </script>
 
 <template>
-    <span
-        class="inline-flex items-center rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1"
-        :class="config.class"
-    >
+    <Badge  :variant="config.class" size="sm">
         {{ config.label }}
-    </span>
+    </Badge>
 </template>

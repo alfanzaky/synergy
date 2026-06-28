@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import { computed } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import InputError from '@/Components/Common/InputError.vue';
@@ -148,9 +149,9 @@ const updateValue = (event) => {
     <div>
         <div class="flex items-center justify-between gap-3">
             <InputLabel for="trade-symbol" value="Symbol" />
-            <span class="rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest" :class="badgeClass">
+            <Badge  :variant="badgeClass" size="sm">
                 {{ badgeLabel }}
-            </span>
+            </Badge>
         </div>
 
         <input

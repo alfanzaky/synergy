@@ -8,6 +8,7 @@ import InputError from '@/Components/Common/InputError.vue';
 import { useJournalForm } from '@/Composables/useJournalForm';
 import JournalTopBar from '@/Components/Domain/Journal/JournalTopBar.vue';
 import JournalTradeDetailPanel from '@/Components/Domain/Journal/JournalTradeDetailPanel.vue';
+import Badge from '@/Components/Common/Badge.vue';
 
 const props = defineProps({
     trades: {
@@ -158,16 +159,16 @@ const tradeOptionLabel = (trade) => (
     `${trade.symbol} · ${formatDirection(trade.type)} · Vol ${formatVolume(trade.volume)} · #${trade.id}`
 );
 
-const tradeDirectionClass = computed(() => {
+const tradeDirectionVariant = computed(() => {
     if (selectedTrade.value?.type === 'buy') {
-        return 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:ring-emerald-900';
+        return 'success';
     }
 
     if (selectedTrade.value?.type === 'sell') {
-        return 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-950/30 dark:text-rose-300 dark:ring-rose-900';
+        return 'danger';
     }
 
-    return 'bg-gray-50 text-gray-700 ring-gray-200 dark:bg-slate-950 dark:text-slate-300 dark:ring-slate-800';
+    return 'secondary';
 });
 
 const pnlValue = computed(() => {
@@ -351,9 +352,9 @@ onMounted(() => {
                                 <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
                                     <div class="flex items-center justify-between gap-3">
                                         <InputLabel for="trade_id" value="Linked Trade" class="ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
-                                        <span v-if="hasSelectedTrade" class="inline-flex rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1" :class="tradeDirectionClass">
+                                        <Badge v-if="hasSelectedTrade" :variant="tradeDirectionVariant" size="sm">
                                             {{ formatDirection(selectedTrade.type) }}
-                                        </span>
+                                        </Badge>
                                     </div>
 
                                     <select

@@ -1,4 +1,5 @@
 <script setup>
+import Badge from '@/Components/Common/Badge.vue';
 import Modal from '@/Components/Common/Modal.vue';
 import { useFormatter } from '@/Composables/useFormatter';
 import {
@@ -72,9 +73,9 @@ const statusIcon = (status) => {
                                 <component :is="statusIcon(selectedSymbol.status)" class="h-3.5 w-3.5" />
                                 {{ selectedSymbol.status_label }}
                             </span>
-                            <span class="inline-flex rounded-full border border-slate-200 bg-white px-2.5 py-1 text-2xs font-black uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                            <Badge  variant="secondary" size="sm">
                                 {{ selectedSymbol.is_used_in_trades ? 'Used in trades' : 'No trades yet' }}
-                            </span>
+                            </Badge>
                         </div>
 
                         <h2 class="mt-3 break-all font-mono text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">
