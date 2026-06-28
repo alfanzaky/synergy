@@ -27,7 +27,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="sticky -top-0 z-30 -mx-6 -mt-6 mb-8 border-b border-gray-100 bg-white/75 px-4 py-4 backdrop-blur-xl transition-all duration-300 dark:border-slate-800 dark:bg-slate-900/75 sm:-top-6 sm:px-6">
+    <div class="sticky top-0 z-30 mb-0 border-b border-gray-100 bg-white/75 px-4 py-4 backdrop-blur-xl transition-all duration-300 dark:border-slate-800 dark:bg-slate-900/75 sm:px-6">
         <div class="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex min-w-0 items-center gap-3">
                 <Link

@@ -103,7 +103,8 @@ const entriesQueryParams = computed(() => {
     <AuthenticatedLayout>
         <Head title="Trading Journal" />
 
-        <JournalTopBar
+        <template #header>
+            <JournalTopBar
             title="Review Center"
             subtitle="Use this page to review closed trades, write daily process notes, and find the mistakes that keep repeating."
         >
@@ -188,6 +189,7 @@ const entriesQueryParams = computed(() => {
                 </div>
             </template>
         </JournalTopBar>
+        </template>
 
         <!-- Main Content Area with 60/40 Split -->
         <div class="mt-6">

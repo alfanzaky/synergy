@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue';
 import { Loader2, Save, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next';
-
+import Button from '@/Components/Common/Button.vue';
 const props = defineProps({
     profile: {
         type: Object,

@@ -208,13 +208,15 @@ onMounted(() => {
 <template>
     <AuthenticatedLayout>
         <Head title="Edit Journal Review" />
-        <JournalTopBar
+        <template #header>
+            <JournalTopBar
             title="Edit Trade Review"
             subtitle="Capture the setup, emotion, mistake, and lesson behind this trade."
             :back-href="route('journal.index')"
             back-label="Back to Journal"
             :show-icon="true"
         />
+        </template>
 
         <div class="space-y-6 mt-6">
 

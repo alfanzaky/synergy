@@ -56,8 +56,8 @@ const brokerTimeStatusClass = (status) => ({
 <template>
     <AuthenticatedLayout>
         <Head title="MT5 Diagnostics" />
-        <div class="space-y-6">
-            <div class="sticky -top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-[72px] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
+        <template #header>
+            <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-[72px] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-indigo-950/40">
                         <RadioTower class="w-5 h-5 text-white" :stroke-width="2.5" />
@@ -72,6 +72,8 @@ const brokerTimeStatusClass = (status) => ({
                     <option v-for="item in portfolios" :key="item.id" :value="item.id">{{ item.name }}</option>
                 </select>
             </div>
+        </template>
+        <div class="space-y-6">
 
             <div v-if="!portfolio" class="rounded-3xl border border-dashed border-gray-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
                 <p class="text-sm font-bold text-slate-700 dark:text-slate-300">Create a portfolio before configuring MT5 sync.</p>

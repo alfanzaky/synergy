@@ -44,8 +44,8 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
 <template>
     <AuthenticatedLayout>
         <Head title="Broker Transactions" />
-        <!-- Standardized Header (Matching Dashboard) -->
-        <div class="sticky -top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-[72px] shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+        <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-[72px] shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-indigo-900/50">
                     <ArrowLeftRight class="w-5 h-5 text-white" :stroke-width="2.5" />
@@ -72,6 +72,7 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                 </div>
             </div>
         </div>
+        </template>
 
         <!-- Summary Cards (Standardized with StatCard) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 mb-8 items-stretch">

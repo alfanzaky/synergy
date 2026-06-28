@@ -42,7 +42,8 @@ const {
     <AuthenticatedLayout>
         <Head title="Add Manual Trade" />
         <!-- Page Header -->
-        <div class="sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-6 h-[68px] flex items-center gap-3 border-b border-gray-100/80 dark:border-slate-800/80">
+        <template #header>
+ <div class="sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl mb-0 px-6 h-[68px] flex items-center gap-3 border-b border-gray-100/80 dark:border-slate-800/80">
             <Link
                 :href="form.status === 'closed' ? route('trades.history') : route('trades.index')"
                 class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
@@ -54,6 +55,7 @@ const {
                 <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1 leading-none uppercase tracking-widest">Log an open or completed trade</p>
             </div>
         </div>
+        </template>
 
         <!-- Empty State: No Portfolios -->
         <div v-if="!hasPortfolios" class="max-w-md mx-auto text-center py-16">

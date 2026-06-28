@@ -260,13 +260,15 @@ onMounted(() => {
     <AuthenticatedLayout>
         <Head :title="activeType.title" />
 
-        <JournalTopBar
+        <template #header>
+            <JournalTopBar
             :title="activeType.title"
             :subtitle="activeType.subtitle"
             :back-href="route('journal.index')"
             back-label="Back to Journal"
             :show-icon="true"
         />
+        </template>
 
         <div class="mt-3 min-h-[calc(100vh-12.5rem)]">
             <form

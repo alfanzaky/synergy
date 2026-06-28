@@ -14,13 +14,15 @@ defineProps({
 <template>
     <AuthenticatedLayout>
         <Head title="Edit Trade Plan" />
-        <TradePlanTopBar
+        <template #header>
+            <TradePlanTopBar
             title="Edit Trade Plan"
             subtitle="Refine your setup before execution."
             :back-href="route('trade-plans.show', tradePlan.id)"
             back-label="Back to Plan"
             :show-icon="true"
         />
+        </template>
 
         <div class="space-y-6 mt-6">
             <PlannerWizard

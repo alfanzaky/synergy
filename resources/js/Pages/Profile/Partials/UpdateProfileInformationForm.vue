@@ -1,4 +1,5 @@
 <script setup>
+import Button from '@/Components/Common/Button.vue';
 import FormInput from '@/Components/Common/FormInput.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 

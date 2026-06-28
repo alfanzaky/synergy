@@ -54,8 +54,8 @@ watch(tradeEventTrigger, reloadData);
 <template>
     <AuthenticatedLayout>
         <Head title="Live Trades" />
-    <div class="space-y-6">
-      <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+      <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-100 dark:shadow-emerald-950/30">
             <TrendingUp class="w-5 h-5 text-white" :stroke-width="2.5" />
@@ -75,6 +75,8 @@ watch(tradeEventTrigger, reloadData);
           <FilterBar :fields="liveTradeFilterFields" :initialFilters="filters" routeName="trades.index" />
         </div>
       </div>
+        </template>
+    <div class="space-y-6">
 
       <Table title="Open Positions" :dataQuery="{ ...trades, data: displayTrades }" emptyTitle="No open trades found" emptyMessage="Open positions will float here while active.">
         <template #header>

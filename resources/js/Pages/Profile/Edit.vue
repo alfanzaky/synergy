@@ -19,10 +19,8 @@ defineProps({
 <template>
     <AuthenticatedLayout>
         <Head title="Profile Settings" />
-        <div class="space-y-8 pb-16 max-w-full w-full mx-auto">
-            
-            <!-- Standardized Header with Glassmorphism -->
-            <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-6 h-[76px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+            <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl mb-0 px-6 h-[76px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 flex items-center justify-center shadow-lg shadow-gray-200/50 dark:shadow-black/50 ring-1 ring-gray-900/5 dark:ring-white/5">
                         <User class="w-5 h-5 text-white/90" :stroke-width="2.5" />
@@ -35,6 +33,8 @@ defineProps({
                     </div>
                 </div>
             </div>
+        </template>
+        <div class="space-y-8 pb-16 max-w-full w-full mx-auto">
 
             <!-- Forms Container -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 px-2">

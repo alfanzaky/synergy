@@ -101,7 +101,7 @@ const {
 <template>
     <AuthenticatedLayout>
         <Head title="Symbols" />
-        <div class="space-y-6">
+        <template #header>
             <SymbolCenterHeader
                 :portfolio="portfolio"
                 :filters="filters"
@@ -109,7 +109,8 @@ const {
                 @apply="applySymbolFilters"
                 @reset="resetSymbolFilters"
             />
-
+        </template>
+        <div class="space-y-6">
             <EmptySymbolPortfolioState v-if="!portfolio" />
 
             <template v-else>

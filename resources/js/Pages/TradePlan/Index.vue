@@ -85,7 +85,8 @@ const triggerPreview = (plan) => {
 <template>
     <AuthenticatedLayout>
         <Head title="Trade Planner" />
-        <TradePlanTopBar
+        <template #header>
+            <TradePlanTopBar
             title="Trade Planner"
             subtitle="Plan before you trade. Better miss a trade than lose capital."
             :primary-href="route('trade-plans.create')"
@@ -158,6 +159,7 @@ const triggerPreview = (plan) => {
                 </div>
             </template>
         </TradePlanTopBar>
+        </template>
 
         <div class="space-y-6 mt-6">
 

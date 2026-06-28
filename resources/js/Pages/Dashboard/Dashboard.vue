@@ -162,13 +162,15 @@ const closeBrokerTimezoneWelcome = () => {
     <AuthenticatedLayout>
         <Head title="Dashboard" />
         <!-- Tabs Navigation -->
-        <DashboardTopBar
+        <template #header>
+            <DashboardTopBar
             v-model="activeTab"
             :range="activeRange"
             :connection-type="connectionType"
             :mt5-health="mt5Health"
             @apply:filters="handleDashboardFilters"
         />
+        </template>
         <!-- Overview Tab -->
         <OverviewPanel
             v-if="activeTab === 'overview'"

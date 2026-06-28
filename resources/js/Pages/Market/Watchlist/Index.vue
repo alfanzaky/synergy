@@ -75,7 +75,8 @@ onUnmounted(() => {
         <!-- ─────────────────────────────────────────────────────────────── -->
         <!-- HEADER GLOBAL (Konsisten dengan Dashboard)                     -->
         <!-- ─────────────────────────────────────────────────────────────── -->
-        <div class="sticky -top-0 sm:-top-6 z-20 bg-gray-50/95 dark:bg-slate-950/95 backdrop-blur-md -mx-6 -mt-6 mb-0 px-4 sm:px-6 h-auto py-2 sm:h-[60px] lg:h-[70px] shadow-sm border-b border-gray-200 dark:border-slate-800 flex items-center transition-all duration-300">
+        <template #header>
+ <div class="sticky top-0 z-20 bg-gray-50/95 dark:bg-slate-950/95 backdrop-blur-md mb-0 px-4 sm:px-6 h-auto py-2 sm:h-[60px] lg:h-[70px] shadow-sm border-b border-gray-200 dark:border-slate-800 flex items-center transition-all duration-300">
             <!-- Icon & Title -->
             <div class="flex items-center gap-3 mr-6 flex-shrink-0">
                 <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40">
@@ -147,6 +148,7 @@ onUnmounted(() => {
                 </button>
             </div>
         </div>
+        </template>
 
         <!-- ─────────────────────────────────────────────────────────────── -->
         <!-- MAIN CONTENT (Split Layout)                                    -->

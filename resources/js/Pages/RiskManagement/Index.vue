@@ -70,11 +70,13 @@ const handleUpdateProfile = async (payload) => {
 <template>
     <AuthenticatedLayout>
         <Head title="Risk Management" />
-        <div class="space-y-6">
+        <template #header>
             <RiskManagementHeader
                 :portfolio="currentPortfolio"
                 :profile="activeProfile"
             />
+        </template>
+        <div class="space-y-6">
 
             <div
                 v-if="profileError"

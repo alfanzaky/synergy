@@ -105,7 +105,8 @@ onUnmounted(() => {
     <AuthenticatedLayout>
         <Head title="Portfolio Management" />
         <!-- Standardized Header -->
-        <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+ <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
             <div class="flex items-center gap-3 mr-6 flex-shrink-0">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100 dark:shadow-indigo-950/30">
                     <Wallet class="w-5 h-5 text-white" :stroke-width="2.5" />
@@ -123,6 +124,7 @@ onUnmounted(() => {
                 New Portfolio
             </Button>
         </div>
+        </template>
 
         <!-- Portfolio Grid (Removing max-w limit to match Dashboard) -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 mt-6">

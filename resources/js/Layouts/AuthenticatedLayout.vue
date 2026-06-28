@@ -57,10 +57,17 @@ provide('sidebarOpen', sidebarOpen);
             <!-- Sidebar -->
             <Sidebar />
 
-            <!-- Content -->
-            <main class="flex-1 overflow-y-auto p-6">
-                <slot />
-            </main>
+            <!-- Content Area -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <!-- Page specific header slot -->
+                <div v-if="$slots.header" class="w-full z-20">
+                    <slot name="header" />
+                </div>
+                
+                <main class="flex-1 overflow-y-auto p-6 relative">
+                    <slot />
+                </main>
+            </div>
         </div>
 
         <!-- Toast Notification -->

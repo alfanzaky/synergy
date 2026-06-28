@@ -26,7 +26,8 @@ const brokers = [
     <AuthenticatedLayout>
         <Head title="Create Portfolio" />
         <!-- Standardized Header (Matching Dashboard) -->
-        <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+ <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
             <div class="flex items-center gap-3">
                 <Link :href="route('portfolios.index')" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors">
                     <ChevronLeft class="w-5 h-5" :stroke-width="2" />
@@ -44,6 +45,7 @@ const brokers = [
                 </button>
             </div>
         </div>
+        </template>
 
         <!-- Search Bar -->
         <div class="mb-8">

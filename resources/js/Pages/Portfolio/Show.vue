@@ -57,7 +57,8 @@ const backToIndex = () => {
     <AuthenticatedLayout>
         <Head :title="`Portfolio: ${portfolio.name}`" />
         <!-- Header & Tabs (Dashboard Style) -->
-        <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
+        <template #header>
+ <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
             <div class="flex items-center gap-4 sm:gap-6">
                 <button @click="backToIndex" class="group p-2 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 hover:border-indigo-500/50 transition-all text-gray-400 hover:text-gray-900 dark:hover:text-white">
                     <ArrowLeft class="w-4 h-4" />
@@ -90,6 +91,7 @@ const backToIndex = () => {
                 </div>
             </div>
         </div>
+        </template>
 
         <!-- Content -->
         <div>

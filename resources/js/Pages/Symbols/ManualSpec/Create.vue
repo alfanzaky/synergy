@@ -93,7 +93,8 @@ const submit = () => {
     <AuthenticatedLayout>
         <Head title="Configure Symbol Specs" />
         <!-- Compact Header -->
-        <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300">
+        <template #header>
+ <div class="sticky top-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl mb-0 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300">
             <div class="flex items-center gap-3">
                 <Link 
                     href="/symbols" 
@@ -117,6 +118,7 @@ const submit = () => {
                 </Link>
             </div>
         </div>
+        </template>
 
         <div class="mx-auto w-full max-w-full">
             <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 items-start">
