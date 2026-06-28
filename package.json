@@ -27,6 +27,7 @@
         "@fullcalendar/daygrid": "^6.1.20",
         "@fullcalendar/interaction": "^6.1.20",
         "@fullcalendar/vue3": "^6.1.20",
+        "@vuepic/vue-datepicker": "^14.0.0",
         "apexcharts": "^5.10.6",
         "lucide-vue-next": "^1.0.0",
         "vue3-apexcharts": "^1.11.1"

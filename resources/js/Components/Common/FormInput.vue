@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, useAttrs } from 'vue';
 import { Eye, EyeOff } from 'lucide-vue-next';
+import DatePicker from './DatePicker.vue';
 
 defineOptions({
     inheritAttrs: false,
@@ -210,34 +211,46 @@ const normaliseOption = (opt) => {
 
         <!-- Text / Email / Password / Number / Date -->
         <div v-else class="relative">
-            <input
-                v-bind="inputAttrs"
-                :id="id"
-                :name="id"
-                :type="inputType"
-                :required="required"
-                :disabled="disabled"
-                :class="[
-                    baseInputClass,
-                    'h-14',
-                    type === 'password' ? 'pr-12' : '',
-                    error ? 'ring-2 ring-rose-400/40 dark:ring-rose-500/30' : '',
-                    attrs.class,
-                ]"
+            <DatePicker
+                v-if="['date', 'datetime-local'].includes(type)"
                 v-model="model"
+                :id="id"
+                :type="type"
+                :disabled="disabled"
+                :error="!!error"
+                :placeholder="attrs.placeholder || (type === 'date' ? 'Select Date' : 'Select Date & Time')"
+                class="w-full"
             />
+            <template v-else>
+                <input
+                    v-bind="inputAttrs"
+                    :id="id"
+                    :name="id"
+                    :type="inputType"
+                    :required="required"
+                    :disabled="disabled"
+                    :class="[
+                        baseInputClass,
+                        'h-14',
+                        type === 'password' ? 'pr-12' : '',
+                        error ? 'ring-2 ring-rose-400/40 dark:ring-rose-500/30' : '',
+                        attrs.class,
+                    ]"
+                    v-model="model"
+                />
 
-            <!-- Password toggle -->
-            <button
-                v-if="type === 'password'"
-                type="button"
-                tabindex="-1"
-                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600 focus:outline-none dark:text-slate-500 dark:hover:text-slate-300"
-                @click="showPassword = !showPassword"
-            >
-                <EyeOff v-if="!showPassword" class="h-5 w-5" />
-                <Eye v-else class="h-5 w-5" />
-            </button>
+                <!-- Password toggle -->
+                <button
+                    v-if="type === 'password'"
+                    type="button"
+                    tabindex="-1"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600 focus:outline-none dark:text-slate-500 dark:hover:text-slate-300"
+                    @click="showPassword = !showPassword"
+                >
+                    <EyeOff v-if="!showPassword" class="h-5 w-5" />
+                    <Eye v-else class="h-5 w-5" />
+                </button>
+            </template>
         </div>
 
         <!-- Slot for content below input (e.g. suggestions) -->
