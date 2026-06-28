@@ -120,7 +120,7 @@ const submit = () => {
             </div>
         </div>
 
-        <div class="mx-auto w-full max-w-screen-2xl">
+        <div class="mx-auto w-full max-w-full">
             <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 items-start">
                 <form class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-200 dark:border-slate-800 p-6 shadow-sm space-y-8" @submit.prevent="submit">
                     <!-- Identity Section -->

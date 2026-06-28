@@ -71,7 +71,7 @@ const {
     <Head title="MT5 Connection Center" />
 
     <AuthenticatedLayout>
-        <div class="mx-auto w-full max-w-screen-2xl space-y-6">
+        <div class="mx-auto w-full max-w-full space-y-6">
             <SyncPageHeader
                 :has-portfolio="hasPortfolio"
                 :diagnostics-url="diagnosticsUrl"

@@ -24,14 +24,18 @@ const form = useForm({
 
 <template>
     <section>
-        <header>
-            <h2 class="text-xl font-extrabold text-gray-900">
-                Profile Information
-            </h2>
-
-            <p class="mt-1 text-sm text-gray-500 font-medium">
-                Update your account's profile information and email address.
-            </p>
+        <header class="flex items-start gap-4 mb-8 pb-6 border-b border-gray-50 relative z-10">
+            <div class="p-3 bg-blue-50/50 rounded-2xl text-blue-600 transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+                <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">
+                    Profile Details
+                </h2>
+                <p class="mt-1 text-sm text-gray-500 font-medium">
+                    Update your account's profile information and email address.
+                </p>
+            </div>
         </header>
 
         <form
