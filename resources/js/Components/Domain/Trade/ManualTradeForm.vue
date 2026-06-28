@@ -72,7 +72,7 @@ const textInputClass = (hasError, compact = false) => [
 ];
 
 const helperTextClass = computed(() => isCompact.value
-    ? 'mt-1 text-[11px] font-medium text-gray-500 dark:text-slate-400'
+    ? 'mt-1 text-xs font-medium text-gray-500 dark:text-slate-400'
     : 'mt-2 text-xs font-medium text-gray-500 dark:text-slate-400'
 );
 
@@ -118,7 +118,7 @@ const {
         >
             <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div class="max-w-2xl">
-                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Manual Entry</p>
+                    <p class="text-2xs font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Manual Entry</p>
                     <h3 class="mt-3 text-xl font-bold tracking-tight text-gray-900 dark:text-white">Capture a manual trade with broker-aware symbol selection.</h3>
                     <p class="mt-2 text-sm font-medium leading-relaxed text-gray-500 dark:text-slate-400">
                         Choose a synced broker symbol when available, fall back to catalog symbols when needed, or type a custom broker symbol without blocking the journal flow.
@@ -127,12 +127,12 @@ const {
 
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div class="rounded-2xl border border-gray-200/70 bg-gray-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/80">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Portfolio</p>
+                        <p class="text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Portfolio</p>
                         <p class="mt-2 text-sm font-bold text-gray-900 dark:text-white">{{ selectedPortfolio?.name ?? 'Select a destination' }}</p>
                     </div>
 
                     <div class="rounded-2xl border border-gray-200/70 bg-gray-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/80">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Symbol Sources</p>
+                        <p class="text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Symbol Sources</p>
                         <p class="mt-2 text-sm font-bold text-gray-900 dark:text-white">{{ symbolOptions.length }} available</p>
                     </div>
                 </div>
@@ -200,7 +200,7 @@ const {
                                 <button
                                     type="button"
                                     @click="form.type = 'buy'"
-                                    class="rounded-xl px-4 py-3 text-[11px] font-black uppercase tracking-widest transition-all"
+                                    class="rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all"
                                     :class="form.type === 'buy'
                                         ? 'bg-emerald-100 text-emerald-700 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-400'
                                         : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
@@ -210,7 +210,7 @@ const {
                                 <button
                                     type="button"
                                     @click="form.type = 'sell'"
-                                    class="rounded-xl px-4 py-3 text-[11px] font-black uppercase tracking-widest transition-all"
+                                    class="rounded-xl px-4 py-3 text-xs font-black uppercase tracking-widest transition-all"
                                     :class="form.type === 'sell'
                                         ? 'bg-rose-100 text-rose-700 shadow-sm dark:bg-rose-500/20 dark:text-rose-400'
                                         : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
@@ -363,7 +363,7 @@ const {
         >
             <div class="inline-flex items-start gap-3 rounded-2xl bg-gray-50/90 px-4 py-3 text-left dark:bg-slate-900/80">
                 <ShieldCheck class="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500 dark:text-emerald-400" />
-                <p :class="isCompact ? 'text-[11px] font-medium leading-relaxed text-gray-500 dark:text-slate-400' : 'text-xs font-medium leading-relaxed text-gray-500 dark:text-slate-400'">
+                <p :class="isCompact ? 'text-xs font-medium leading-relaxed text-gray-500 dark:text-slate-400' : 'text-xs font-medium leading-relaxed text-gray-500 dark:text-slate-400'">
                     {{ redirectHint }}
                 </p>
             </div>

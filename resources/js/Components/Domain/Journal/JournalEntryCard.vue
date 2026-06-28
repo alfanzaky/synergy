@@ -52,7 +52,7 @@ const tradeDirectionClass = (type) => type === 'buy'
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
                     <span
-                        class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ring-1"
+                        class="inline-flex rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1"
                         :class="entryTypeClass(entry.type)"
                     >
                         {{ entryTypeLabel(entry.type) }}
@@ -62,7 +62,7 @@ const tradeDirectionClass = (type) => type === 'buy'
                     </span>
                     <span
                         v-if="entry.screenshot_url"
-                        class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:bg-slate-800 dark:text-slate-300"
+                        class="rounded-full bg-slate-100 px-2 py-1 text-2xs font-black uppercase tracking-widest text-slate-500 dark:bg-slate-800 dark:text-slate-300"
                     >
                         Screenshot
                     </span>
@@ -101,7 +101,7 @@ const tradeDirectionClass = (type) => type === 'buy'
                     <span
                         v-for="tag in entry.mistake_tags"
                         :key="tag"
-                        class="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-rose-600 dark:bg-rose-500/10 dark:text-rose-300"
+                        class="rounded-full bg-rose-50 px-2.5 py-1 text-2xs font-black uppercase tracking-widest text-rose-600 dark:bg-rose-500/10 dark:text-rose-300"
                     >
                         {{ tag }}
                     </span>

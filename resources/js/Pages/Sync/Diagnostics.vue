@@ -65,7 +65,7 @@ const brokerTimeStatusClass = (status) => ({
                     </div>
                     <div>
                         <h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">MT5 Diagnostics</h1>
-                        <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Connection health and webhook setup</p>
+                        <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Connection health and webhook setup</p>
                     </div>
                 </div>
 
@@ -85,29 +85,29 @@ const brokerTimeStatusClass = (status) => ({
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ portfolio.name }}</h2>
                             <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Last known MT5 state for this portfolio.</p>
                         </div>
-                        <span class="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest" :class="statusClass(diagnostics.connection_status)">
+                        <span class="rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClass(diagnostics.connection_status)">
                             {{ diagnostics.connection_status }}
                         </span>
                     </div>
 
                     <div class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
                         <div class="rounded-2xl bg-gray-50 p-4 dark:bg-slate-950">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Last Payload</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Last Payload</p>
                             <p class="mt-2 text-sm font-bold text-slate-900 dark:text-white">{{ diagnostics.last_payload_received_at ? formatDateTime(diagnostics.last_payload_received_at) : 'No payload yet' }}</p>
                             <p class="mt-1 text-xs text-slate-500">Type {{ diagnostics.last_payload_event_type || '—' }} · Seq {{ diagnostics.last_payload_sequence ?? '—' }}</p>
                         </div>
                         <div class="rounded-2xl bg-gray-50 p-4 dark:bg-slate-950">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Processed Sync</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Processed Sync</p>
                             <p class="mt-2 text-sm font-bold text-slate-900 dark:text-white">{{ diagnostics.last_sync_processed_at ? formatDateTime(diagnostics.last_sync_processed_at) : 'Not processed yet' }}</p>
                             <p class="mt-1 text-xs text-slate-500">{{ diagnostics.latest_payload_cached ? 'Latest payload is still queued/cached' : 'No cached payload waiting' }}</p>
                         </div>
                         <div class="rounded-2xl bg-gray-50 p-4 dark:bg-slate-950">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Queue</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Queue</p>
                             <p class="mt-2 text-sm font-bold text-slate-900 dark:text-white">{{ diagnostics.queue.available ? `${diagnostics.queue.pending_jobs} pending jobs` : 'Queue table unavailable' }}</p>
                             <p class="mt-1 text-xs text-slate-500">Failed jobs {{ diagnostics.queue.failed_jobs ?? '—' }}</p>
                         </div>
                         <div class="rounded-2xl bg-gray-50 p-4 dark:bg-slate-950">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Account Match</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Account Match</p>
                             <p class="mt-2 text-sm font-bold capitalize" :class="diagnostics.account.status === 'mismatched' ? 'text-rose-600 dark:text-rose-300' : 'text-slate-900 dark:text-white'">{{ diagnostics.account.status }}</p>
                             <p class="mt-1 text-xs text-slate-500">Expected {{ diagnostics.account.expected || '—' }} · Received {{ diagnostics.account.received || '—' }}</p>
                         </div>
@@ -122,7 +122,7 @@ const brokerTimeStatusClass = (status) => ({
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <p class="text-sm font-black">Broker Time Observation</p>
-                                    <span class="rounded-full border border-current/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest">
+                                    <span class="rounded-full border border-current/20 px-2.5 py-0.5 text-2xs font-black uppercase tracking-widest">
                                         {{ brokerTimeObservation.status }}
                                     </span>
                                 </div>
@@ -143,7 +143,7 @@ const brokerTimeStatusClass = (status) => ({
                                     v-if="brokerTimeObservation.available && recentBrokerTimeObservations.length > 1"
                                     class="mt-4 rounded-xl border border-current/10 bg-white/60 p-3 dark:bg-slate-950/30"
                                 >
-                                    <p class="text-[10px] font-black uppercase tracking-widest opacity-70">
+                                    <p class="text-2xs font-black uppercase tracking-widest opacity-70">
                                         Recent observations
                                     </p>
 
@@ -170,7 +170,7 @@ const brokerTimeStatusClass = (status) => ({
                                                 Expected {{ observation.expected_offset_label }}
                                             </p>
 
-                                            <span class="w-fit rounded-full border border-current/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest">
+                                            <span class="w-fit rounded-full border border-current/20 px-2 py-0.5 text-2xs font-black uppercase tracking-widest">
                                                 {{ observation.status }}
                                             </span>
                                         </div>
@@ -198,14 +198,14 @@ const brokerTimeStatusClass = (status) => ({
 
                     <div class="mt-5 space-y-4">
                         <div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Webhook URL</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Webhook URL</p>
                             <button type="button" @click="copyValue(diagnostics.webhook_url)" class="mt-2 flex w-full items-center justify-between rounded-xl bg-gray-50 px-3 py-3 text-left text-xs font-mono text-slate-700 dark:bg-slate-950 dark:text-slate-300">
                                 <span class="truncate">{{ diagnostics.webhook_url }}</span>
                                 <Copy class="h-4 w-4 text-slate-400" />
                             </button>
                         </div>
                         <div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Token</p>
+                            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Token</p>
                             <div class="mt-2 rounded-xl bg-gray-50 px-3 py-3 text-xs font-mono text-slate-700 dark:bg-slate-950 dark:text-slate-300">
                                 {{ diagnostics.token.configured ? diagnostics.token.masked : 'Not configured' }}
                             </div>

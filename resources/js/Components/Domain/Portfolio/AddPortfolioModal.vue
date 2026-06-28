@@ -123,7 +123,7 @@ const submitPortfolio = () => {
                             </div>
 
                             <div>
-                                <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-indigo-500 dark:text-indigo-400">
+                                <p class="text-2xs font-bold uppercase tracking-[0.24em] text-indigo-500 dark:text-indigo-400">
                                     Portfolio Setup
                                 </p>
 
@@ -170,7 +170,7 @@ const submitPortfolio = () => {
 
                             <div class="space-y-5">
                                 <div>
-                                    <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+                                    <label class="mb-2 block text-2xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
                                         Portfolio Name
                                     </label>
 
@@ -192,7 +192,7 @@ const submitPortfolio = () => {
 
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                                     <div>
-                                        <label class="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+                                        <label class="mb-2 flex items-center gap-2 text-2xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
                                             <Coins class="h-3 w-3 text-indigo-500" />
                                             Currency
                                         </label>
@@ -216,7 +216,7 @@ const submitPortfolio = () => {
                                     </div>
 
                                     <div>
-                                        <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+                                        <label class="mb-2 block text-2xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
                                             Initial Balance
                                         </label>
 
@@ -315,7 +315,7 @@ const submitPortfolio = () => {
                                 v-if="!isNewYorkCloseMode"
                                 class="mt-5 max-w-sm"
                             >
-                                <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+                                <label class="mb-2 block text-2xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
                                     Fixed UTC Offset
                                 </label>
 
@@ -374,7 +374,7 @@ const submitPortfolio = () => {
 
                     <aside class="space-y-4">
                         <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/40">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gray-400 dark:text-slate-500">
+                            <p class="text-2xs font-bold uppercase tracking-[0.22em] text-gray-400 dark:text-slate-500">
                                 Setup Summary
                             </p>
 
@@ -459,7 +459,7 @@ const submitPortfolio = () => {
                     <div class="flex gap-3">
                         <button
                             type="button"
-                            class="rounded-2xl bg-white px-6 py-3 text-[10px] font-black uppercase tracking-widest text-gray-500 transition-all hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
+                            class="rounded-2xl bg-white px-6 py-3 text-2xs font-black uppercase tracking-widest text-gray-500 transition-all hover:bg-gray-100 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
                             @click="closeModal"
                         >
                             Cancel
@@ -468,7 +468,7 @@ const submitPortfolio = () => {
                         <button
                             type="submit"
                             :disabled="portfolioForm.processing"
-                            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-7 py-3 text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 disabled:opacity-50 dark:shadow-none"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-7 py-3 text-2xs font-black uppercase tracking-widest text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 disabled:opacity-50 dark:shadow-none"
                         >
                             <span
                                 v-if="portfolioForm.processing"

@@ -123,7 +123,7 @@ const formatDistance = (value) => value > 0 ? value.toFixed(5).replace(/0+$/, ''
         <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <h4 class="mb-6 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 <span>Live Plan Preview</span>
-                <span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" :class="biasConfig.class">
+                <span class="inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-2xs font-bold uppercase tracking-wider" :class="biasConfig.class">
                     <component :is="biasConfig.icon" class="h-3 w-3" />
                     {{ biasConfig.text }}
                 </span>
@@ -131,24 +131,24 @@ const formatDistance = (value) => value > 0 ? value.toFixed(5).replace(/0+$/, ''
 
             <div class="space-y-4">
                 <div class="flex items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Quality Score</span>
+                    <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">Quality Score</span>
                     <TradePlanQualityScore :score="qualityScore" />
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div class="rounded-2xl border bg-gray-50 p-4 dark:bg-slate-950/40" :class="rrToneClass">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">R:R Ratio</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">R:R Ratio</span>
                         <div class="mt-1 text-2xl font-extrabold" :class="rrClass">
                             {{ rrRatio !== null ? rrRatio + 'x' : '-' }}
                         </div>
                     </div>
 
                     <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Risk Target</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">Risk Target</span>
                         <div class="mt-1 text-2xl font-extrabold text-slate-950 dark:text-white">
                             {{ risk > 0 ? risk + '%' : '-' }}
                         </div>
-                        <div v-if="estimatedRiskAmount" class="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                        <div v-if="estimatedRiskAmount" class="mt-1 text-2xs font-medium text-slate-500 dark:text-slate-400">
                             ≈ {{ estimatedRiskAmount }} account currency
                         </div>
                     </div>
@@ -156,13 +156,13 @@ const formatDistance = (value) => value > 0 ? value.toFixed(5).replace(/0+$/, ''
 
                 <div class="grid grid-cols-2 gap-4">
                     <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                        <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">SL Distance</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">SL Distance</span>
                         <div class="mt-1 font-mono text-sm font-bold text-slate-800 dark:text-slate-100">
                             {{ formatDistance(slDistance) }}
                         </div>
                     </div>
                     <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                        <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">TP Distance</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">TP Distance</span>
                         <div class="mt-1 font-mono text-sm font-bold text-slate-800 dark:text-slate-100">
                             {{ formatDistance(tpDistance) }}
                         </div>
@@ -171,11 +171,11 @@ const formatDistance = (value) => value > 0 ? value.toFixed(5).replace(/0+$/, ''
 
                 <div class="grid grid-cols-2 gap-4">
                     <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                        <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Timeframe</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">Timeframe</span>
                         <div class="mt-1 text-sm font-bold text-slate-900 dark:text-white">{{ timeframe || '-' }}</div>
                     </div>
                     <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                        <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Setup</span>
+                        <span class="text-2xs font-bold uppercase tracking-widest text-slate-500">Setup</span>
                         <div class="mt-1 truncate text-sm font-bold text-slate-900 dark:text-white">{{ setupType || '-' }}</div>
                     </div>
                 </div>

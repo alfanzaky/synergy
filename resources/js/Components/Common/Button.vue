@@ -77,7 +77,7 @@ const variantClasses = computed(() => {
 const sizeClasses = computed(() => {
     switch (props.size) {
         case 'xs':
-            return 'px-3 py-1.5 text-[10px] uppercase tracking-widest rounded-lg gap-1.5';
+            return 'px-3 py-1.5 text-2xs uppercase tracking-widest rounded-lg gap-1.5';
         case 'sm':
             return 'px-3 py-1.5 text-xs rounded-xl gap-1.5';
         case 'md':

@@ -24,7 +24,7 @@ defineProps({
                             Broker Time Observation
                         </p>
 
-                        <span class="rounded-full border border-current/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest">
+                        <span class="rounded-full border border-current/20 px-2.5 py-0.5 text-2xs font-black uppercase tracking-widest">
                             {{ brokerTimeObservation.status }}
                         </span>
                     </div>

@@ -34,13 +34,13 @@ const brokers = [
                 </Link>
                 <div>
                     <h2 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Create Portfolio</h2>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Connect Broker</p>
+                    <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Connect Broker</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-3">
                 <!-- Short link to Manual if needed -->
-                <button class="text-[10px] font-black text-gray-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 uppercase tracking-widest transition-colors">
+                <button class="text-2xs font-black text-gray-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 uppercase tracking-widest transition-colors">
                     Manual Mode
                 </button>
             </div>
@@ -75,7 +75,7 @@ const brokers = [
                 </div>
 
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">{{ broker.name }}</h3>
-                <p class="text-[9px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest mb-6">Live & Finished</p>
+                <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest mb-6">Live & Finished</p>
 
                 <!-- Features/Buttons -->
                 <div class="flex flex-col gap-2 w-full mt-auto">
@@ -83,14 +83,14 @@ const brokers = [
                         <Link
                             v-if="feature === 'Auto-sync'"
                             :href="broker.active ? route('sync.index') : '#'"
-                            class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest transition-all"
+                            class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all"
                             :class="broker.active ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/50 hover:bg-indigo-600 dark:hover:bg-indigo-600 hover:text-white' : 'bg-gray-50 dark:bg-slate-800 text-gray-400 dark:text-slate-600 border border-transparent'"
                         >
                             Sync
                         </Link>
                         <button
                             v-if="feature === 'File upload'"
-                            class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest transition-all"
+                            class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all"
                             :class="broker.active ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800/50' : 'bg-gray-50 dark:bg-slate-800 text-gray-400 dark:text-slate-600 border border-transparent'"
                             :disabled="!broker.active"
                         >

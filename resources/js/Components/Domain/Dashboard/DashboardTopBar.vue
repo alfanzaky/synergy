@@ -108,7 +108,7 @@ const shouldShowMt5Status = computed(() => (
                     v-if="isFilterOpen"
                     class="absolute right-0 z-[100] mt-3 w-[220px] rounded-[24px] border border-gray-100 bg-white/95 p-3 shadow-2xl shadow-indigo-500/10 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-none"
                 >
-                    <p class="mb-3 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">
+                    <p class="mb-3 px-2 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">
                         Time range
                     </p>
 

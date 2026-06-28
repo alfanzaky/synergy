@@ -50,7 +50,7 @@ const riskPerTrade = computed(() => {
                 <h1 class="truncate text-sm font-bold leading-none text-gray-900 dark:text-white">
                     Risk Management
                 </h1>
-                <p class="mt-1.5 truncate text-[10px] font-bold uppercase leading-none tracking-widest text-gray-400 dark:text-slate-500">
+                <p class="mt-1.5 truncate text-2xs font-bold uppercase leading-none tracking-widest text-gray-400 dark:text-slate-500">
                     Portfolio Risk Rules
                 </p>
             </div>
@@ -60,23 +60,23 @@ const riskPerTrade = computed(() => {
             <div class="hidden items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 md:flex">
                 <Wallet class="h-4 w-4 text-slate-400" />
                 <div class="text-right leading-none">
-                    <p class="max-w-[150px] truncate text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                    <p class="max-w-[150px] truncate text-xs font-bold text-slate-700 dark:text-slate-200">
                         {{ portfolio.name }}
                     </p>
-                    <p class="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                    <p class="mt-1 text-2xs font-bold uppercase tracking-widest text-slate-400">
                         {{ formattedBalance }}
                     </p>
                 </div>
             </div>
 
-            <div class="inline-flex items-center gap-2 rounded-2xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-300">
+            <div class="inline-flex items-center gap-2 rounded-2xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-2xs font-black uppercase tracking-widest text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-300">
                 <SlidersHorizontal class="h-3.5 w-3.5" :stroke-width="2.5" />
                 <span class="hidden sm:inline">{{ riskPerTrade }}</span>
                 <span class="sm:hidden">Rules</span>
             </div>
         </div>
 
-        <div v-else class="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+        <div v-else class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
             No portfolio
         </div>
     </div>

@@ -216,14 +216,14 @@ const tooltipText = computed(() => {
 
         <div class="min-w-0 leading-none">
             <span
-                class="block text-[11px] font-black uppercase tracking-tight"
+                class="block text-xs font-black uppercase tracking-tight"
                 :class="statusConfig.textClass"
             >
                 {{ statusConfig.label }}
             </span>
 
             <span
-                class="mt-1 hidden max-w-[180px] truncate text-[10px] font-semibold text-slate-500 dark:text-slate-300 lg:block"
+                class="mt-1 hidden max-w-[180px] truncate text-2xs font-semibold text-slate-500 dark:text-slate-300 lg:block"
             >
                 {{ statusConfig.description }}
             </span>

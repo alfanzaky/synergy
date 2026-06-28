@@ -17,6 +17,9 @@ export default {
                 sans: ['Outfit', 'Geist', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif', ...defaultTheme.fontFamily.sans],
                 mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
             },
+            fontSize: {
+                '2xs': ['0.625rem', { lineHeight: '0.875rem' }], // 10px
+            },
         },
     },
 

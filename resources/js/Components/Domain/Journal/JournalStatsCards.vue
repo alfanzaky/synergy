@@ -50,7 +50,7 @@ const summaryCards = computed(() => [
             :key="card.label"
             class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
-            <p class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
+            <p class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
                 {{ card.label }}
             </p>
             <p class="mt-4 truncate text-2xl font-black text-slate-950 dark:text-white" :title="String(card.value)">

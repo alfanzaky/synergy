@@ -141,7 +141,7 @@ defineExpose({
                     <h1 class="text-base sm:text-lg font-black text-gray-900 dark:text-white tracking-tight">{{ selectedSymbol }}</h1>
                     <span
                         :class="getSymbolCategory(selectedSymbol, selectedSymbolType).color"
-                        class="text-[9px] font-black px-2 py-0.5 rounded-lg uppercase tracking-wider border border-current opacity-60"
+                        class="text-2xs font-black px-2 py-0.5 rounded-lg uppercase tracking-wider border border-current opacity-60"
                     >
                         {{ getSymbolCategory(selectedSymbol, selectedSymbolType).label }}
                     </span>
@@ -168,20 +168,20 @@ defineExpose({
                         v-if="livePrice.price !== null"
                         :class="quoteSourceBadgeClass"
                         :title="quoteSourceTitle"
-                        class="text-[11px] font-black px-2 py-0.5 rounded-lg border uppercase tracking-tighter shadow-sm whitespace-nowrap"
+                        class="text-xs font-black px-2 py-0.5 rounded-lg border uppercase tracking-tighter shadow-sm whitespace-nowrap"
                     >
                         {{ quoteSourceBadgeText }}
                     </div>
                     <div
                         v-if="livePrice.price !== null && livePrice.change !== null && livePrice.source !== 'mt5' && livePrice.source !== 'stale' && !livePrice.isStale"
                         :class="(livePrice.change || 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 border-emerald-100 dark:border-emerald-800/50' : 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 border-rose-100 dark:border-rose-800/50'"
-                        class="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl border tabular-nums"
+                        class="flex items-center gap-1.5 text-2xs sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl border tabular-nums"
                     >
                         <TrendingUp v-if="(livePrice.change || 0) >= 0" class="w-3 h-3" :stroke-width="3" />
                         <TrendingDown v-else class="w-3 h-3" :stroke-width="3" />
                         {{ formatChangePercent(livePrice.change) }}
                     </div>
-                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest hidden lg:inline truncate">
+                    <span class="text-2xs font-bold text-gray-400 uppercase tracking-widest hidden lg:inline truncate">
                         {{ livePrice.price !== null ? quoteSourceCaption : 'No quote yet' }}
                     </span>
                 </template>
@@ -200,7 +200,7 @@ defineExpose({
                         :class="currentInterval === interval.value
                             ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm border-gray-200 dark:border-slate-600'
                             : 'border-transparent text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/80'"
-                        class="min-w-8 rounded-lg border px-2 py-1.5 text-[11px] font-black tracking-tight transition-all"
+                        class="min-w-8 rounded-lg border px-2 py-1.5 text-xs font-black tracking-tight transition-all"
                     >
                         {{ interval.label }}
                     </button>
@@ -218,8 +218,8 @@ defineExpose({
                 </select>
 
                 <div class="hidden xl:flex bg-gray-100 dark:bg-slate-800 p-1 rounded-xl">
-                    <button class="px-3 py-1.5 text-[11px] font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 rounded-lg shadow-sm">Chart</button>
-                    <button class="px-3 py-1.5 text-[11px] font-bold text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-white transition-colors">Depth</button>
+                    <button class="px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 rounded-lg shadow-sm">Chart</button>
+                    <button class="px-3 py-1.5 text-xs font-bold text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-white transition-colors">Depth</button>
                 </div>
                 <button class="hidden xl:inline-flex p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all">
                     <Bell class="w-4 h-4" :stroke-width="2" />

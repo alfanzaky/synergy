@@ -59,7 +59,7 @@ const showCustom = computed(() => selected.value.includes('custom'));
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200'"
             >
                 <span
-                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[8px] transition-all"
+                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded border text-2xs transition-all"
                     :class="selected.includes(trigger.value)
                         ? 'border-indigo-500 bg-indigo-600 text-white'
                         : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-700'"
@@ -75,7 +75,7 @@ const showCustom = computed(() => selected.value.includes('custom'));
         <!-- Custom textarea -->
         <Transition name="slide">
             <div v-if="showCustom" class="flex flex-col gap-1.5">
-                <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Describe your custom trigger</label>
+                <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Describe your custom trigger</label>
                 <textarea
                     :value="custom"
                     @input="setCustom($event.target.value)"

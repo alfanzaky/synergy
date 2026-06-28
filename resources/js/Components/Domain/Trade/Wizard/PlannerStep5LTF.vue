@@ -48,14 +48,14 @@ const colorMap = {
                 <span class="h-2.5 w-2.5 shrink-0 rounded-full transition-all" :class="ltfType === opt.value ? colorMap[opt.color].dot : 'bg-slate-200 dark:bg-slate-700'" />
                 <div>
                     <div class="text-sm font-black">{{ opt.label }}</div>
-                    <div class="text-[11px] opacity-60">{{ opt.desc }}</div>
+                    <div class="text-xs opacity-60">{{ opt.desc }}</div>
                 </div>
             </button>
         </div>
 
         <!-- Notes -->
         <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
                 H1 Notes <span class="font-normal normal-case text-slate-400 dark:text-slate-600">(optional)</span>
             </label>
             <textarea

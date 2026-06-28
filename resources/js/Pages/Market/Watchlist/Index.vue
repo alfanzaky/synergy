@@ -109,7 +109,7 @@ onUnmounted(() => {
                             class="px-2 sm:px-4 py-3 font-medium flex items-center gap-2 transition-all text-sm h-full"
                         >
                             {{ wl.name }}
-                            <span v-if="wl.items && wl.items.length > 0" class="text-[10px] bg-gray-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-full text-gray-500 dark:text-slate-400">
+                            <span v-if="wl.items && wl.items.length > 0" class="text-2xs bg-gray-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-full text-gray-500 dark:text-slate-400">
                                 {{ wl.items.length }}
                             </span>
                         </button>

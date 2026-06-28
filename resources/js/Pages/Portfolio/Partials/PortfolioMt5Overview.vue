@@ -28,7 +28,7 @@ const statusClass = (status) => ({
         <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                    <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
+                    <p class="text-2xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
                         Portfolio MT5 Overview
                     </p>
                     <h2 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">
@@ -39,7 +39,7 @@ const statusClass = (status) => ({
                     </p>
                 </div>
 
-                <span class="inline-flex w-fit rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest" :class="statusClass(overview.connection_status)">
+                <span class="inline-flex w-fit rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClass(overview.connection_status)">
                     {{ overview.connection_status || 'disconnected' }}
                 </span>
             </div>
@@ -48,7 +48,7 @@ const statusClass = (status) => ({
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2 text-slate-400">
                         <Server class="h-4 w-4" />
-                        <p class="text-[10px] font-black uppercase tracking-widest">Account number</p>
+                        <p class="text-2xs font-black uppercase tracking-widest">Account number</p>
                     </div>
                     <p class="mt-3 truncate text-sm font-black text-slate-950 dark:text-white">
                         {{ overview.account_number || 'Not configured' }}
@@ -58,7 +58,7 @@ const statusClass = (status) => ({
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2 text-slate-400">
                         <RadioTower class="h-4 w-4" />
-                        <p class="text-[10px] font-black uppercase tracking-widest">Last sync</p>
+                        <p class="text-2xs font-black uppercase tracking-widest">Last sync</p>
                     </div>
                     <p class="mt-3 truncate text-sm font-black text-slate-950 dark:text-white">
                         {{ overview.last_sync_at ? formatDateTime(overview.last_sync_at) : 'Never' }}
@@ -68,7 +68,7 @@ const statusClass = (status) => ({
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2 text-slate-400">
                         <BarChart3 class="h-4 w-4" />
-                        <p class="text-[10px] font-black uppercase tracking-widest">Total trades</p>
+                        <p class="text-2xs font-black uppercase tracking-widest">Total trades</p>
                     </div>
                     <p class="mt-3 text-sm font-black text-slate-950 dark:text-white">
                         {{ overview.total_trades || 0 }}
@@ -78,7 +78,7 @@ const statusClass = (status) => ({
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
                     <div class="flex items-center gap-2 text-slate-400">
                         <Settings2 class="h-4 w-4" />
-                        <p class="text-[10px] font-black uppercase tracking-widest">Platform</p>
+                        <p class="text-2xs font-black uppercase tracking-widest">Platform</p>
                     </div>
                     <p class="mt-3 truncate text-sm font-black text-slate-950 dark:text-white">
                         {{ portfolio.broker_platform || 'MT5' }}

@@ -471,13 +471,13 @@ const series = computed(() => [
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <div class="rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+                    <div class="rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-2xs font-black uppercase tracking-widest text-indigo-600 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
                         {{ viewMode.label }}
                     </div>
 
                     <div
                         v-if="!hasDailyPnlData"
-                        class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-500"
+                        class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-500"
                     >
                         No closed-trade PnL yet
                     </div>
@@ -490,7 +490,7 @@ const series = computed(() => [
                     :key="card.label"
                     class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 dark:border-slate-700/70 dark:bg-slate-900/45"
                 >
-                    <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <div class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                         {{ card.label }}
                     </div>
 
@@ -501,13 +501,13 @@ const series = computed(() => [
                         {{ card.value }}
                     </div>
 
-                    <div class="mt-1 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <div class="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">
                         {{ card.helper }}
                     </div>
                 </div>
             </div>
 
-            <div class="mb-4 rounded-xl border border-slate-200/70 bg-slate-50/70 px-3 py-2 text-[11px] font-semibold text-slate-500 dark:border-slate-700/70 dark:bg-slate-900/40 dark:text-slate-400">
+            <div class="mb-4 rounded-xl border border-slate-200/70 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-slate-500 dark:border-slate-700/70 dark:bg-slate-900/40 dark:text-slate-400">
                 {{ viewMode.helper }}. Summary cards still use raw daily data.
             </div>
 
@@ -547,7 +547,7 @@ const series = computed(() => [
                             />
                         </svg>
 
-                        <span class="text-[11px] font-bold uppercase tracking-widest">
+                        <span class="text-xs font-bold uppercase tracking-widest">
                             No trade data yet
                         </span>
                     </div>

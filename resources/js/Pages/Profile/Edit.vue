@@ -30,7 +30,7 @@ defineProps({
                     </div>
                     <div>
                         <h1 class="text-base font-extrabold text-gray-900 dark:text-white tracking-tight leading-none">Profile Settings</h1>
-                        <p class="text-[11px] text-gray-500 dark:text-slate-400 font-bold mt-1.5 leading-none uppercase tracking-widest">
+                        <p class="text-xs text-gray-500 dark:text-slate-400 font-bold mt-1.5 leading-none uppercase tracking-widest">
                             Manage your account & security
                         </p>
                     </div>

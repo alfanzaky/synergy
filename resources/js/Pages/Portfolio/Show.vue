@@ -74,10 +74,10 @@ const backToIndex = () => {
 
             <!-- MT5 Status (Dashboard Style) -->
             <div class="hidden sm:flex items-center gap-2">
-                <Link :href="route('balance-ledger.index', { portfolio_id: portfolio.id })" class="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                <Link :href="route('balance-ledger.index', { portfolio_id: portfolio.id })" class="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-2xs font-black uppercase tracking-widest text-slate-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                     Ledger
                 </Link>
-                <Link :href="route('sync.diagnostics', { portfolio_id: portfolio.id })" class="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                <Link :href="route('sync.diagnostics', { portfolio_id: portfolio.id })" class="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-2xs font-black uppercase tracking-widest text-slate-500 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                     Diagnostics
                 </Link>
                 <div v-if="portfolio.connection_type === 'broker'" class="flex items-center gap-2.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-900/50 rounded-xl border border-gray-100 dark:border-slate-800">
@@ -85,7 +85,7 @@ const backToIndex = () => {
                         <span v-if="isConnected" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2.5 w-2.5" :class="mt5StatusLedClass"></span>
                     </div>
-                    <span class="text-[11px] font-bold tracking-tight uppercase" :class="isConnected ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'">
+                    <span class="text-xs font-bold tracking-tight uppercase" :class="isConnected ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'">
                         {{ mt5StatusText }}
                     </span>
                 </div>

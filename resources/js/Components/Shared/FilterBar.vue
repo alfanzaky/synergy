@@ -164,7 +164,7 @@ const handleLegacyApply = () => {
 };
 
 const inputBaseClass = 'w-full h-11 px-4 border-none bg-gray-50/90 dark:bg-slate-950/80 rounded-2xl text-sm font-semibold text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-500/20 transition-all placeholder:text-gray-400 dark:placeholder:text-slate-600';
-const labelBaseClass = 'block text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-2 ml-1';
+const labelBaseClass = 'block text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-2 ml-1';
 
 onMounted(() => {
     document.addEventListener('click', closeDropdown);
@@ -218,7 +218,7 @@ watch(
             <span class="hidden text-xs font-bold uppercase tracking-widest sm:inline">Filters</span>
             <span
                 v-if="activeFilterCount > 0"
-                class="inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-black text-white"
+                class="inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-2xs font-black text-white"
             >
                 {{ activeFilterCount }}
             </span>
@@ -232,7 +232,7 @@ watch(
             <template v-if="isConfigMode">
                 <div class="mb-5 flex items-start justify-between gap-4 border-b border-gray-100 pb-4 dark:border-slate-800/70">
                     <div>
-                        <p class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Filter Set</p>
+                        <p class="text-2xs font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Filter Set</p>
                         <p class="mt-2 text-sm font-semibold text-gray-600 dark:text-slate-300">
                             Apply only the filters you need right now.
                         </p>
@@ -287,7 +287,7 @@ watch(
                     <button
                         type="button"
                         @click="resetConfigFilters"
-                        class="inline-flex h-11 items-center justify-center rounded-2xl bg-gray-100 px-4 text-[11px] font-black uppercase tracking-widest text-gray-600 transition-colors hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                        class="inline-flex h-11 items-center justify-center rounded-2xl bg-gray-100 px-4 text-xs font-black uppercase tracking-widest text-gray-600 transition-colors hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                     >
                         Reset
                     </button>
@@ -295,7 +295,7 @@ watch(
                     <button
                         type="button"
                         @click="applyConfigFilters"
-                        class="inline-flex h-11 items-center justify-center rounded-2xl bg-gray-900 px-5 text-[11px] font-black uppercase tracking-widest text-white transition-all hover:bg-indigo-600 dark:bg-white dark:text-slate-900 dark:hover:bg-indigo-500 dark:hover:text-white"
+                        class="inline-flex h-11 items-center justify-center rounded-2xl bg-gray-900 px-5 text-xs font-black uppercase tracking-widest text-white transition-all hover:bg-indigo-600 dark:bg-white dark:text-slate-900 dark:hover:bg-indigo-500 dark:hover:text-white"
                     >
                         Apply
                     </button>
@@ -304,7 +304,7 @@ watch(
 
             <template v-else>
                 <div class="mb-6 border-b border-gray-50 pb-5 dark:border-slate-800/50">
-                    <h3 class="mb-4 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Time Range</h3>
+                    <h3 class="mb-4 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Time Range</h3>
                     <div class="flex flex-wrap gap-2">
                         <button
                             v-for="range in dateRanges"
@@ -315,7 +315,7 @@ watch(
                                 'bg-indigo-600 text-white font-bold': internalRange === range.value,
                                 'bg-gray-50 dark:bg-slate-800/50 text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 font-bold': internalRange !== range.value,
                             }"
-                            class="rounded-lg px-3 py-1.5 text-[10px] uppercase tracking-wider transition-all"
+                            class="rounded-lg px-3 py-1.5 text-2xs uppercase tracking-wider transition-all"
                         >
                             {{ range.label }}
                         </button>
@@ -323,7 +323,7 @@ watch(
                 </div>
 
                 <div class="space-y-5">
-                    <h3 class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Search & Details</h3>
+                    <h3 class="text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Search & Details</h3>
 
                     <div>
                         <label :class="labelBaseClass">Search Keyword</label>

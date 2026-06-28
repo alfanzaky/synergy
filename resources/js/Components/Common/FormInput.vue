@@ -132,11 +132,11 @@ const normaliseOption = (opt) => {
         <label
             v-if="label"
             :for="id"
-            class="mb-2 ml-1 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500"
+            class="mb-2 ml-1 flex items-center gap-1.5 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500"
         >
             {{ label }}
             <span v-if="required" class="text-rose-400">*</span>
-            <span v-if="hint" class="mt-0.5 block text-[10px] font-semibold normal-case tracking-normal text-indigo-500 dark:text-indigo-400">
+            <span v-if="hint" class="mt-0.5 block text-2xs font-semibold normal-case tracking-normal text-indigo-500 dark:text-indigo-400">
                 {{ hint }}
             </span>
         </label>

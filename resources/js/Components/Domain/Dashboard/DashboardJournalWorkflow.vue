@@ -40,7 +40,7 @@ const dailyReviewText = computed(() => (
         <div class="rounded-2xl border border-amber-100 bg-amber-50/70 p-5 dark:border-amber-500/20 dark:bg-amber-500/10">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <p class="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
+                    <p class="text-2xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
                         Pending Reviews
                     </p>
 
@@ -59,14 +59,14 @@ const dailyReviewText = computed(() => (
             <Link
                 v-if="latestPendingTrade?.id"
                 :href="route('journal.create', { trade_id: latestPendingTrade.id })"
-                class="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-amber-600 px-4 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-amber-500 active:scale-[0.98]"
+                class="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-amber-600 px-4 text-2xs font-black uppercase tracking-widest text-white transition hover:bg-amber-500 active:scale-[0.98]"
             >
                 Review {{ latestPendingTrade.symbol }}
             </Link>
         </div>
 
         <div class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 dark:border-indigo-500/20 dark:bg-indigo-500/10">
-            <p class="text-[10px] font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
+            <p class="text-2xs font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-300">
                 Daily Review
             </p>
 
@@ -76,7 +76,7 @@ const dailyReviewText = computed(() => (
 
             <Link
                 :href="route('journal.create', { type: 'daily_note' })"
-                class="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-indigo-600 px-4 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-indigo-500 active:scale-[0.98]"
+                class="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-indigo-600 px-4 text-2xs font-black uppercase tracking-widest text-white transition hover:bg-indigo-500 active:scale-[0.98]"
             >
                 Write Daily Review
             </Link>

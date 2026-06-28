@@ -62,7 +62,7 @@ const finishedTradeFilterFields = [
           </div>
           <div>
             <h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Finished Trades</h1>
-            <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">
+            <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">
               Historical Performance Tracker · Display {{ displayTimezoneLabel }}
             </p>
           </div>
@@ -129,7 +129,7 @@ const finishedTradeFilterFields = [
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               <span
-                class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide border"
+                class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide border"
                 :class="trade.type === 'buy'
                   ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50'
                   : 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-800/50'"
@@ -140,7 +140,7 @@ const finishedTradeFilterFields = [
             <td class="px-6 py-4 whitespace-nowrap">
               <div class="text-slate-700 dark:text-slate-300">In: <span class="text-slate-500 dark:text-slate-400 font-medium">{{ formatDate(trade.opened_at) }}</span></div>
               <div class="text-slate-700 dark:text-slate-300 mt-1">Out: <span class="text-slate-500 dark:text-slate-400 font-medium">{{ formatDate(trade.closed_at) }}</span></div>
-              <div class="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{{ displayTimezoneLabel }}</div>
+              <div class="mt-1 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{{ displayTimezoneLabel }}</div>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-right text-slate-700 dark:text-slate-300 font-medium">
               {{ trade.volume }} Lots
@@ -167,14 +167,14 @@ const finishedTradeFilterFields = [
               <Link
                 v-if="trade.needs_review"
                 :href="route('journal.create', { trade_id: trade.id })"
-                class="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300"
+                class="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-2xs font-black uppercase tracking-widest text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300"
               >
                 <FilePenLine class="h-3.5 w-3.5" />
                 Review Now
               </Link>
               <span
                 v-else
-                class="inline-flex rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
+                class="inline-flex rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-2xs font-black uppercase tracking-widest text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
               >
                 Reviewed
               </span>

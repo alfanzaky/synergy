@@ -13,7 +13,7 @@ defineProps({
 <template>
     <div class="space-y-6">
         <div>
-            <InputLabel for="content" value="Note Content" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+            <InputLabel for="content" value="Note Content" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
             <textarea
                 id="content"
                 v-model="form.content"

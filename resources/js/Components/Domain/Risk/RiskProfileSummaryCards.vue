@@ -93,7 +93,7 @@ const cards = computed(() => [
         >
             <div class="flex items-start justify-between gap-4">
                 <div class="min-w-0">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                         {{ card.label }}
                     </p>
                     <p class="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">

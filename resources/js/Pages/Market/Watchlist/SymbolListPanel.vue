@@ -120,13 +120,13 @@ onMounted(() => {
         
         <!-- Sub-Header: Live Indicator -->
         <div class="flex items-center justify-between px-4 py-3 bg-gray-50/50 dark:bg-slate-900/50 border-b border-gray-100 dark:border-slate-800">
-            <span class="text-[11px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest">Symbol / Price</span>
+            <span class="text-xs text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest">Symbol / Price</span>
             <div class="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 dark:bg-emerald-900/20 rounded-full border border-emerald-100 dark:border-emerald-800/50">
                 <span class="relative flex h-1.5 w-1.5">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
                 </span>
-                <span class="text-[9px] font-black text-emerald-600 dark:text-emerald-400 tracking-tighter">LIVE</span>
+                <span class="text-2xs font-black text-emerald-600 dark:text-emerald-400 tracking-tighter">LIVE</span>
             </div>
         </div>
 
@@ -205,18 +205,18 @@ onMounted(() => {
                                     <Pin v-if="item.is_pinned" class="w-3 h-3 text-indigo-500 flex-shrink-0 fill-indigo-500" />
                                 </div>
                                 <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
-                                    <span class="text-[10px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-tighter truncate">
+                                    <span class="text-2xs text-gray-400 dark:text-slate-500 font-bold uppercase tracking-tighter truncate">
                                         {{ item.name || getSymbolCategory(canonicalSymbol(item), item.type).label }}
                                     </span>
                                     <span
                                         v-if="displaySymbol(item) !== canonicalSymbol(item)"
-                                        class="text-[9px] font-black uppercase tracking-tighter text-indigo-500 dark:text-indigo-300 flex-shrink-0"
+                                        class="text-2xs font-black uppercase tracking-tighter text-indigo-500 dark:text-indigo-300 flex-shrink-0"
                                     >
                                         {{ canonicalSymbol(item) }}
                                     </span>
                                     <span
                                         v-if="hasBrokerSpec(item)"
-                                        class="rounded border border-emerald-100 bg-emerald-50 px-1 text-[8px] font-black uppercase tracking-tighter text-emerald-600 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300 flex-shrink-0"
+                                        class="rounded border border-emerald-100 bg-emerald-50 px-1 text-2xs font-black uppercase tracking-tighter text-emerald-600 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300 flex-shrink-0"
                                     >
                                         specs
                                     </span>
@@ -240,7 +240,7 @@ onMounted(() => {
                                         v-if="livePriceForItem(item).price !== null"
                                         :class="priceSourceBadgeClass(livePriceForItem(item))"
                                         :title="priceSourceTitle(livePriceForItem(item))"
-                                        class="text-[8px] px-1 rounded border font-black uppercase tracking-tighter flex-shrink-0"
+                                        class="text-2xs px-1 rounded border font-black uppercase tracking-tighter flex-shrink-0"
                                     >
                                         {{ priceSourceBadgeText(livePriceForItem(item)) }}
                                     </span>
@@ -248,11 +248,11 @@ onMounted(() => {
                                 <p
                                     v-if="livePriceForItem(item).price !== null && livePriceForItem(item).change !== null"
                                     :class="livePriceForItem(item).change >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500 dark:text-rose-400'"
-                                    class="text-[11px] font-bold tabular-nums mt-0.5 truncate"
+                                    class="text-xs font-bold tabular-nums mt-0.5 truncate"
                                 >
                                     {{ formatChangePercent(livePriceForItem(item).change) }}
                                 </p>
-                                <p v-else-if="livePriceForItem(item).price === null" class="text-[10px] text-gray-400 dark:text-slate-500 font-medium mt-0.5">No quote</p>
+                                <p v-else-if="livePriceForItem(item).price === null" class="text-2xs text-gray-400 dark:text-slate-500 font-medium mt-0.5">No quote</p>
                             </div>
                         </div>
 
@@ -272,7 +272,7 @@ onMounted(() => {
 
                                     <div class="border-t border-gray-100 dark:border-slate-800 my-1"></div>
 
-                                    <div class="px-3 py-2 text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest border-b border-gray-50 dark:border-slate-800">Move To</div>
+                                    <div class="px-3 py-2 text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest border-b border-gray-50 dark:border-slate-800">Move To</div>
                                     <template v-for="targetWl in normalizedWatchlists" :key="targetWl.id">
                                         <DropdownLink v-if="targetWl.id !== item.watchlistId" as="button" @click="emit('move-item', item.watchlistId, item.id, targetWl.id)" class="font-bold text-gray-700 dark:text-slate-300 flex items-center justify-between">
                                             {{ targetWl.name }}
@@ -296,7 +296,7 @@ onMounted(() => {
                 <div v-else class="flex flex-col items-center justify-center h-full px-4 text-center py-20">
                     <EmptyState title="Watchlist Kosong" message="Simbol yang ditambahkan akan muncul di sini untuk pantauan harga." :showAction="true">
                         <template #action>
-                            <button @click="emit('open-add-symbol')" class="h-12 px-6 bg-indigo-600 text-white text-[11px] font-black uppercase tracking-widest rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all active:scale-95">
+                            <button @click="emit('open-add-symbol')" class="h-12 px-6 bg-indigo-600 text-white text-xs font-black uppercase tracking-widest rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all active:scale-95">
                                 + Tambah Simbol
                             </button>
                         </template>

@@ -18,11 +18,11 @@ defineProps({
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Connection summary</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Connection summary</p>
                     <h2 class="mt-2 text-xl font-black text-slate-950 dark:text-white">{{ portfolio.name }}</h2>
                     <div class="mt-3 flex flex-wrap items-center gap-2">
                         <span
-                            class="inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+                            class="inline-flex rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest"
                             :class="statusClass(portfolio.connection_status)"
                         >
                             {{ portfolio.connection_status }}
@@ -44,15 +44,15 @@ defineProps({
 
             <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total trades</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Total trades</p>
                     <p class="mt-2 text-2xl font-black text-slate-950 dark:text-white">{{ liveStats.total_trades || 0 }}</p>
                 </div>
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Last payload</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Last payload</p>
                     <p class="mt-2 text-sm font-black text-slate-950 dark:text-white">{{ lastPayloadStatus }}</p>
                 </div>
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Current state</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Current state</p>
                     <p class="mt-2 text-sm font-black text-slate-950 dark:text-white">{{ connectionHeadline }}</p>
                 </div>
             </div>

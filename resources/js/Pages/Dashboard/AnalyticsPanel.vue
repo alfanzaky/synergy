@@ -77,7 +77,7 @@ const profitFactorClass = computed(() => (
                                 </p>
                             </div>
 
-                            <span class="inline-flex h-10 items-center rounded-2xl border border-emerald-100 bg-emerald-50 px-4 text-[11px] font-black uppercase tracking-[0.24em] text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                            <span class="inline-flex h-10 items-center rounded-2xl border border-emerald-100 bg-emerald-50 px-4 text-xs font-black uppercase tracking-[0.24em] text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
                                 {{ formatNumber(totalTrades, 0) }} closed trades
                             </span>
                         </div>
@@ -115,7 +115,7 @@ const profitFactorClass = computed(() => (
 
                         <div class="mt-6 space-y-3">
                             <div class="flex items-center justify-between rounded-2xl border border-gray-100 bg-gray-50/70 px-4 py-4 dark:border-slate-800 dark:bg-slate-950/50">
-                                <span class="text-[11px] font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">
+                                <span class="text-xs font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">
                                     Win Rate
                                 </span>
 
@@ -125,7 +125,7 @@ const profitFactorClass = computed(() => (
                             </div>
 
                             <div class="flex items-center justify-between rounded-2xl border border-emerald-100/60 bg-emerald-50/40 px-4 py-4 dark:border-emerald-800/50 dark:bg-emerald-900/10">
-                                <span class="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-700/70 dark:text-emerald-300/70">
+                                <span class="text-xs font-black uppercase tracking-[0.24em] text-emerald-700/70 dark:text-emerald-300/70">
                                     Winning Trades
                                 </span>
 
@@ -135,7 +135,7 @@ const profitFactorClass = computed(() => (
                             </div>
 
                             <div class="flex items-center justify-between rounded-2xl border border-rose-100/60 bg-rose-50/40 px-4 py-4 dark:border-rose-800/50 dark:bg-rose-900/10">
-                                <span class="text-[11px] font-black uppercase tracking-[0.24em] text-rose-700/70 dark:text-rose-300/70">
+                                <span class="text-xs font-black uppercase tracking-[0.24em] text-rose-700/70 dark:text-rose-300/70">
                                     Losing Trades
                                 </span>
 
@@ -145,7 +145,7 @@ const profitFactorClass = computed(() => (
                             </div>
 
                             <div class="rounded-2xl border border-gray-100 bg-white/80 px-4 py-4 dark:border-slate-800 dark:bg-slate-950/50">
-                                <p class="text-[11px] font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">
+                                <p class="text-xs font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">
                                     Average Trade Time
                                 </p>
 
@@ -181,7 +181,7 @@ const profitFactorClass = computed(() => (
                     <template #action>
                         <Link
                             :href="route('trades.create')"
-                            class="inline-flex h-12 items-center justify-center rounded-2xl bg-indigo-600 px-6 text-[11px] font-black uppercase tracking-[0.28em] text-white transition hover:bg-indigo-500 active:scale-[0.98]"
+                            class="inline-flex h-12 items-center justify-center rounded-2xl bg-indigo-600 px-6 text-xs font-black uppercase tracking-[0.28em] text-white transition hover:bg-indigo-500 active:scale-[0.98]"
                         >
                             Add Your First Trade
                         </Link>

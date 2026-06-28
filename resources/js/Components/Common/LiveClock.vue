@@ -44,7 +44,7 @@ onUnmounted(() => {
                 {{ currentTime }}
             </span>
         </div>
-        <div class="text-[9px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mt-0.5">
+        <div class="text-2xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mt-0.5">
             {{ currentDate }} • WIB
         </div>
     </div>

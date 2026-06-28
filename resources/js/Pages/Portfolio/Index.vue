@@ -112,7 +112,7 @@ onUnmounted(() => {
                 </div>
                 <div>
                     <h2 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Portfolio Management</h2>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Unified Account Control</p>
+                    <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Unified Account Control</p>
                 </div>
             </div>
 
@@ -140,14 +140,14 @@ onUnmounted(() => {
                         </div>
                         <div class="min-w-0">
                             <h3 class="text-sm font-bold text-gray-900 dark:text-white leading-none truncate">{{ portfolio.name }}</h3>
-                            <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 uppercase tracking-widest truncate">
+                            <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 uppercase tracking-widest truncate">
                                 {{ portfolio.broker_name || portfolio.broker_server || portfolio.currency }}
                             </p>
-                            <span v-if="portfolio.is_default" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest mt-1.5 block">Primary</span>
+                            <span v-if="portfolio.is_default" class="text-2xs font-bold text-indigo-500 uppercase tracking-widest mt-1.5 block">Primary</span>
                         </div>
                     </div>
                     <span 
-                        class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest border shrink-0"
+                        class="px-2 py-0.5 rounded-full text-2xs font-bold uppercase tracking-widest border shrink-0"
                         :class="portfolio.connection_type === 'broker' ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/50' : 'bg-gray-50 dark:bg-slate-800 text-gray-500 dark:text-slate-500 border-gray-100 dark:border-slate-700'"
                     >
                         {{ connectionModeLabel(portfolio) }}
@@ -158,25 +158,25 @@ onUnmounted(() => {
                 <div class="bg-gray-50 dark:bg-slate-950 rounded-2xl p-5 mb-5 border border-gray-100/50 dark:border-slate-800">
                     <div class="flex items-start justify-between gap-4 mb-4">
                         <div>
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Balance</div>
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Balance</div>
                             <div class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
                                 {{ formatCurrency(portfolio.balance ?? 0, portfolio.currency) }}
                             </div>
                         </div>
                         <div class="text-right">
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Currency</div>
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Currency</div>
                             <div class="text-sm font-black text-gray-900 dark:text-white uppercase">{{ portfolio.currency }}</div>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-gray-100 dark:border-slate-800">
                         <div>
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Equity</div>
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Equity</div>
                             <div class="text-xs font-bold text-gray-700 dark:text-slate-200">
                                 {{ formatCurrency(portfolio.equity ?? portfolio.balance ?? 0, portfolio.currency) }}
                             </div>
                         </div>
                         <div class="text-right">
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Credit</div>
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Credit</div>
                             <div class="text-xs font-bold text-gray-700 dark:text-slate-200">
                                 {{ formatCurrency(portfolio.credit ?? 0, portfolio.currency) }}
                             </div>
@@ -187,22 +187,22 @@ onUnmounted(() => {
                 <!-- Broker Profile -->
                 <div class="mb-5 rounded-2xl border border-gray-100 dark:border-slate-800 overflow-hidden">
                     <div class="px-4 py-3 bg-gray-50/70 dark:bg-slate-950/60 border-b border-gray-100 dark:border-slate-800">
-                        <div class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Broker Profile</div>
+                        <div class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Broker Profile</div>
                     </div>
                     <div class="divide-y divide-gray-100 dark:divide-slate-800">
-                        <div class="flex justify-between gap-4 px-4 py-3 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 px-4 py-3 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Broker</span>
                             <span class="text-gray-900 dark:text-white text-right truncate">{{ valueOrFallback(portfolio.broker_name) }}</span>
                         </div>
-                        <div class="flex justify-between gap-4 px-4 py-3 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 px-4 py-3 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Server</span>
                             <span class="text-gray-900 dark:text-white text-right truncate">{{ valueOrFallback(portfolio.broker_server) }}</span>
                         </div>
-                        <div class="flex justify-between gap-4 px-4 py-3 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 px-4 py-3 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Platform</span>
                             <span class="text-gray-900 dark:text-white text-right">{{ valueOrFallback(portfolio.broker_platform || (portfolio.connection_type === 'broker' ? 'MT5' : null)) }}</span>
                         </div>
-                        <div class="flex justify-between gap-4 px-4 py-3 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 px-4 py-3 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Account Ref</span>
                             <span class="text-gray-900 dark:text-white text-right truncate">{{ valueOrFallback(portfolio.meta_api_account_id) }}</span>
                         </div>
@@ -213,14 +213,14 @@ onUnmounted(() => {
                 <div class="space-y-3 mb-6">
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Connection</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-widest" :class="statusClasses(portfolio.connection_status)">
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Connection</div>
+                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.connection_status)">
                                 {{ statusLabel(portfolio.connection_status) }}
                             </span>
                         </div>
                         <div class="text-right">
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">MT5 Sync</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-widest" :class="statusClasses(portfolio.mt5_sync_status)">
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">MT5 Sync</div>
+                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.mt5_sync_status)">
                                 {{ statusLabel(portfolio.mt5_sync_status) }}
                             </span>
                         </div>
@@ -228,35 +228,35 @@ onUnmounted(() => {
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Symbol Specs</div>
-                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-[9px] font-black uppercase tracking-widest" :class="statusClasses(portfolio.symbol_specs_status)">
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Symbol Specs</div>
+                            <span class="inline-flex max-w-full items-center rounded-full border px-2 py-1 text-2xs font-black uppercase tracking-widest" :class="statusClasses(portfolio.symbol_specs_status)">
                                 {{ statusLabel(portfolio.symbol_specs_status) }}
                             </span>
                         </div>
                         <div class="text-right">
-                            <div class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Server TZ</div>
-                            <div class="text-[10px] font-bold text-gray-700 dark:text-slate-200 uppercase tracking-widest">{{ brokerTimezoneText(portfolio) }}</div>
+                            <div class="text-2xs uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 mb-1">Server TZ</div>
+                            <div class="text-2xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-widest">{{ brokerTimezoneText(portfolio) }}</div>
                         </div>
                     </div>
 
                     <div class="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2">
-                        <div class="flex justify-between gap-4 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Last Sync</span>
                             <span class="text-gray-900 dark:text-white text-right">{{ lastSyncText(portfolio) }}</span>
                         </div>
-                        <div class="flex justify-between gap-4 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Last Deal</span>
                             <span class="text-gray-600 dark:text-slate-300 text-right truncate">
                                 {{ valueOrFallback(portfolio.last_synced_deal_ticket) }}
                             </span>
                         </div>
-                        <div class="flex justify-between gap-4 text-[10px] font-bold uppercase tracking-widest">
+                        <div class="flex justify-between gap-4 text-2xs font-bold uppercase tracking-widest">
                             <span class="text-gray-400 dark:text-slate-500">Deal Time</span>
                             <span class="text-gray-600 dark:text-slate-300 text-right">
                                 {{ portfolio.last_synced_deal_time ? formatDate(portfolio.last_synced_deal_time) : emptyValue }}
                             </span>
                         </div>
-                        <div v-if="portfolio.last_sync_error" class="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[10px] font-bold text-rose-600 dark:border-rose-800/50 dark:bg-rose-900/20 dark:text-rose-300">
+                        <div v-if="portfolio.last_sync_error" class="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-2xs font-bold text-rose-600 dark:border-rose-800/50 dark:bg-rose-900/20 dark:text-rose-300">
                             {{ portfolio.last_sync_error }}
                         </div>
                     </div>
@@ -266,7 +266,7 @@ onUnmounted(() => {
                 <div class="mt-auto flex gap-2">
                     <Link 
                         :href="route('portfolios.show', portfolio.id)"
-                        class="flex-1 h-10 bg-gray-50 dark:bg-slate-800 text-gray-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors"
+                        class="flex-1 h-10 bg-gray-50 dark:bg-slate-800 text-gray-500 dark:text-slate-400 text-2xs font-bold uppercase tracking-widest rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors"
                     >
                         Manage
                     </Link>
@@ -277,7 +277,7 @@ onUnmounted(() => {
                         :data="{ portfolio_id: portfolio.id }"
                         as="button"
                         preserve-scroll
-                        class="flex-1 h-10 bg-gray-900 dark:bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-widest rounded-xl hover:bg-black dark:hover:bg-indigo-700 transition-colors"
+                        class="flex-1 h-10 bg-gray-900 dark:bg-indigo-600 text-white text-2xs font-bold uppercase tracking-widest rounded-xl hover:bg-black dark:hover:bg-indigo-700 transition-colors"
                     >
                         Activate
                     </Link>

@@ -103,13 +103,13 @@ const getValue = (key) => props[key];
                     class="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 font-mono text-sm font-bold text-slate-950 placeholder-slate-300 transition focus:outline-none focus:ring-2 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-700"
                     :class="level.inputClass"
                 />
-                <p class="mt-1.5 text-[10px] text-slate-400 dark:text-slate-600">{{ level.description }}</p>
+                <p class="mt-1.5 text-2xs text-slate-400 dark:text-slate-600">{{ level.description }}</p>
             </div>
         </div>
 
         <!-- Notes -->
         <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
                 Level Notes <span class="font-normal normal-case text-slate-400 dark:text-slate-600">(optional)</span>
             </label>
             <textarea
@@ -121,7 +121,7 @@ const getValue = (key) => props[key];
             />
         </div>
 
-        <p class="text-center text-[10px] text-slate-300 dark:text-slate-700">
+        <p class="text-center text-2xs text-slate-300 dark:text-slate-700">
             🔗 Chart integration coming soon — levels will be marked automatically
         </p>
     </div>

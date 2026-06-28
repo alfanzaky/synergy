@@ -134,7 +134,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onClickOutside))
         <label
             v-if="label"
             :for="id"
-            class="mb-2 ml-1 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500 cursor-default"
+            class="mb-2 ml-1 flex items-center gap-1.5 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500 cursor-default"
         >
             {{ label }}
             <span v-if="required" class="text-rose-400">*</span>
@@ -206,7 +206,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onClickOutside))
 
                     <!-- Group Header -->
                     <template v-if="typeof opt === 'object' && 'group' in opt">
-                        <p class="px-4 pb-1 pt-2 text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-600 first:pt-1">
+                        <p class="px-4 pb-1 pt-2 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-600 first:pt-1">
                             {{ opt.group }}
                         </p>
                         <button

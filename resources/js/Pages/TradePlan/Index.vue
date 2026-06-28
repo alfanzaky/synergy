@@ -95,14 +95,14 @@ const triggerPreview = (plan) => {
             <template #subnav>
                 <div class="grid grid-cols-1 items-end gap-4 md:grid-cols-2 xl:grid-cols-[220px_180px_180px_minmax(0,1fr)_auto]">
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Portfolio</span>
+                        <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Portfolio</span>
                         <select v-model="filterPortfolio" class="h-11 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-950 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/20">
                             <option value="">All Portfolios</option>
                             <option v-for="p in portfolios" :key="p.id" :value="p.id">{{ p.name }}</option>
                         </select>
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Status</span>
+                        <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Status</span>
                         <select v-model="filterStatus" class="h-11 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-950 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/20">
                             <option value="">All Statuses</option>
                             <option value="watching">Watching</option>
@@ -117,7 +117,7 @@ const triggerPreview = (plan) => {
                         </select>
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Bias</span>
+                        <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Bias</span>
                         <select v-model="filterBias" class="h-11 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-950 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-indigo-500/20">
                             <option value="">All Biases</option>
                             <option value="bullish">Bullish</option>
@@ -128,7 +128,7 @@ const triggerPreview = (plan) => {
                         </select>
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Symbol</span>
+                        <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Symbol</span>
                         <div class="relative">
                             <Search class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                             <input
@@ -169,7 +169,7 @@ const triggerPreview = (plan) => {
                     :key="card.label"
                     class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
-                    <p class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">{{ card.label }}</p>
+                    <p class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">{{ card.label }}</p>
                     <p class="mt-4 truncate text-2xl font-black text-slate-950 dark:text-white">{{ card.value }}</p>
                     <p class="mt-1 text-xs font-semibold text-slate-400 dark:text-slate-500">{{ card.helper }}</p>
                 </div>
@@ -198,11 +198,11 @@ const triggerPreview = (plan) => {
                     <!-- HTF / LTF -->
                     <div v-if="plan.htf_type || plan.ltf_type" class="mt-4 grid grid-cols-2 gap-2">
                         <div v-if="plan.htf_type" class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
-                            <span class="block text-[8px] font-black uppercase tracking-widest text-indigo-500 dark:text-indigo-400">H4</span>
+                            <span class="block text-2xs font-black uppercase tracking-widest text-indigo-500 dark:text-indigo-400">H4</span>
                             <span class="text-xs font-bold capitalize text-slate-700 dark:text-slate-300">{{ plan.htf_type?.replace(/_/g, ' ') }}</span>
                         </div>
                         <div v-if="plan.ltf_type" class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
-                            <span class="block text-[8px] font-black uppercase tracking-widest text-purple-500 dark:text-purple-400">H1</span>
+                            <span class="block text-2xs font-black uppercase tracking-widest text-purple-500 dark:text-purple-400">H1</span>
                             <span class="text-xs font-bold capitalize text-slate-700 dark:text-slate-300">{{ plan.ltf_type?.replace(/_/g, ' ') }}</span>
                         </div>
                     </div>
@@ -210,11 +210,11 @@ const triggerPreview = (plan) => {
                     <!-- Key levels -->
                     <div class="mt-3 grid grid-cols-2 gap-2">
                         <div v-if="plan.resistance_level" class="rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 dark:border-rose-900/30 dark:bg-rose-950/20">
-                            <span class="block text-[8px] font-black uppercase tracking-widest text-rose-500 dark:text-rose-400">Resistance</span>
+                            <span class="block text-2xs font-black uppercase tracking-widest text-rose-500 dark:text-rose-400">Resistance</span>
                             <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-300">{{ plan.resistance_level }}</span>
                         </div>
                         <div v-if="plan.support_level" class="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2 dark:border-emerald-900/30 dark:bg-emerald-950/20">
-                            <span class="block text-[8px] font-black uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Support</span>
+                            <span class="block text-2xs font-black uppercase tracking-widest text-emerald-500 dark:text-emerald-400">Support</span>
                             <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">{{ plan.support_level }}</span>
                         </div>
                     </div>
@@ -233,7 +233,7 @@ const triggerPreview = (plan) => {
 
                     <!-- Risk -->
                     <div v-if="plan.risk_percent" class="mt-3 flex items-center gap-2">
-                        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">Risk</span>
+                        <span class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">Risk</span>
                         <span class="font-mono text-xs font-black" :class="parseFloat(plan.risk_percent) > 2 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-300'">
                             {{ plan.risk_percent }}%
                         </span>
@@ -241,7 +241,7 @@ const triggerPreview = (plan) => {
 
                     <!-- Card footer -->
                     <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
-                        <span class="text-[10px] font-medium text-slate-400 dark:text-slate-600">
+                        <span class="text-2xs font-medium text-slate-400 dark:text-slate-600">
                             {{ formatDate(plan.planned_at || plan.created_at) }}
                         </span>
                         <div class="flex items-center gap-2">

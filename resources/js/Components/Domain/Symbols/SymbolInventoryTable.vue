@@ -49,7 +49,7 @@ const statusIcon = (status) => {
         <template #table-actions>
             <div class="text-right text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span class="block">{{ portfolio.name }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <span class="text-2xs font-bold uppercase tracking-widest text-slate-400">
                     Showing {{ symbols.length }} of {{ pagination.total || symbols.length }} symbols
                 </span>
             </div>
@@ -69,12 +69,12 @@ const statusIcon = (status) => {
         <template #row="{ item: symbol }">
             <td class="whitespace-nowrap px-6 py-4">
                 <p class="font-mono text-sm font-black text-slate-950 dark:text-white">{{ symbol.symbol }}</p>
-                <p class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                <p class="mt-1 text-2xs font-semibold uppercase tracking-widest text-slate-400">
                     {{ symbol.canonical_symbol }}
                 </p>
                 <p
                     v-if="!symbol.is_used_in_trades"
-                    class="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-300 dark:text-slate-600"
+                    class="mt-1 text-2xs font-bold uppercase tracking-widest text-slate-300 dark:text-slate-600"
                 >
                     No trades yet
                 </p>
@@ -82,7 +82,7 @@ const statusIcon = (status) => {
 
             <td class="whitespace-nowrap px-6 py-4">
                 <span
-                    class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-widest"
+                    class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-black uppercase tracking-widest"
                     :class="statusClass(symbol.status)"
                 >
                     <component :is="statusIcon(symbol.status)" class="h-3.5 w-3.5" />
@@ -97,7 +97,7 @@ const statusIcon = (status) => {
             <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
                 <template v-if="symbol.spec">
                     {{ symbol.spec.contract_size ?? '-' }}
-                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">digits {{ symbol.spec.digits ?? '-' }}</span>
+                    <span class="block text-2xs font-bold uppercase tracking-widest text-slate-400">digits {{ symbol.spec.digits ?? '-' }}</span>
                 </template>
                 <span v-else class="text-slate-400">Missing</span>
             </td>
@@ -105,7 +105,7 @@ const statusIcon = (status) => {
             <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
                 <template v-if="symbol.spec">
                     size {{ symbol.spec.tick_size ?? '-' }}
-                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">value {{ symbol.spec.tick_value ?? '-' }}</span>
+                    <span class="block text-2xs font-bold uppercase tracking-widest text-slate-400">value {{ symbol.spec.tick_value ?? '-' }}</span>
                 </template>
                 <span v-else class="text-slate-400">Missing</span>
             </td>
@@ -113,7 +113,7 @@ const statusIcon = (status) => {
             <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
                 <template v-if="symbol.spec">
                     {{ symbol.spec.volume_min ?? '-' }} → {{ symbol.spec.volume_max ?? '-' }}
-                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">step {{ symbol.spec.volume_step ?? '-' }}</span>
+                    <span class="block text-2xs font-bold uppercase tracking-widest text-slate-400">step {{ symbol.spec.volume_step ?? '-' }}</span>
                 </template>
                 <span v-else class="text-slate-400">Missing</span>
             </td>

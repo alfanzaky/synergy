@@ -39,7 +39,7 @@ const config = computed(() => {
         <div class="text-2xl font-extrabold tracking-tight" :class="config.valueClass">
             {{ normalizedScore }}<span class="text-xs text-slate-500">/100</span>
         </div>
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[9px] font-bold uppercase tracking-wider" :class="config.class">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-2xs font-bold uppercase tracking-wider" :class="config.class">
             <component :is="config.icon" class="w-2.5 h-2.5" />
             {{ config.text }}
         </span>

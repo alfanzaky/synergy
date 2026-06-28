@@ -229,7 +229,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
     <div class="space-y-6 animate-in fade-in duration-700">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-gray-200/60 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">Time Metrics Scope</p>
+                <p class="text-2xs font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">Time Metrics Scope</p>
                 <h3 class="mt-1 text-sm font-black text-gray-900 dark:text-white">{{ selectedRangeLabel }} · Broker time {{ selectedTimezoneLabel }}</h3>
             </div>
             <p class="max-w-xl text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -244,7 +244,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-6 antialiased">Win-rate By Duration</h4>
                 <div class="space-y-4">
                     <div v-for="item in metrics.winRateByDuration" :key="item.label" class="space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <div class="flex justify-between text-2xs font-bold uppercase tracking-wider text-slate-400">
                             <span>{{ item.label }}</span>
                             <span>{{ item.value }}%</span>
                         </div>
@@ -260,7 +260,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-6 antialiased">Average Hold Time</h4>
                 <div class="space-y-4">
                     <div v-for="item in metrics.avgHoldTimeByResult" :key="item.label" class="space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <div class="flex justify-between text-2xs font-bold uppercase tracking-wider text-slate-400">
                             <span>{{ item.label }}</span>
                             <span>{{ item.value }}</span>
                         </div>
@@ -276,7 +276,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-6 antialiased">Average Hold Time</h4>
                 <div class="space-y-4">
                     <div v-for="item in metrics.avgHoldTimeBySide" :key="item.label" class="space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <div class="flex justify-between text-2xs font-bold uppercase tracking-wider text-slate-400">
                             <span>{{ item.label }}</span>
                             <span>{{ item.value }}</span>
                         </div>
@@ -297,14 +297,14 @@ const hodCountOptions = computed(() => getBaseChartOptions({
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- PNL by DOW -->
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-200/60 dark:border-slate-800">
-                    <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">PNL</h5>
+                    <h5 class="text-2xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">PNL</h5>
                     <div class="h-48">
                         <apexchart type="line" height="100%" :options="dowPnlOptions" :series="[{ name: 'PNL', data: metrics.dayOfWeek.pnl }]" />
                     </div>
                 </div>
                 <!-- Trades by DOW -->
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-200/60 dark:border-slate-800">
-                    <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">Number of Trades</h5>
+                    <h5 class="text-2xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">Number of Trades</h5>
                     <div class="h-48">
                         <apexchart type="bar" height="100%" :options="dowCountOptions" :series="[{ name: 'Trades', data: metrics.dayOfWeek.trades }]" />
                     </div>
@@ -323,13 +323,13 @@ const hodCountOptions = computed(() => getBaseChartOptions({
                 <div class="flex bg-gray-100 dark:bg-slate-800 p-1 rounded-xl">
                     <button
                         @click="viewMode = 'all'"
-                        :class="['px-3 py-1.5 text-[10px] font-bold rounded-lg transition-all', viewMode === 'all' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-400']"
+                        :class="['px-3 py-1.5 text-2xs font-bold rounded-lg transition-all', viewMode === 'all' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-400']"
                     >
                         Selected Range
                     </button>
                     <button
                         @click="viewMode = 'today'"
-                        :class="['px-3 py-1.5 text-[10px] font-bold rounded-lg transition-all', viewMode === 'today' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-400']"
+                        :class="['px-3 py-1.5 text-2xs font-bold rounded-lg transition-all', viewMode === 'today' ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-400']"
                     >
                         Today Live
                     </button>
@@ -339,7 +339,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
             <div :class="['grid gap-6', viewMode === 'all' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1']">
                 <!-- PNL by HOD -->
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-200/60 dark:border-slate-800">
-                    <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">
+                    <h5 class="text-2xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">
                         {{ viewMode === 'all' ? `${selectedRangeLabel} PNL & Win Rate` : 'Today Cumulative PNL Progress' }}
                     </h5>
                     <div class="h-64">
@@ -353,7 +353,7 @@ const hodCountOptions = computed(() => getBaseChartOptions({
                 </div>
                 <!-- Trades by HOD -->
                 <div v-if="viewMode === 'all'" class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-200/60 dark:border-slate-800">
-                    <h5 class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">Number of Trades</h5>
+                    <h5 class="text-2xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6">Number of Trades</h5>
                     <div class="h-64">
                         <apexchart type="bar" height="100%" :options="hodCountOptions" :series="[{ name: 'Trades', data: metrics.hourOfDay.trades }]" />
                     </div>

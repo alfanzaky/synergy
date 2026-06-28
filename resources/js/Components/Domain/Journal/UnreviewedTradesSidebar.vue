@@ -130,12 +130,12 @@ const pnlClass = (pnl) => {
                                     {{ trade.symbol }}
                                 </span>
                                 <span
-                                    class="text-[10px] font-black uppercase tracking-widest"
+                                    class="text-2xs font-black uppercase tracking-widest"
                                     :class="trade.type === 'buy' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'"
                                 >
                                     {{ trade.type }}
                                 </span>
-                                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">
+                                <span class="text-xs font-bold text-slate-400 dark:text-slate-500">
                                     {{ formatVolume(trade.volume) }} Lots
                                 </span>
                             </div>
@@ -151,7 +151,7 @@ const pnlClass = (pnl) => {
 
                             <Link
                                 :href="route('journal.create', { type: 'trade_review', trade_id: trade.id })"
-                                class="inline-flex h-8 items-center justify-center rounded-xl bg-indigo-600 px-3 text-[10px] font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-indigo-700"
+                                class="inline-flex h-8 items-center justify-center rounded-xl bg-indigo-600 px-3 text-2xs font-black uppercase tracking-widest text-white shadow-sm transition hover:bg-indigo-700"
                             >
                                 Review
                             </Link>

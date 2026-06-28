@@ -84,7 +84,7 @@ const formatDate = (dateString) => {
                 </div>
                 <div>
                     <h2 class="text-sm font-bold text-gray-900 dark:text-white tracking-tight">Manage Watchlists</h2>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-medium uppercase tracking-widest hidden sm:block">Master-Detail View</p>
+                    <p class="text-2xs text-gray-400 dark:text-slate-500 font-medium uppercase tracking-widest hidden sm:block">Master-Detail View</p>
                 </div>
             </div>
 
@@ -137,7 +137,7 @@ const formatDate = (dateString) => {
                             <h4 :class="selectedWatchlistId === wl.id ? 'text-indigo-700 dark:text-indigo-400 font-black' : 'text-gray-900 dark:text-slate-100 font-bold'" class="text-sm tracking-tight truncate pr-16 text-ellipsis">
                                 {{ wl.name }}
                             </h4>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-sm text-gray-500 dark:text-slate-400">
+                            <span class="text-2xs font-black px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-sm text-gray-500 dark:text-slate-400">
                                 {{ wl.items?.length || 0 }} 
                             </span>
                         </div>
@@ -223,12 +223,12 @@ const formatDate = (dateString) => {
                                     <div v-if="item.source_logo" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 flex items-center justify-center p-1 flex-shrink-0 shadow-sm">
                                         <img :src="item.source_logo" class="w-full h-full object-contain" :alt="item.source">
                                     </div>
-                                    <div v-else class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-[10px] font-black text-gray-400 dark:text-slate-500 flex-shrink-0">
+                                    <div v-else class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-2xs font-black text-gray-400 dark:text-slate-500 flex-shrink-0">
                                         {{ (item.symbol || '').slice(0, 2) }}
                                     </div>
                                     <div class="flex flex-col min-w-0">
                                         <span class="font-black text-gray-900 dark:text-white leading-tight uppercase truncate">{{ item.name || item.symbol }}</span>
-                                        <span class="text-[9px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest truncate">{{ item.source || 'unknown' }} feed</span>
+                                        <span class="text-2xs text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest truncate">{{ item.source || 'unknown' }} feed</span>
                                     </div>
                                 </div>
                             </td>
@@ -245,7 +245,7 @@ const formatDate = (dateString) => {
                                         'bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 border-rose-200/50 dark:border-rose-800/50': item.type === 'commodity',
                                         'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 border-gray-200/50 dark:border-slate-700': !['crypto','metal','forex','stock','commodity'].includes(item.type),
                                     }"
-                                    class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest border"
+                                    class="px-2 py-0.5 rounded text-2xs font-black uppercase tracking-widest border"
                                 >
                                     {{ item.type || 'UNKNOWN' }}
                                 </span>
@@ -259,7 +259,7 @@ const formatDate = (dateString) => {
                                     <select 
                                         v-if="normalizedWatchlists.length > 1"
                                         @change="(e) => { if (e.target.value) { moveItem(selectedWatchlist.id, item.id, parseInt(e.target.value)); e.target.value = ''; } }"
-                                        class="text-[10px] font-bold bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-2 py-1 text-gray-500 dark:text-slate-400 hover:border-indigo-300 dark:hover:border-indigo-600 focus:ring-1 focus:ring-indigo-200 outline-none cursor-pointer"
+                                        class="text-2xs font-bold bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-2 py-1 text-gray-500 dark:text-slate-400 hover:border-indigo-300 dark:hover:border-indigo-600 focus:ring-1 focus:ring-indigo-200 outline-none cursor-pointer"
                                     >
                                         <option value="">Move to...</option>
                                         <template v-for="targetWl in normalizedWatchlists" :key="targetWl.id">
@@ -268,7 +268,7 @@ const formatDate = (dateString) => {
                                             </option>
                                         </template>
                                     </select>
-                                    <Button variant="danger" @click="deleteItem(selectedWatchlist.id, item.id)" class="py-1 px-3 text-[10px] tracking-tighter uppercase font-black">
+                                    <Button variant="danger" @click="deleteItem(selectedWatchlist.id, item.id)" class="py-1 px-3 text-2xs tracking-tighter uppercase font-black">
                                         Remove
                                     </Button>
                                 </div>

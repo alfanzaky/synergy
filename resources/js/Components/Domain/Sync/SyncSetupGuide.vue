@@ -19,7 +19,7 @@ const emit = defineEmits(['verify']);
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
+                <p class="text-2xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
                     {{ setupLabel }}
                 </p>
                 <h2 class="mt-2 text-lg font-black text-slate-950 dark:text-white">

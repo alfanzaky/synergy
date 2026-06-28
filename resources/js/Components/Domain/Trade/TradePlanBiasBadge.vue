@@ -24,7 +24,7 @@ const config = computed(() => {
 
 <template>
     <span
-        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ring-1"
+        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest ring-1"
         :class="config.class"
     >
         <component :is="config.icon" class="w-3 h-3" />

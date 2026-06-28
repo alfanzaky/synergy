@@ -71,7 +71,7 @@ const sourceLabel = (source) => ({
                     </div>
                     <div>
                         <h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Balance Ledger</h1>
-                        <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Every portfolio balance mutation</p>
+                        <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Every portfolio balance mutation</p>
                     </div>
                 </div>
 
@@ -112,14 +112,14 @@ const sourceLabel = (source) => ({
                         <Link
                             v-if="item.trade"
                             :href="route('journal.create', { trade_id: item.trade.id })"
-                            class="inline-flex items-center rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest text-slate-700 hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                            class="inline-flex items-center rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-black uppercase tracking-widest text-slate-700 hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
                         >
                             {{ item.trade.symbol }}
                         </Link>
                         <span v-else class="text-slate-400">—</span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-widest" :class="sourceClass(item.source)">
+                        <span class="inline-flex rounded-full border px-2.5 py-1 text-2xs font-black uppercase tracking-widest" :class="sourceClass(item.source)">
                             {{ sourceLabel(item.source) }}
                         </span>
                     </td>

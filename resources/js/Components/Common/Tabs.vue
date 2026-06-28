@@ -29,7 +29,7 @@ defineEmits(['update:modelValue']);
                 ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 ring-1 ring-black/5 dark:ring-white/10' 
                 : 'text-gray-500 dark:text-slate-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-slate-800/50'
             ]"
-            class="px-4 py-2.5 rounded-xl font-extrabold flex items-center gap-2.5 transition-all duration-300 text-[13px] whitespace-nowrap"
+            class="px-4 py-2.5 rounded-xl font-extrabold flex items-center gap-2.5 transition-all duration-300 text-sm whitespace-nowrap"
             :aria-selected="modelValue === tab.id"
             role="tab"
         >

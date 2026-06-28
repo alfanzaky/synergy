@@ -117,7 +117,7 @@ onUnmounted(() => {
                 : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-300'"
             >
               <span class="font-bold leading-none" :class="size.previewClass">Aa</span>
-              <span class="mt-1 text-[10px] font-semibold uppercase tracking-wide">{{ size.label }}</span>
+              <span class="mt-1 text-2xs font-semibold uppercase tracking-wide">{{ size.label }}</span>
             </button>
           </div>
         </section>

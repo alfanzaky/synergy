@@ -105,7 +105,7 @@ const floatingPnlSubValueClass = computed(() => (
             />
 
             <div class="rounded-2xl border border-gray-200/60 bg-white p-5 transition-all duration-300 hover:border-indigo-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/30">
-                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p class="mb-3 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     Win Rate
                 </p>
 
@@ -115,11 +115,11 @@ const floatingPnlSubValueClass = computed(() => (
                     </span>
 
                     <div class="flex gap-1">
-                        <span class="rounded-lg border border-emerald-100/50 bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-600 dark:border-emerald-800/50 dark:bg-emerald-900/30 dark:text-emerald-400">
+                        <span class="rounded-lg border border-emerald-100/50 bg-emerald-50 px-2 py-1 text-2xs font-bold text-emerald-600 dark:border-emerald-800/50 dark:bg-emerald-900/30 dark:text-emerald-400">
                             {{ analyticsData?.winning_trades || 0 }}W
                         </span>
 
-                        <span class="rounded-lg border border-rose-100/50 bg-rose-50 px-2 py-1 text-[9px] font-bold text-rose-600 dark:border-rose-800/50 dark:bg-rose-900/30 dark:text-rose-400">
+                        <span class="rounded-lg border border-rose-100/50 bg-rose-50 px-2 py-1 text-2xs font-bold text-rose-600 dark:border-rose-800/50 dark:bg-rose-900/30 dark:text-rose-400">
                             {{ analyticsData?.losing_trades || 0 }}L
                         </span>
                     </div>
@@ -155,22 +155,22 @@ const floatingPnlSubValueClass = computed(() => (
             />
 
             <div class="rounded-2xl border border-gray-200/60 bg-white p-5 transition-all duration-300 hover:border-indigo-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/30">
-                <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p class="mb-3 text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     Avg Trade Time
                 </p>
 
                 <div class="flex items-baseline gap-1 text-lg font-bold tracking-tight text-gray-900 dark:text-white lg:text-xl">
                     <template v-if="averageTradeTimeSeconds >= 3600">
                         <span>{{ Math.floor(averageTradeTimeSeconds / 3600) }}</span>
-                        <span class="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">h</span>
+                        <span class="text-2xs font-bold uppercase text-slate-400 dark:text-slate-500">h</span>
                     </template>
 
                     <span>{{ Math.floor((averageTradeTimeSeconds % 3600) / 60) }}</span>
-                    <span class="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">m</span>
+                    <span class="text-2xs font-bold uppercase text-slate-400 dark:text-slate-500">m</span>
 
                     <template v-if="averageTradeTimeSeconds > 0 && averageTradeTimeSeconds < 60">
                         <span>{{ Math.floor(averageTradeTimeSeconds % 60) }}</span>
-                        <span class="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">s</span>
+                        <span class="text-2xs font-bold uppercase text-slate-400 dark:text-slate-500">s</span>
                     </template>
 
                     <span
@@ -193,7 +193,7 @@ const floatingPnlSubValueClass = computed(() => (
         >
             <template #extra>
                 <div class="mt-1 flex items-center justify-between border-t border-gray-100 pt-2 dark:border-slate-800/50">
-                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    <span class="text-2xs font-bold uppercase tracking-wider text-slate-400">
                         Credit
                     </span>
 

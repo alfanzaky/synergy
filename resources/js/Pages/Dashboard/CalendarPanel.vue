@@ -115,7 +115,7 @@ const updateCalendarDateBasis = (basis) => {
                     <template #action>
                         <Link
                             :href="route('trades.create')"
-                            class="inline-flex h-12 items-center justify-center rounded-2xl bg-indigo-600 px-6 text-[11px] font-black uppercase tracking-[0.28em] text-white transition hover:bg-indigo-500 active:scale-[0.98]"
+                            class="inline-flex h-12 items-center justify-center rounded-2xl bg-indigo-600 px-6 text-xs font-black uppercase tracking-[0.28em] text-white transition hover:bg-indigo-500 active:scale-[0.98]"
                         >
                             Record a Trade
                         </Link>

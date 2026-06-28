@@ -74,7 +74,7 @@ const cancel = () => {
                             <div class="flex flex-wrap items-center gap-2">
                                 <TradePlanBiasBadge v-if="effectiveBias" :bias="effectiveBias" />
                                 <TradePlanStatusBadge :status="plan.status" />
-                                <span v-if="plan.portfolio" class="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                <span v-if="plan.portfolio" class="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-2xs font-black uppercase tracking-widest text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                                     {{ plan.portfolio.name }}
                                 </span>
                             </div>
@@ -123,7 +123,7 @@ const cancel = () => {
                         <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div class="mb-3 flex items-center gap-2">
                                 <Layers class="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
-                                <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">H4 — Higher TF</span>
+                                <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">H4 — Higher TF</span>
                             </div>
                             <div class="text-base font-black text-indigo-700 dark:text-indigo-300">{{ htfLabel || '—' }}</div>
                             <p v-if="plan.htf_note" class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ plan.htf_note }}</p>
@@ -131,7 +131,7 @@ const cancel = () => {
                         <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div class="mb-3 flex items-center gap-2">
                                 <TrendingUp class="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
-                                <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">H1 — Lower TF</span>
+                                <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">H1 — Lower TF</span>
                             </div>
                             <div class="text-base font-black text-purple-700 dark:text-purple-300">{{ ltfLabel || '—' }}</div>
                             <p v-if="plan.ltf_note" class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ plan.ltf_note }}</p>
@@ -142,7 +142,7 @@ const cancel = () => {
                     <div v-if="keyLevels.length > 0" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div class="mb-4 flex items-center gap-2">
                             <MapPin class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-                            <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Key Levels</span>
+                            <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Key Levels</span>
                         </div>
                         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
                             <div
@@ -152,7 +152,7 @@ const cancel = () => {
                             >
                                 <div class="mb-1 flex items-center gap-1.5">
                                     <span class="h-1.5 w-1.5 rounded-full" :class="level.dotClass" />
-                                    <span class="text-[9px] font-black uppercase tracking-widest" :class="level.textClass">{{ level.label }}</span>
+                                    <span class="text-2xs font-black uppercase tracking-widest" :class="level.textClass">{{ level.label }}</span>
                                 </div>
                                 <div class="font-mono text-sm font-black text-slate-950 dark:text-white">{{ level.value }}</div>
                             </div>
@@ -164,7 +164,7 @@ const cancel = () => {
                     <div class="rounded-3xl border border-indigo-100 bg-indigo-50/70 p-5 dark:border-indigo-500/20 dark:bg-indigo-500/5">
                         <div class="mb-3 flex items-center gap-2">
                             <Zap class="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
-                            <span class="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400">I will only enter if…</span>
+                            <span class="text-2xs font-black uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400">I will only enter if…</span>
                         </div>
                         <div v-if="entryTriggers.length > 0" class="flex flex-wrap gap-2">
                             <span
@@ -182,7 +182,7 @@ const cancel = () => {
                     <div class="rounded-3xl border border-rose-100 bg-rose-50/70 p-5 dark:border-rose-500/20 dark:bg-rose-500/5">
                         <div class="mb-2 flex items-center gap-2">
                             <Shield class="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
-                            <span class="text-[10px] font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400">My plan is invalid if…</span>
+                            <span class="text-2xs font-black uppercase tracking-[0.22em] text-rose-600 dark:text-rose-400">My plan is invalid if…</span>
                         </div>
                         <p class="text-sm leading-6 text-rose-600 dark:text-rose-300">
                             {{ effectiveInvalidation || 'No invalidation criteria set.' }}
@@ -191,7 +191,7 @@ const cancel = () => {
 
                     <!-- Notes -->
                     <div v-if="plan.notes" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <span class="mb-3 block text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Thesis / Notes</span>
+                        <span class="mb-3 block text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Thesis / Notes</span>
                         <p class="whitespace-pre-wrap text-sm leading-7 text-slate-600 dark:text-slate-300">{{ plan.notes }}</p>
                     </div>
 
@@ -220,7 +220,7 @@ const cancel = () => {
                 <aside class="space-y-4 xl:sticky xl:top-6 xl:self-start">
                     <!-- Risk & Confidence -->
                     <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <p class="mb-4 text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Risk & Confidence</p>
+                        <p class="mb-4 text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Risk & Confidence</p>
                         <div class="space-y-3">
                             <div class="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
                                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Risk</span>
@@ -240,7 +240,7 @@ const cancel = () => {
                             </div>
 
                             <div v-if="plan.emotion_reason" class="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
-                                <span class="block text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Emotion</span>
+                                <span class="block text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Emotion</span>
                                 <span class="mt-1 block text-sm font-bold text-slate-700 dark:text-slate-300">
                                     {{ emotionLabels[plan.emotion_reason] ?? plan.emotion_reason }}
                                 </span>
@@ -250,12 +250,12 @@ const cancel = () => {
 
                     <!-- Bias Reasons -->
                     <div v-if="biasReasonLabels.length > 0" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <p class="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Bias Reasons</p>
+                        <p class="mb-3 text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Bias Reasons</p>
                         <div class="flex flex-wrap gap-1.5">
                             <span
                                 v-for="r in biasReasonLabels"
                                 :key="r"
-                                class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-2xs font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                             >
                                 {{ r }}
                             </span>
@@ -264,7 +264,7 @@ const cancel = () => {
 
                     <!-- Timeline -->
                     <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <p class="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Timeline</p>
+                        <p class="mb-3 text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Timeline</p>
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between">
                                 <span class="text-slate-500 dark:text-slate-500">Created</span>

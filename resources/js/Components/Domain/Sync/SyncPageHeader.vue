@@ -35,19 +35,19 @@ defineProps({
 
         <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-4">
             <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 1</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Step 1</p>
                 <p class="mt-1 text-sm font-black text-slate-950 dark:text-white">Pilih mode sync</p>
             </div>
             <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 2</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Step 2</p>
                 <p class="mt-1 text-sm font-black text-slate-950 dark:text-white">Install EA ke MT5</p>
             </div>
             <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 3</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Step 3</p>
                 <p class="mt-1 text-sm font-black text-slate-950 dark:text-white">Copy URL dan token</p>
             </div>
             <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 4</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Step 4</p>
                 <p class="mt-1 text-sm font-black text-slate-950 dark:text-white">Verify hasil sync</p>
             </div>
         </div>

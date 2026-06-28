@@ -72,7 +72,7 @@ const items = computed(() => [
     <section class="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     Portfolio Budget
                 </p>
                 <h2 class="mt-2 text-lg font-black text-slate-900 dark:text-white">
@@ -90,7 +90,7 @@ const items = computed(() => [
                 :key="item.label"
                 class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/40"
             >
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     {{ item.label }}
                 </p>
                 <p class="mt-2 text-lg font-black text-slate-900 dark:text-white">
@@ -101,7 +101,7 @@ const items = computed(() => [
 
         <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="rounded-2xl border border-indigo-100 bg-indigo-50 p-4 text-indigo-800 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-200">
-                <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
+                <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest">
                     <Repeat2 class="h-4 w-4" :stroke-width="2.5" />
                     Daily tolerance
                 </div>
@@ -111,7 +111,7 @@ const items = computed(() => [
             </div>
 
             <div class="rounded-2xl border border-slate-100 bg-slate-50 p-4 text-slate-700 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300">
-                <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     <Gauge class="h-4 w-4" :stroke-width="2.5" />
                     Scope
                 </div>

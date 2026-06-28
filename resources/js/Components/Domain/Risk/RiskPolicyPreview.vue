@@ -99,7 +99,7 @@ const policyItems = computed(() => [
     <section class="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     Policy Preview
                 </p>
                 <h2 class="mt-2 text-lg font-black text-slate-900 dark:text-white">
@@ -121,7 +121,7 @@ const policyItems = computed(() => [
                     <component :is="item.icon" class="h-4 w-4" :stroke-width="2.5" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
                         {{ item.label }}
                     </p>
                     <p class="mt-1 text-sm font-bold leading-5 text-slate-800 dark:text-slate-200">

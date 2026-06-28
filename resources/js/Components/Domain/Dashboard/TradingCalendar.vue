@@ -207,11 +207,11 @@ const labelColumnHeader = computed(() =>
 
                 <!-- Timezone and basis subtitle -->
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/50 px-2.5 py-0.5 rounded-full">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/50 px-2.5 py-0.5 rounded-full">
                         <TrendingUp class="w-3 h-3" />
                         {{ basisLabel }}
                     </span>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full">
                         <Clock class="w-3 h-3" />
                         {{ displayTimezone }}
                     </span>
@@ -227,7 +227,7 @@ const labelColumnHeader = computed(() =>
                         :class="dateBasis === 'opened_at'
                             ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700'
                             : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all"
+                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-2xs font-black uppercase tracking-wider transition-all"
                         title="Group trades by the date they were opened (entry date)"
                     >
                         Entry Date
@@ -237,7 +237,7 @@ const labelColumnHeader = computed(() =>
                         :class="dateBasis === 'closed_at'
                             ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700'
                             : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all"
+                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-2xs font-black uppercase tracking-wider transition-all"
                         title="Group trades by the date they were closed (realized PnL date)"
                     >
                         Realized Date
@@ -249,14 +249,14 @@ const labelColumnHeader = computed(() =>
                     <button
                         @click="viewType = 'monthly'"
                         :class="viewType === 'monthly' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all"
+                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
                     >
                         <CalendarIcon class="w-3.5 h-3.5" /> Monthly
                     </button>
                     <button
                         @click="viewType = 'yearly'"
                         :class="viewType === 'yearly' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all"
+                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
                     >
                         <LayoutGrid class="w-3.5 h-3.5" /> Yearly
                     </button>
@@ -269,7 +269,7 @@ const labelColumnHeader = computed(() =>
             <!-- Day Labels -->
             <div class="grid grid-cols-7 gap-4 mb-4 px-2">
                 <div v-for="day in ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']" :key="day"
-                    class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center"
+                    class="text-2xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center"
                 >
                     {{ day }}
                 </div>
@@ -294,17 +294,17 @@ const labelColumnHeader = computed(() =>
                             {{ getEventForDate(dayObj.fullDate).title }}
                         </div>
                         <div class="flex flex-wrap gap-1 items-center">
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest bg-gray-50 dark:bg-slate-800/50 px-1.5 py-0.5 rounded">
+                            <span class="text-2xs font-bold text-slate-400 uppercase tracking-widest bg-gray-50 dark:bg-slate-800/50 px-1.5 py-0.5 rounded">
                                 {{ getEventForDate(dayObj.fullDate).extendedProps.count }}T
                             </span>
-                            <span class="text-[8px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-1 py-0.5 rounded">
+                            <span class="text-2xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-1 py-0.5 rounded">
                                 {{ getEventForDate(dayObj.fullDate).extendedProps.win_count }}W
                             </span>
-                            <span class="text-[8px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 px-1 py-0.5 rounded">
+                            <span class="text-2xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 px-1 py-0.5 rounded">
                                 {{ getEventForDate(dayObj.fullDate).extendedProps.loss_count }}L
                             </span>
                         </div>
-                        <div class="text-[8px] font-bold mt-1">
+                        <div class="text-2xs font-bold mt-1">
                             <span v-if="getEventForDate(dayObj.fullDate).extendedProps.has_daily_note" class="text-emerald-600 dark:text-emerald-400">
                                 ✓ Reviewed
                             </span>
@@ -338,7 +338,7 @@ const labelColumnHeader = computed(() =>
                             : ''
                         ]"
                     >
-                        <span class="text-[10px] font-bold"
+                        <span class="text-2xs font-bold"
                             :class="[
                                 dayObj.day
                                 ? (getEventForDate(dayObj.fullDate)
@@ -366,20 +366,20 @@ const labelColumnHeader = computed(() =>
                                     <span class="text-white">PNL</span>
                                     <span :class="getEventForDate(dayObj.fullDate).extendedProps.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'">
                                         {{ (getEventForDate(dayObj.fullDate).extendedProps.pnl >= 0 ? '+' : '') + getEventForDate(dayObj.fullDate).extendedProps.pnl.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}
-                                        <span class="text-[9px] ml-0.5 opacity-60 uppercase">{{ currency }}</span>
+                                        <span class="text-2xs ml-0.5 opacity-60 uppercase">{{ currency }}</span>
                                     </span>
                                 </div>
-                                <div class="flex justify-between items-center text-[10px] font-bold text-slate-400">
+                                <div class="flex justify-between items-center text-2xs font-bold text-slate-400">
                                     <span>TRADES</span>
                                     <span class="text-white">{{ getEventForDate(dayObj.fullDate).extendedProps.count }}</span>
                                 </div>
-                                <div class="flex justify-between items-center text-[10px] font-bold text-slate-400">
+                                <div class="flex justify-between items-center text-2xs font-bold text-slate-400">
                                     <span>W / L</span>
                                     <span class="text-white">
                                         {{ getEventForDate(dayObj.fullDate).extendedProps.win_count }}W / {{ getEventForDate(dayObj.fullDate).extendedProps.loss_count }}L
                                     </span>
                                 </div>
-                                <div class="flex justify-between items-center text-[10px] font-bold text-slate-400">
+                                <div class="flex justify-between items-center text-2xs font-bold text-slate-400">
                                     <span>DAILY REVIEW</span>
                                     <span :class="getEventForDate(dayObj.fullDate).extendedProps.has_daily_note ? 'text-emerald-400' : 'text-amber-400'">
                                         {{ getEventForDate(dayObj.fullDate).extendedProps.has_daily_note ? 'Completed' : 'Missing' }}
@@ -418,23 +418,23 @@ const labelColumnHeader = computed(() =>
                     <td class="px-6 py-4 text-center font-black text-slate-900 dark:text-white">{{ item.win_rate }}</td>
                     <td class="px-6 py-4 text-right">
                         <span class="font-bold text-emerald-600 dark:text-emerald-400">{{ item.avg_gain }}</span>
-                        <span v-if="item.avg_gain !== '-'" class="ml-1 text-[10px] font-bold text-slate-400 uppercase">{{ currency }}</span>
+                        <span v-if="item.avg_gain !== '-'" class="ml-1 text-2xs font-bold text-slate-400 uppercase">{{ currency }}</span>
                     </td>
                     <td class="px-6 py-4 text-right">
                         <span class="font-bold text-rose-600 dark:text-rose-400">{{ item.avg_loss }}</span>
-                        <span v-if="item.avg_loss !== '-'" class="ml-1 text-[10px] font-bold text-slate-400 uppercase">{{ currency }}</span>
+                        <span v-if="item.avg_loss !== '-'" class="ml-1 text-2xs font-bold text-slate-400 uppercase">{{ currency }}</span>
                     </td>
                     <td class="px-6 py-4 text-right">
                         <span class="font-bold text-emerald-500">{{ item.biggest_gain }}</span>
-                        <span v-if="item.biggest_gain !== '-'" class="ml-1 text-[10px] font-bold text-slate-400 uppercase">{{ currency }}</span>
+                        <span v-if="item.biggest_gain !== '-'" class="ml-1 text-2xs font-bold text-slate-400 uppercase">{{ currency }}</span>
                     </td>
                     <td class="px-6 py-4 text-right">
                         <span class="font-bold text-rose-500">{{ item.biggest_loss }}</span>
-                        <span v-if="item.biggest_loss !== '-'" class="ml-1 text-[10px] font-bold text-slate-400 uppercase">{{ currency }}</span>
+                        <span v-if="item.biggest_loss !== '-'" class="ml-1 text-2xs font-bold text-slate-400 uppercase">{{ currency }}</span>
                     </td>
                     <td class="px-6 py-4 text-right">
                         <span class="font-black" :class="parseFloat(item.pnl.replace(/,/g, '')) >= 0 ? 'text-emerald-600' : 'text-rose-600'">{{ item.pnl }}</span>
-                        <span v-if="item.pnl !== '-'" class="ml-1 text-[10px] font-bold text-slate-400 uppercase">{{ currency }}</span>
+                        <span v-if="item.pnl !== '-'" class="ml-1 text-2xs font-bold text-slate-400 uppercase">{{ currency }}</span>
                     </td>
                 </template>
                 <template #table-actions>

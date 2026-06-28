@@ -20,10 +20,10 @@ const emit = defineEmits(['force-resync']);
 <template>
     <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Account Bootstrap Sync</p>
+            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Account Bootstrap Sync</p>
             <div class="mt-3 flex flex-wrap items-center gap-2">
                 <span
-                    class="inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+                    class="inline-flex rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest"
                     :class="statusClass(liveStats.mt5_sync_status)"
                 >
                     {{ liveStats.mt5_sync_status || 'pending_bootstrap' }}
@@ -48,10 +48,10 @@ const emit = defineEmits(['force-resync']);
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Live Incremental Sync</p>
+            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Live Incremental Sync</p>
             <div class="mt-3 flex flex-wrap items-center gap-2">
                 <span
-                    class="inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+                    class="inline-flex rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest"
                     :class="statusClass(portfolio.connection_status)"
                 >
                     {{ portfolio.connection_status }}
@@ -66,10 +66,10 @@ const emit = defineEmits(['force-resync']);
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Symbol Specs Sync</p>
+            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Symbol Specs Sync</p>
             <div class="mt-3 flex flex-wrap items-center gap-2">
                 <span
-                    class="inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-widest"
+                    class="inline-flex rounded-full border px-3 py-1 text-2xs font-black uppercase tracking-widest"
                     :class="statusClass(liveStats.symbol_specs_status)"
                 >
                     {{ liveStats.symbol_specs_status || 'pending' }}

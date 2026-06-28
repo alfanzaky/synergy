@@ -27,7 +27,7 @@ const emit = defineEmits(['update:activeMode']);
                 <div>
                     <p class="text-base font-black text-slate-950 dark:text-white">{{ mode.title }}</p>
                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ mode.description }}</p>
-                    <p class="mt-3 text-[10px] font-black uppercase tracking-widest text-slate-400">{{ mode.endpointLabel }}</p>
+                    <p class="mt-3 text-2xs font-black uppercase tracking-widest text-slate-400">{{ mode.endpointLabel }}</p>
                     <p class="mt-1 break-all font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
                         {{ liveSyncUrl }}
                     </p>

@@ -99,7 +99,7 @@ const handleSetupTypeChange = (e) => {
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Portfolio</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Portfolio</label>
                             <select
                                 v-model="form.portfolio_id"
                                 class="h-12 bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl px-5 font-semibold text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
@@ -108,23 +108,23 @@ const handleSetupTypeChange = (e) => {
                                     {{ port.name }}
                                 </option>
                             </select>
-                            <span v-if="form.errors.portfolio_id" class="text-[10px] text-rose-500 font-medium">{{ form.errors.portfolio_id }}</span>
+                            <span v-if="form.errors.portfolio_id" class="text-2xs text-rose-500 font-medium">{{ form.errors.portfolio_id }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Symbol</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Symbol</label>
                             <input
                                 v-model="form.symbol"
                                 type="text"
                                 placeholder="e.g. EURUSD"
                                 class="h-12 bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl px-5 font-semibold text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 uppercase"
                             />
-                            <span v-if="form.errors.symbol" class="text-[10px] text-rose-500 font-medium">{{ form.errors.symbol }}</span>
+                            <span v-if="form.errors.symbol" class="text-2xs text-rose-500 font-medium">{{ form.errors.symbol }}</span>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-3">
-                        <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Directional Bias</label>
+                        <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Directional Bias</label>
                         <div class="grid grid-cols-3 gap-3">
                             <button 
                                 type="button"
@@ -151,12 +151,12 @@ const handleSetupTypeChange = (e) => {
                                 Neutral
                             </button>
                         </div>
-                        <span v-if="form.errors.bias" class="text-[10px] text-rose-500 font-medium">{{ form.errors.bias }}</span>
+                        <span v-if="form.errors.bias" class="text-2xs text-rose-500 font-medium">{{ form.errors.bias }}</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Timeframe</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Timeframe</label>
                             <div class="flex flex-wrap gap-2">
                                 <button
                                     v-for="tf in timeframePresets"
@@ -184,11 +184,11 @@ const handleSetupTypeChange = (e) => {
                                 placeholder="Custom timeframe"
                                 class="mt-2 h-10 bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-xl px-4 font-semibold text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
-                            <span v-if="form.errors.timeframe" class="text-[10px] text-rose-500 font-medium">{{ form.errors.timeframe }}</span>
+                            <span v-if="form.errors.timeframe" class="text-2xs text-rose-500 font-medium">{{ form.errors.timeframe }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Setup Type</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Setup Type</label>
                             <select
                                 v-if="!isCustomSetupType"
                                 :value="setupTypePresets.includes(form.setup_type) ? form.setup_type : 'custom'"
@@ -206,8 +206,8 @@ const handleSetupTypeChange = (e) => {
                                 placeholder="Enter custom setup"
                                 class="h-12 bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl px-5 font-semibold text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
-                            <button v-if="isCustomSetupType" type="button" @click="isCustomSetupType = false; form.setup_type = ''" class="text-[10px] text-indigo-500 font-bold self-start mt-1">Choose preset</button>
-                            <span v-if="form.errors.setup_type" class="text-[10px] text-rose-500 font-medium">{{ form.errors.setup_type }}</span>
+                            <button v-if="isCustomSetupType" type="button" @click="isCustomSetupType = false; form.setup_type = ''" class="text-2xs text-indigo-500 font-bold self-start mt-1">Choose preset</button>
+                            <span v-if="form.errors.setup_type" class="text-2xs text-rose-500 font-medium">{{ form.errors.setup_type }}</span>
                         </div>
                     </div>
                 </div>
@@ -221,7 +221,7 @@ const handleSetupTypeChange = (e) => {
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Entry Price</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Entry Price</label>
                             <input
                                 v-model="form.entry_price"
                                 type="text"
@@ -230,11 +230,11 @@ const handleSetupTypeChange = (e) => {
                                 placeholder="0.0000"
                                 class="h-12 bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl px-5 font-semibold text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
-                            <span v-if="form.errors.entry_price" class="text-[10px] text-rose-500 font-medium">{{ form.errors.entry_price }}</span>
+                            <span v-if="form.errors.entry_price" class="text-2xs text-rose-500 font-medium">{{ form.errors.entry_price }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest text-rose-500/70">Stop Loss</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest text-rose-500/70">Stop Loss</label>
                             <input
                                 v-model="form.stop_loss"
                                 type="text"
@@ -243,11 +243,11 @@ const handleSetupTypeChange = (e) => {
                                 placeholder="0.0000"
                                 class="h-12 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-sm rounded-2xl px-5 font-semibold text-rose-700 dark:text-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-500/50"
                             />
-                            <span v-if="form.errors.stop_loss" class="text-[10px] text-rose-500 font-medium">{{ form.errors.stop_loss }}</span>
+                            <span v-if="form.errors.stop_loss" class="text-2xs text-rose-500 font-medium">{{ form.errors.stop_loss }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest text-emerald-500/70">Take Profit</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest text-emerald-500/70">Take Profit</label>
                             <input
                                 v-model="form.take_profit"
                                 type="text"
@@ -256,7 +256,7 @@ const handleSetupTypeChange = (e) => {
                                 placeholder="0.0000"
                                 class="h-12 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-sm rounded-2xl px-5 font-semibold text-emerald-700 dark:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
                             />
-                            <span v-if="form.errors.take_profit" class="text-[10px] text-rose-500 font-medium">{{ form.errors.take_profit }}</span>
+                            <span v-if="form.errors.take_profit" class="text-2xs text-rose-500 font-medium">{{ form.errors.take_profit }}</span>
                         </div>
                     </div>
                 </div>
@@ -270,7 +270,7 @@ const handleSetupTypeChange = (e) => {
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Risk Target (%)</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Risk Target (%)</label>
                             <div class="relative">
                                 <input
                                     v-model="form.risk_percent"
@@ -282,7 +282,7 @@ const handleSetupTypeChange = (e) => {
                                 />
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-400">%</span>
                             </div>
-                            <span v-if="form.errors.risk_percent" class="text-[10px] text-rose-500 font-medium">{{ form.errors.risk_percent }}</span>
+                            <span v-if="form.errors.risk_percent" class="text-2xs text-rose-500 font-medium">{{ form.errors.risk_percent }}</span>
                         </div>
                     </div>
                 </div>
@@ -296,25 +296,25 @@ const handleSetupTypeChange = (e) => {
                     
                     <div class="space-y-6">
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Setup Logic & Notes</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Setup Logic & Notes</label>
                             <textarea
                                 v-model="form.notes"
                                 rows="3"
                                 placeholder="Why is this a valid setup? What confluence levels did you find?"
                                 class="bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl p-5 font-medium text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-y min-h-[100px]"
                             ></textarea>
-                            <span v-if="form.errors.notes" class="text-[10px] text-rose-500 font-medium">{{ form.errors.notes }}</span>
+                            <span v-if="form.errors.notes" class="text-2xs text-rose-500 font-medium">{{ form.errors.notes }}</span>
                         </div>
 
                         <div class="flex flex-col gap-2">
-                            <label class="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Invalidation Criteria</label>
+                            <label class="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Invalidation Criteria</label>
                             <textarea
                                 v-model="form.invalidation_reason"
                                 rows="2"
                                 placeholder="When is this plan invalidated? What cancels this setup?"
                                 class="bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 text-sm rounded-2xl p-5 font-medium text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-y min-h-[80px]"
                             ></textarea>
-                            <span v-if="form.errors.invalidation_reason" class="text-[10px] text-rose-500 font-medium">{{ form.errors.invalidation_reason }}</span>
+                            <span v-if="form.errors.invalidation_reason" class="text-2xs text-rose-500 font-medium">{{ form.errors.invalidation_reason }}</span>
                         </div>
                     </div>
                 </div>

@@ -174,7 +174,7 @@ defineProps({
                 <p class="text-xs text-slate-500 font-medium">
                     &copy; 2026 Synergy. All rights reserved.
                 </p>
-                <div class="text-[10px] text-slate-600 font-bold uppercase tracking-widest">
+                <div class="text-2xs text-slate-600 font-bold uppercase tracking-widest">
                     Laravel v{{ laravelVersion }} &bull; PHP v{{ phpVersion }}
                 </div>
             </div>

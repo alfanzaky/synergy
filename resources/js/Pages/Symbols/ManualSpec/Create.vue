@@ -105,7 +105,7 @@ const submit = () => {
 
                 <div>
                     <h2 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Manual Symbol Specs</h2>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Configure symbol calculation settings.</p>
+                    <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Configure symbol calculation settings.</p>
                 </div>
             </div>
             
@@ -172,7 +172,7 @@ const submit = () => {
                                 <h3 class="text-base font-bold text-gray-900 dark:text-white">Contract and tick settings</h3>
                                 <p class="mt-0.5 text-xs text-gray-400 dark:text-slate-500">These values drive manual PnL calculation.</p>
                             </div>
-                            <Button type="button" class="inline-flex items-center justify-center rounded-xl bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-amber-600 transition hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20" @click="applyGoldPreset">
+                            <Button type="button" class="inline-flex items-center justify-center rounded-xl bg-amber-50 px-3 py-1.5 text-2xs font-black uppercase tracking-widest text-amber-600 transition hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20" @click="applyGoldPreset">
                                 Gold CFD preset
                             </Button>
                         </div>
@@ -287,7 +287,7 @@ const submit = () => {
                         
                         <div class="space-y-6">
                             <div>
-                                <p class="text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">Status</p>
+                                <p class="text-2xs font-black uppercase tracking-[0.18em] text-slate-400">Status</p>
                                 <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">{{ statusText }}</p>
                                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                                     Manual specs are useful when the MT5 EA is unavailable or broker settings differ from catalog estimates.
@@ -295,7 +295,7 @@ const submit = () => {
                             </div>
 
                             <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
-                                <p class="text-[9px] font-black uppercase tracking-[0.18em] text-slate-400 mb-3">Portfolio Context</p>
+                                <p class="text-2xs font-black uppercase tracking-[0.18em] text-slate-400 mb-3">Portfolio Context</p>
                                 <dl class="space-y-2 text-xs">
                                     <div class="flex justify-between gap-3">
                                         <dt class="text-slate-500 font-medium">Name</dt>

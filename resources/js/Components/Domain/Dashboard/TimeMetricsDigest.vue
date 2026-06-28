@@ -113,8 +113,8 @@ const cards = computed(() => [
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <p class="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">Time Metrics Digest</p>
-                    <span :class="['rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em]', quality.tone]">
+                    <p class="text-2xs font-black uppercase tracking-[0.24em] text-slate-400 dark:text-slate-500">Time Metrics Digest</p>
+                    <span :class="['rounded-full border px-2.5 py-1 text-2xs font-black uppercase tracking-[0.18em]', quality.tone]">
                         {{ quality.label }}
                     </span>
                 </div>
@@ -137,7 +137,7 @@ const cards = computed(() => [
                 class="rounded-3xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/30"
             >
                 <component :is="card.icon" class="h-4 w-4 text-indigo-500" />
-                <p class="mt-3 text-[10px] font-black uppercase tracking-[0.20em] text-slate-400 dark:text-slate-500">{{ card.label }}</p>
+                <p class="mt-3 text-2xs font-black uppercase tracking-[0.20em] text-slate-400 dark:text-slate-500">{{ card.label }}</p>
                 <p class="mt-1 text-base font-black text-slate-950 dark:text-white">{{ card.value }}</p>
                 <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{{ card.detail }}</p>
             </div>

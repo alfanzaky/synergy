@@ -60,7 +60,7 @@ const getTextColor = (symbolName) => {
                     </span>
                 </h3>
                 
-                <span v-if="isStale" class="text-[10px] font-black uppercase tracking-widest text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/20">
+                <span v-if="isStale" class="text-2xs font-black uppercase tracking-widest text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/20">
                     Stale
                 </span>
             </div>
@@ -72,17 +72,17 @@ const getTextColor = (symbolName) => {
             <table class="w-full text-left border-collapse" v-if="symbols.length > 0">
                 <thead class="bg-white dark:bg-slate-900 sticky top-0 z-10 shadow-sm">
                     <tr>
-                        <th class="px-4 py-2 text-[10px] sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider bg-white dark:bg-slate-900">Symbol</th>
-                        <th class="px-4 py-2 text-[10px] sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right bg-white dark:bg-slate-900">Bid</th>
-                        <th class="px-4 py-2 text-[10px] sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right bg-white dark:bg-slate-900">Ask</th>
-                        <th class="px-4 py-2 text-[10px] sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right hidden xl:table-cell bg-white dark:bg-slate-900">Spd</th>
+                        <th class="px-4 py-2 text-2xs sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider bg-white dark:bg-slate-900">Symbol</th>
+                        <th class="px-4 py-2 text-2xs sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right bg-white dark:bg-slate-900">Bid</th>
+                        <th class="px-4 py-2 text-2xs sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right bg-white dark:bg-slate-900">Ask</th>
+                        <th class="px-4 py-2 text-2xs sm:text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-right hidden xl:table-cell bg-white dark:bg-slate-900">Spd</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-50 dark:divide-slate-800/50">
                     <tr v-for="sym in symbols" :key="sym.symbol" class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors group">
                         <td class="px-4 py-2.5 whitespace-nowrap">
                             <div class="flex items-center gap-2">
-                                <div class="px-2 py-1 rounded-md text-[11px] font-bold tracking-tight border transition-colors duration-300 shadow-sm" :class="getStatusColor(sym.symbol)">
+                                <div class="px-2 py-1 rounded-md text-xs font-bold tracking-tight border transition-colors duration-300 shadow-sm" :class="getStatusColor(sym.symbol)">
                                     {{ sym.symbol }}
                                 </div>
                             </div>

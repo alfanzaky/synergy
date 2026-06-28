@@ -49,7 +49,7 @@ defineProps({
                 </div>
 
                 <!-- Pro Tip / Tagline -->
-                <p class="absolute -bottom-24 w-64 text-center text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest leading-relaxed">
+                <p class="absolute -bottom-24 w-64 text-center text-2xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest leading-relaxed">
                     Analyzing Market Dynamics...
                 </p>
             </div>

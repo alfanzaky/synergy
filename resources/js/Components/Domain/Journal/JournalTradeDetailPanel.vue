@@ -118,31 +118,31 @@ const detailRows = computed(() => {
             <template v-if="trade">
                 <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
+                        <p class="text-2xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
                         <h3 class="mt-1 truncate text-lg font-black text-gray-900 dark:text-white">{{ trade.symbol }}</h3>
                         <p class="mt-0.5 text-xs font-bold text-gray-400 dark:text-slate-500">#{{ trade.id }}</p>
                     </div>
 
-                    <span class="shrink-0 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ring-1" :class="directionClass">
+                    <span class="shrink-0 rounded-full px-3 py-1 text-2xs font-black uppercase tracking-widest ring-1" :class="directionClass">
                         {{ formatDirection(trade.type) }}
                     </span>
                 </div>
 
                 <div class="mt-4 rounded-2xl bg-gray-50 p-3 dark:bg-slate-950/60">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Net PnL</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Net PnL</p>
                     <p class="mt-1 text-2xl font-black" :class="pnlClass">{{ formatMoney(pnlValue) }}</p>
                 </div>
 
                 <div class="mt-3 divide-y divide-gray-100 dark:divide-slate-800">
                     <div v-for="row in detailRows" :key="row.label" class="flex items-center justify-between gap-4 py-2">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">{{ row.label }}</span>
+                        <span class="text-2xs font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">{{ row.label }}</span>
                         <span class="text-right text-xs font-bold text-gray-800 dark:text-slate-200">{{ row.value }}</span>
                     </div>
                 </div>
             </template>
 
             <template v-else>
-                <p class="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Trade Detail</p>
                 <div class="mt-4 rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 text-center dark:border-slate-800 dark:bg-slate-950/50">
                     <h3 class="text-sm font-black text-gray-900 dark:text-white">No trade selected</h3>
                     <p class="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">

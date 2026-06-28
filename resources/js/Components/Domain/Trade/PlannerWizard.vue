@@ -329,7 +329,7 @@ const submit = (status = 'waiting') => {
         </div>
 
         <!-- Motivational footer -->
-        <p class="mt-5 text-center text-[11px] italic text-slate-400 dark:text-slate-600">
+        <p class="mt-5 text-center text-xs italic text-slate-400 dark:text-slate-600">
             "It is better to miss an opportunity than to lose capital."
         </p>
     </div>

@@ -41,7 +41,7 @@ const toggleMistakeTag = (tag) => {
     <div class="space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-                <InputLabel for="session" value="Trading Session" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="session" value="Trading Session" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <select
                     id="session"
                     v-model="form.session"
@@ -54,7 +54,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel for="market_condition" value="Market Condition" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="market_condition" value="Market Condition" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <select
                     id="market_condition"
                     v-model="form.market_condition"
@@ -69,7 +69,7 @@ const toggleMistakeTag = (tag) => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-                <InputLabel for="market_bias" value="Market Bias" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="market_bias" value="Market Bias" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <select
                     id="market_bias"
                     v-model="form.market_bias"
@@ -82,7 +82,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel for="trading_plan" value="Trading Plan" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="trading_plan" value="Trading Plan" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <textarea
                     id="trading_plan"
                     v-model="form.trading_plan"
@@ -96,7 +96,7 @@ const toggleMistakeTag = (tag) => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-                <InputLabel for="total_trades" value="Total Trades Logged" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="total_trades" value="Total Trades Logged" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <TextInput
                     id="total_trades"
                     type="text"
@@ -110,7 +110,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel for="net_pnl" value="Net PnL ($)" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="net_pnl" value="Net PnL ($)" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <TextInput
                     id="net_pnl"
                     type="text"
@@ -126,7 +126,7 @@ const toggleMistakeTag = (tag) => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <div>
-                <InputLabel value="Overtraded Today?" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel value="Overtraded Today?" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <div class="flex gap-2">
                     <button
                         type="button"
@@ -149,7 +149,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel value="Revenge Traded Today?" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel value="Revenge Traded Today?" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <div class="flex gap-2">
                     <button
                         type="button"
@@ -174,7 +174,7 @@ const toggleMistakeTag = (tag) => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-                <InputLabel for="emotion" value="Predominant Emotion" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel for="emotion" value="Predominant Emotion" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <select
                     id="emotion"
                     v-model="form.emotion"
@@ -187,7 +187,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel value="Discipline Score" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                <InputLabel value="Discipline Score" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                 <div class="flex flex-wrap gap-1 mt-1.5">
                     <button
                         v-for="score in 10"
@@ -209,7 +209,7 @@ const toggleMistakeTag = (tag) => {
         </div>
 
         <div>
-            <InputLabel value="Select Mistake Tags" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+            <InputLabel value="Select Mistake Tags" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
             <div class="flex flex-wrap gap-2 mt-1">
                 <button
                     v-for="mistakeOpt in mistakeOptions"
@@ -230,7 +230,7 @@ const toggleMistakeTag = (tag) => {
         </div>
 
         <div>
-            <InputLabel for="lesson" value="Daily Lesson" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+            <InputLabel for="lesson" value="Daily Lesson" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
             <textarea
                 id="lesson"
                 v-model="form.lesson"
@@ -242,7 +242,7 @@ const toggleMistakeTag = (tag) => {
         </div>
 
         <div>
-            <InputLabel for="tomorrow_focus" value="Tomorrow's Focus" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+            <InputLabel for="tomorrow_focus" value="Tomorrow's Focus" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
             <textarea
                 id="tomorrow_focus"
                 v-model="form.tomorrow_focus"
@@ -254,7 +254,7 @@ const toggleMistakeTag = (tag) => {
         </div>
 
         <div>
-            <InputLabel for="content" value="Daily Review / Notes" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+            <InputLabel for="content" value="Daily Review / Notes" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
             <textarea
                 id="content"
                 v-model="form.content"

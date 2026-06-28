@@ -51,7 +51,7 @@ const scoreColor = computed(() => {
         <div class="flex flex-col gap-1.5">
             <div class="flex items-center gap-2">
                 <Shield class="h-4 w-4 text-rose-500 dark:text-rose-400" />
-                <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+                <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
                     My plan is invalid if…
                     <span class="ml-1 text-rose-500">*required</span>
                 </label>
@@ -66,14 +66,14 @@ const scoreColor = computed(() => {
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-700 focus:ring-emerald-200 focus:border-emerald-400 dark:border-emerald-900/40 dark:bg-emerald-950/20 dark:text-emerald-300 dark:focus:ring-emerald-500/20'
                     : 'border-rose-300 bg-rose-50 text-slate-700 focus:ring-rose-200 focus:border-rose-400 dark:border-rose-900/40 dark:bg-rose-950/10 dark:text-slate-300 dark:focus:ring-rose-500/20'"
             />
-            <p v-if="!invalidationRule.trim()" class="text-[11px] font-bold text-rose-500 dark:text-rose-400">
+            <p v-if="!invalidationRule.trim()" class="text-xs font-bold text-rose-500 dark:text-rose-400">
                 ⚠ Invalidation is required. Without it, you cannot save this plan.
             </p>
         </div>
 
         <!-- Risk % -->
         <div class="flex flex-col gap-2">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Risk %</label>
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Risk %</label>
             <div class="flex flex-wrap gap-2">
                 <button
                     v-for="opt in riskOptions"
@@ -112,7 +112,7 @@ const scoreColor = computed(() => {
         <!-- Confidence slider -->
         <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">
-                <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Confidence</label>
+                <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Confidence</label>
                 <span class="text-lg font-black" :class="scoreColor.text">{{ confidenceNum }}%</span>
             </div>
             <input
@@ -135,7 +135,7 @@ const scoreColor = computed(() => {
 
         <!-- Emotion check -->
         <div class="flex flex-col gap-3">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Why do you want to enter?</label>
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Why do you want to enter?</label>
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 <button
                     v-for="opt in emotionOptions"
@@ -169,7 +169,7 @@ const scoreColor = computed(() => {
         <!-- Score preview -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/30">
             <div class="mb-3 flex items-center justify-between">
-                <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Planning Score</span>
+                <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Planning Score</span>
                 <span class="text-2xl font-black" :class="scoreColor.text">
                     {{ planningScore }}<span class="text-xs text-slate-400 dark:text-slate-600">/100</span>
                 </span>
@@ -181,7 +181,7 @@ const scoreColor = computed(() => {
                     :style="{ width: `${planningScore}%` }"
                 />
             </div>
-            <p class="mt-2 text-right text-[11px] font-bold" :class="scoreColor.text">
+            <p class="mt-2 text-right text-xs font-bold" :class="scoreColor.text">
                 {{ scoreColor.label }}
             </p>
         </div>

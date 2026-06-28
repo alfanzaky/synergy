@@ -52,7 +52,7 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                 </div>
                 <div>
                     <h1 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Transactions</h1>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">MT5 Sync History</p>
+                    <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">MT5 Sync History</p>
                 </div>
             </div>
             
@@ -68,7 +68,7 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
 
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800">
                     <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                    <span class="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">Live</span>
+                    <span class="text-2xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">Live</span>
                 </div>
             </div>
         </div>
@@ -113,11 +113,11 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                 emptyMessage="Your MT5 transfers will appear here automatically."
             >
                 <template #header>
-                    <th class="px-6 py-4 font-bold text-[11px] uppercase tracking-widest text-gray-400">Date & Time</th>
-                    <th class="px-6 py-4 font-bold text-[11px] uppercase tracking-widest text-gray-400">Type</th>
-                    <th class="px-6 py-4 font-bold text-right text-[11px] uppercase tracking-widest text-gray-400">Amount</th>
-                    <th class="px-6 py-4 font-bold text-[11px] uppercase tracking-widest text-gray-400">Description</th>
-                    <th class="px-6 py-4 font-bold hidden md:table-cell text-[11px] uppercase tracking-widest text-gray-400">Ticket</th>
+                    <th class="px-6 py-4 font-bold text-xs uppercase tracking-widest text-gray-400">Date & Time</th>
+                    <th class="px-6 py-4 font-bold text-xs uppercase tracking-widest text-gray-400">Type</th>
+                    <th class="px-6 py-4 font-bold text-right text-xs uppercase tracking-widest text-gray-400">Amount</th>
+                    <th class="px-6 py-4 font-bold text-xs uppercase tracking-widest text-gray-400">Description</th>
+                    <th class="px-6 py-4 font-bold hidden md:table-cell text-xs uppercase tracking-widest text-gray-400">Ticket</th>
                 </template>
 
                 <template #row="{ item: tx }">
@@ -126,7 +126,7 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                     </td>
                     <td class="px-6 py-4">
                         <span
-                            class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border"
+                            class="inline-flex items-center px-3 py-1 rounded-full text-2xs font-black uppercase tracking-widest border"
                             :class="getTrendClass(tx.type, 'badge')"
                         >
                             {{ tx.type }}
@@ -138,7 +138,7 @@ const currency = computed(() => props.summary?.currency ?? 'USD');
                     <td class="px-6 py-4 text-gray-500 font-medium max-w-[240px] truncate antialiased">
                         {{ tx.comment || '-' }}
                     </td>
-                    <td class="px-6 py-4 text-gray-300 font-mono text-[10px] hidden md:table-cell">
+                    <td class="px-6 py-4 text-gray-300 font-mono text-2xs hidden md:table-cell">
                         #{{ tx.external_id }}
                     </td>
                 </template>

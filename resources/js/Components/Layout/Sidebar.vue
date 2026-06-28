@@ -54,7 +54,7 @@ const {
         </div>
         <div v-if="sidebarOpen" class="flex-1 text-left min-w-0">
           <p class="font-bold text-sm truncate tracking-tight">{{ currentPortfolio?.name || 'Default Portfolio' }}</p>
-          <p class="text-[10px] text-slate-500 dark:text-slate-400 font-mono tracking-tighter">{{ formatCurrency(currentPortfolio?.balance || 0, currentPortfolio?.currency || 'USD') }}</p>
+          <p class="text-2xs text-slate-500 dark:text-slate-400 font-mono tracking-tighter">{{ formatCurrency(currentPortfolio?.balance || 0, currentPortfolio?.currency || 'USD') }}</p>
         </div>
         <ChevronDown v-if="sidebarOpen" class="w-4 h-4 text-slate-500 transition-transform duration-500" :class="{ 'rotate-180 text-slate-900 dark:text-white': portfolioDropdownOpen }" />
       </button>
@@ -92,7 +92,7 @@ const {
                         </div>
                         <div class="flex-1 text-left min-w-0">
                             <p class="text-xs font-bold truncate">{{ portfolio.name }}</p>
-                            <p class="text-[9px] text-slate-500 font-mono">{{ formatCurrency(portfolio.balance, portfolio.currency) }}</p>
+                            <p class="text-2xs text-slate-500 font-mono">{{ formatCurrency(portfolio.balance, portfolio.currency) }}</p>
                         </div>
                         <Check v-if="currentPortfolio?.id === portfolio.id" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     </button>
@@ -162,7 +162,7 @@ const {
                         :key="sub.label"
                         :href="route(sub.routeName)"
                         :class="[sub.isActive ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200']"
-                        class="flex items-center gap-3 py-2 transition-all duration-200 text-[13px]"
+                        class="flex items-center gap-3 py-2 transition-all duration-200 text-sm"
                         style="border-radius: calc(var(--ut-control-radius) - 4px)"
                     >
                         <div v-if="sub.isActive" class="w-1 h-1 rounded-full bg-indigo-500"></div>

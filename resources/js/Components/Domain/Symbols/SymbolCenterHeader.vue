@@ -31,7 +31,7 @@ defineEmits(['apply', 'reset']);
                 <h1 class="truncate text-sm font-bold leading-none text-gray-900 dark:text-white">
                     Symbol Center
                 </h1>
-                <p class="mt-1.5 text-[10px] font-bold uppercase leading-none tracking-widest text-gray-400 dark:text-slate-500">
+                <p class="mt-1.5 text-2xs font-bold uppercase leading-none tracking-widest text-gray-400 dark:text-slate-500">
                     Broker Contract Specs Health
                 </p>
             </div>

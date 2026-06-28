@@ -51,7 +51,7 @@ const isValid = computed(() => count.value >= 2);
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200'"
             >
                 <span
-                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[8px] transition-all"
+                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded border text-2xs transition-all"
                     :class="modelValue.includes(reason.value)
                         ? 'border-indigo-500 bg-indigo-600 text-white'
                         : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-700'"
@@ -74,7 +74,7 @@ const isValid = computed(() => count.value >= 2);
                     :class="n <= count ? 'bg-indigo-500' : 'bg-slate-200 dark:bg-slate-800'"
                 />
             </div>
-            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {{ count }} reason{{ count !== 1 ? 's' : '' }} selected
                 <span v-if="isValid" class="text-emerald-600 dark:text-emerald-400">✓ minimum met</span>
             </span>

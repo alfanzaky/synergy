@@ -173,7 +173,7 @@ watch(
                                     />
                                     <span
                                         v-else
-                                        class="text-[11px] font-black uppercase text-slate-500 dark:text-slate-300"
+                                        class="text-xs font-black uppercase text-slate-500 dark:text-slate-300"
                                     >
                                         {{ symbolLabel(item).slice(0, 2) }}
                                     </span>
@@ -187,7 +187,7 @@ watch(
 
                                         <span
                                             v-if="item.broker_spec_status_label"
-                                            class="hidden rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide sm:inline-flex"
+                                            class="hidden rounded-full px-2 py-0.5 text-2xs font-black uppercase tracking-wide sm:inline-flex"
                                             :class="item.broker_spec_tone === 'success'
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
                                                 : item.broker_spec_tone === 'warning'
@@ -208,28 +208,28 @@ watch(
                                     <div class="mt-2 flex flex-wrap gap-1.5">
                                         <span
                                             v-if="specValue(item.broker_spec?.contract_size)"
-                                            class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                            class="rounded-full bg-slate-100 px-2 py-1 text-2xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                                         >
                                             Contract {{ item.broker_spec.contract_size }}
                                         </span>
 
                                         <span
                                             v-if="specValue(item.broker_spec?.digits)"
-                                            class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                            class="rounded-full bg-slate-100 px-2 py-1 text-2xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                                         >
                                             Digits {{ item.broker_spec.digits }}
                                         </span>
 
                                         <span
                                             v-if="specValue(item.broker_spec?.tick_size)"
-                                            class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                            class="rounded-full bg-slate-100 px-2 py-1 text-2xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                                         >
                                             Tick {{ item.broker_spec.tick_size }}
                                         </span>
 
                                         <span
                                             v-if="specValue(item.broker_spec?.volume_min)"
-                                            class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                            class="rounded-full bg-slate-100 px-2 py-1 text-2xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                                         >
                                             Min lot {{ item.broker_spec.volume_min }}
                                         </span>

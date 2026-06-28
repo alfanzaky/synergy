@@ -161,7 +161,7 @@ const entriesQueryParams = computed(() => {
                             <div class="h-4 w-48 bg-slate-100 dark:bg-slate-800 animate-pulse rounded" />
                         </template>
 
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-slate-500 dark:text-slate-400">
                             <template v-if="props.mistakeAnalytics?.most_frequent?.tag || props.mistakeAnalytics?.most_expensive?.tag || props.mistakeAnalytics?.by_symbol?.[0]?.symbol || props.mistakeAnalytics?.by_session?.[0]?.session">
                                 <span v-if="props.mistakeAnalytics?.most_frequent?.tag">
                                     <span class="text-slate-400">Frequent:</span> 

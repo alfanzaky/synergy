@@ -235,7 +235,7 @@ onMounted(() => {
                     <!-- Title & Date -->
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                         <div class="md:col-span-3">
-                            <InputLabel for="title" value="Review Title" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                            <InputLabel for="title" value="Review Title" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                             <TextInput
                                 id="title"
                                 type="text"
@@ -248,7 +248,7 @@ onMounted(() => {
                             <InputError class="mt-2" :message="form.errors.title" />
                         </div>
                         <div>
-                            <InputLabel for="entry_date" value="Review Date" class="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
+                            <InputLabel for="entry_date" value="Review Date" class="text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1" />
                             <TextInput
                                 id="entry_date"
                                 type="date"

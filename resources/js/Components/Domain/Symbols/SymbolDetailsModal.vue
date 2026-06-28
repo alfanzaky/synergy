@@ -66,13 +66,13 @@ const statusIcon = (status) => {
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-widest"
+                                class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-black uppercase tracking-widest"
                                 :class="statusClass(selectedSymbol.status)"
                             >
                                 <component :is="statusIcon(selectedSymbol.status)" class="h-3.5 w-3.5" />
                                 {{ selectedSymbol.status_label }}
                             </span>
-                            <span class="inline-flex rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                            <span class="inline-flex rounded-full border border-slate-200 bg-white px-2.5 py-1 text-2xs font-black uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
                                 {{ selectedSymbol.is_used_in_trades ? 'Used in trades' : 'No trades yet' }}
                             </span>
                         </div>
@@ -128,25 +128,25 @@ const statusIcon = (status) => {
                 <div v-else class="space-y-5">
                     <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                 <Database class="h-3.5 w-3.5" /> Contract size
                             </div>
                             <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.contract_size) }}</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                 <Gauge class="h-3.5 w-3.5" /> Tick value
                             </div>
                             <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.tick_value) }}</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                 <Timer class="h-3.5 w-3.5" /> Volume step
                             </div>
                             <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.volume_step) }}</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                 <Coins class="h-3.5 w-3.5" /> Quote currency
                             </div>
                             <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.quote_currency) }}</p>
@@ -157,7 +157,7 @@ const statusIcon = (status) => {
                         <div class="space-y-5">
                             <div class="grid gap-5 lg:grid-cols-2">
                                 <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                                    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                         <Server class="h-4 w-4" /> Broker identity
                                     </div>
                                     <dl class="mt-4 space-y-3 text-sm">
@@ -181,7 +181,7 @@ const statusIcon = (status) => {
                                 </section>
 
                                 <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                                    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                         <Gauge class="h-4 w-4" /> Price mechanics
                                     </div>
                                     <dl class="mt-4 space-y-3 text-sm">
@@ -207,7 +207,7 @@ const statusIcon = (status) => {
 
                             <div class="grid gap-5 lg:grid-cols-2">
                                 <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                                    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                         <Database class="h-4 w-4" /> Volume limits
                                     </div>
                                     <div class="mt-4 grid grid-cols-3 gap-3 text-sm">
@@ -227,7 +227,7 @@ const statusIcon = (status) => {
                                 </section>
 
                                 <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                                    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                         <Coins class="h-4 w-4" /> Currencies
                                     </div>
                                     <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -252,7 +252,7 @@ const statusIcon = (status) => {
                             </div>
 
                             <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                                <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                     <Timer class="h-4 w-4" /> Sync timeline
                                 </div>
                                 <dl class="mt-4 grid gap-3 text-sm md:grid-cols-2">
@@ -271,7 +271,7 @@ const statusIcon = (status) => {
                         <section class="rounded-3xl border border-slate-200 bg-slate-950 shadow-sm dark:border-slate-800">
                             <div class="flex items-start justify-between gap-3 border-b border-white/10 p-5">
                                 <div>
-                                    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
                                         <Braces class="h-4 w-4" /> Raw MT5 payload
                                     </div>
                                     <p class="mt-2 text-xs font-semibold leading-5 text-slate-400">
@@ -281,7 +281,7 @@ const statusIcon = (status) => {
                                 <button
                                     type="button"
                                     :disabled="!rawPayloadJson"
-                                    class="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-3 text-[10px] font-black uppercase tracking-widest text-slate-100 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"
+                                    class="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-3 text-2xs font-black uppercase tracking-widest text-slate-100 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"
                                     @click="emit('copy-raw-payload')"
                                 >
                                     <Check v-if="copiedPayload" class="h-3.5 w-3.5 text-emerald-300" />

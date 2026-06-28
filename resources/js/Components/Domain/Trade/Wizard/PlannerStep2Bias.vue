@@ -76,7 +76,7 @@ const select = (value) => emit('update:modelValue', value);
                         <span class="text-sm font-black">{{ opt.label }}</span>
                         <span
                             v-if="opt.isWatchOnly"
-                            class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500"
+                            class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-2xs font-black uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500"
                         >Watch Only</span>
                     </div>
                     <p class="mt-0.5 text-xs opacity-60">{{ opt.description }}</p>

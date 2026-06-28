@@ -30,7 +30,7 @@ const close = () => emit('close');
         <div class="px-6 py-8 sm:px-7 sm:py-9">
             <div class="mb-6 flex items-start justify-between gap-4">
                 <div class="max-w-xl">
-                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Manual Entry</p>
+                    <p class="text-2xs font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400">Manual Entry</p>
                     <h2 class="mt-3 text-xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-2xl">Log a manual trade</h2>
                     <p class="mt-2 text-sm font-medium leading-relaxed text-gray-500 dark:text-slate-400">
                         Fast capture with broker-aware symbol suggestions when this page provides them.

@@ -66,7 +66,7 @@ const toggleMistakeTag = (tag) => {
 <template>
     <div class="space-y-6">
         <div class="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-            <InputLabel for="trade_id" value="Linked Trade" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+            <InputLabel for="trade_id" value="Linked Trade" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
             <select
                 id="trade_id"
                 v-model="form.trade_id"
@@ -85,13 +85,13 @@ const toggleMistakeTag = (tag) => {
 
         <section class="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">1. Market Context</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">1. Market Context</p>
                 <h3 class="mt-1 text-base font-black text-gray-900 dark:text-white">What made this trade worth taking?</h3>
             </div>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
-                    <InputLabel for="setup_type" value="Setup / Strategy" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel for="setup_type" value="Setup / Strategy" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <select
                         id="setup_type"
                         v-model="form.setup_type"
@@ -104,7 +104,7 @@ const toggleMistakeTag = (tag) => {
                 </div>
 
                 <div>
-                    <InputLabel for="session" value="Trading Session" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel for="session" value="Trading Session" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <select
                         id="session"
                         v-model="form.session"
@@ -117,7 +117,7 @@ const toggleMistakeTag = (tag) => {
                 </div>
 
                 <div>
-                    <InputLabel for="market_condition" value="Market Condition" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel for="market_condition" value="Market Condition" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <select
                         id="market_condition"
                         v-model="form.market_condition"
@@ -133,13 +133,13 @@ const toggleMistakeTag = (tag) => {
 
         <section class="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">2. Execution Discipline</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">2. Execution Discipline</p>
                 <h3 class="mt-1 text-base font-black text-gray-900 dark:text-white">Did the execution follow the plan?</h3>
             </div>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
-                    <InputLabel value="Followed Trade Plan?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel value="Followed Trade Plan?" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <div class="flex gap-2">
                         <button type="button" @click="form.followed_plan = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === true ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'">Yes</button>
                         <button type="button" @click="form.followed_plan = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.followed_plan === false ? 'border-rose-600 bg-rose-600 text-white shadow-sm' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'">No</button>
@@ -148,7 +148,7 @@ const toggleMistakeTag = (tag) => {
                 </div>
 
                 <div>
-                    <InputLabel value="Respected Risk?" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel value="Respected Risk?" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <div class="flex gap-2">
                         <button type="button" @click="form.respected_risk = true" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === true ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'">Yes</button>
                         <button type="button" @click="form.respected_risk = false" class="h-12 flex-1 rounded-xl border text-xs font-bold transition-all" :class="form.respected_risk === false ? 'border-rose-600 bg-rose-600 text-white shadow-sm' : 'border-transparent bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800'">No</button>
@@ -157,7 +157,7 @@ const toggleMistakeTag = (tag) => {
                 </div>
 
                 <div>
-                    <InputLabel for="emotion" value="Predominant Emotion" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                    <InputLabel for="emotion" value="Predominant Emotion" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                     <select
                         id="emotion"
                         v-model="form.emotion"
@@ -171,7 +171,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel value="Discipline Score" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                <InputLabel value="Discipline Score" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                 <div class="flex flex-wrap gap-1.5">
                     <button
                         v-for="score in 10"
@@ -190,12 +190,12 @@ const toggleMistakeTag = (tag) => {
 
         <section class="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">3. Mistakes & Lesson</p>
+                <p class="text-2xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">3. Mistakes & Lesson</p>
                 <h3 class="mt-1 text-base font-black text-gray-900 dark:text-white">What should be repeated or avoided?</h3>
             </div>
 
             <div>
-                <InputLabel value="Mistake Tags" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                <InputLabel value="Mistake Tags" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                 <div class="flex flex-wrap gap-2">
                     <button
                         v-for="mistakeOpt in mistakeOptions"
@@ -212,7 +212,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel for="lesson" value="Trading Lesson" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                <InputLabel for="lesson" value="Trading Lesson" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                 <textarea
                     id="lesson"
                     v-model="form.lesson"
@@ -224,7 +224,7 @@ const toggleMistakeTag = (tag) => {
             </div>
 
             <div>
-                <InputLabel for="content" value="Detailed Review Notes" class="mb-3 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
+                <InputLabel for="content" value="Detailed Review Notes" class="mb-3 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500" />
                 <textarea
                     id="content"
                     v-model="form.content"

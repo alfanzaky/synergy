@@ -36,7 +36,7 @@ const props = defineProps({
 <template>
     <div class="group h-full rounded-2xl bg-white dark:bg-slate-900 p-5 lg:p-6 border border-gray-200/60 dark:border-slate-800 hover:border-indigo-100 dark:hover:border-indigo-500/30 transition-all duration-300">
         <div class="flex flex-col h-full">
-            <div class="flex gap-2 items-center text-slate-400 dark:text-slate-500 font-bold text-[10px] uppercase tracking-widest mb-3">
+            <div class="flex gap-2 items-center text-slate-400 dark:text-slate-500 font-bold text-2xs uppercase tracking-widest mb-3">
                 <span>{{ title }}</span>
                 <button v-if="tooltipText" class="text-slate-300 dark:text-slate-600 hover:text-indigo-500 transition-colors" :title="tooltipText">
                     <Info class="w-3.5 h-3.5" :stroke-width="2.5" />

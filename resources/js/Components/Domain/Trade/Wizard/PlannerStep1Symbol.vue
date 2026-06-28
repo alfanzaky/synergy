@@ -59,7 +59,7 @@ const clearSymbol = () => {
     <div class="space-y-5">
         <!-- Portfolio -->
         <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Portfolio</label>
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Portfolio</label>
             <select
                 :value="portfolioId"
                 @change="emit('update:portfolioId', $event.target.value)"
@@ -71,7 +71,7 @@ const clearSymbol = () => {
 
         <!-- Symbol search -->
         <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Symbol</label>
+            <label class="text-2xs font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Symbol</label>
             <div class="relative">
                 <Search class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                 <input
@@ -89,7 +89,7 @@ const clearSymbol = () => {
             <!-- Selected indicator -->
             <div v-if="modelValue" class="flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-2 dark:border-indigo-500/20 dark:bg-indigo-500/10">
                 <span class="text-sm font-black tracking-widest text-indigo-700 dark:text-indigo-300">{{ modelValue }}</span>
-                <span class="text-[10px] text-indigo-400 dark:text-indigo-500">selected</span>
+                <span class="text-2xs text-indigo-400 dark:text-indigo-500">selected</span>
             </div>
         </div>
 
@@ -97,10 +97,10 @@ const clearSymbol = () => {
         <div v-if="watchlistItems.length > 0">
             <div class="mb-3 flex items-center gap-1.5">
                 <List class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-                <span class="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Watchlist</span>
+                <span class="text-2xs font-black uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Watchlist</span>
             </div>
             <div v-for="(items, groupName) in filteredWatchlist" :key="groupName" class="mb-4">
-                <div class="mb-2 text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">{{ groupName }}</div>
+                <div class="mb-2 text-2xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">{{ groupName }}</div>
                 <div class="flex flex-wrap gap-2">
                     <button
                         v-for="item in items"
@@ -112,7 +112,7 @@ const clearSymbol = () => {
                             : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-300'"
                     >
                         {{ item.symbol }}
-                        <span v-if="item.name" class="ml-1 text-[9px] font-normal opacity-60">{{ item.name }}</span>
+                        <span v-if="item.name" class="ml-1 text-2xs font-normal opacity-60">{{ item.name }}</span>
                     </button>
                 </div>
             </div>

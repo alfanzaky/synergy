@@ -148,7 +148,7 @@ const updateValue = (event) => {
     <div>
         <div class="flex items-center justify-between gap-3">
             <InputLabel for="trade-symbol" value="Symbol" />
-            <span class="rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest" :class="badgeClass">
+            <span class="rounded-full px-2.5 py-1 text-2xs font-black uppercase tracking-widest" :class="badgeClass">
                 {{ badgeLabel }}
             </span>
         </div>
@@ -178,14 +178,14 @@ const updateValue = (event) => {
         </datalist>
 
         <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-[11px] font-medium leading-relaxed text-gray-500 dark:text-slate-400">
+            <p class="text-xs font-medium leading-relaxed text-gray-500 dark:text-slate-400">
                 {{ helperText }}
             </p>
 
             <Link
                 v-if="configureSpecsHref"
                 :href="configureSpecsHref"
-                class="inline-flex items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-amber-800 transition hover:bg-amber-100 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200"
+                class="inline-flex items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-2xs font-black uppercase tracking-widest text-amber-800 transition hover:bg-amber-100 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200"
             >
                 Configure specs
             </Link>

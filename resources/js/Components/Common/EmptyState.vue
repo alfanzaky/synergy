@@ -38,14 +38,14 @@ defineEmits(['action']);
         </div>
         
         <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 tracking-tight antialiased">{{ title }}</h3>
-        <p class="text-[11px] text-gray-400 dark:text-slate-500 font-extrabold mb-10 max-w-xs mx-auto antialiased uppercase tracking-widest leading-loose">
+        <p class="text-xs text-gray-400 dark:text-slate-500 font-extrabold mb-10 max-w-xs mx-auto antialiased uppercase tracking-widest leading-loose">
             {{ message }}
         </p>
         
         <slot v-if="showAction" name="action">
             <button 
                 @click="$emit('action')"
-                class="h-14 px-12 bg-indigo-600 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-indigo-700 transition-all active:scale-95"
+                class="h-14 px-12 bg-indigo-600 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-indigo-700 transition-all active:scale-95"
             >
                 Add Content
             </button>

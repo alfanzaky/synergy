@@ -50,7 +50,7 @@ const {
             </Link>
             <div>
                 <h1 class="text-sm font-extrabold text-gray-900 dark:text-white leading-none">Add Manual Trade</h1>
-                <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1 leading-none uppercase tracking-widest">Log an open or completed trade</p>
+                <p class="text-2xs text-gray-400 dark:text-slate-500 font-bold mt-1 leading-none uppercase tracking-widest">Log an open or completed trade</p>
             </div>
         </div>
 
@@ -103,12 +103,12 @@ const {
                             />
 
                             <div>
-                                <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
+                                <p class="mb-2 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
                                 <div class="h-14 grid grid-cols-2 rounded-2xl bg-gray-50 dark:bg-slate-800 p-1">
                                     <button
                                         type="button"
                                         @click="form.status = 'closed'"
-                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        class="rounded-xl px-3 py-2 text-xs font-black uppercase tracking-widest transition-all duration-200"
                                         :class="form.status === 'closed'
                                             ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-sm'
                                             : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
@@ -116,7 +116,7 @@ const {
                                     <button
                                         type="button"
                                         @click="form.status = 'open'"
-                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        class="rounded-xl px-3 py-2 text-xs font-black uppercase tracking-widest transition-all duration-200"
                                         :class="form.status === 'open'
                                             ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-sm'
                                             : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
@@ -137,12 +137,12 @@ const {
                             />
 
                             <div>
-                                <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Side</p>
+                                <p class="mb-2 ml-1 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Side</p>
                                 <div class="h-14 grid grid-cols-2 rounded-2xl bg-gray-50 dark:bg-slate-800 p-1">
                                     <button
                                         type="button"
                                         @click="form.type = 'buy'"
-                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        class="rounded-xl px-3 py-2 text-xs font-black uppercase tracking-widest transition-all duration-200"
                                         :class="form.type === 'buy'
                                             ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
                                             : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
@@ -150,7 +150,7 @@ const {
                                     <button
                                         type="button"
                                         @click="form.type = 'sell'"
-                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        class="rounded-xl px-3 py-2 text-xs font-black uppercase tracking-widest transition-all duration-200"
                                         :class="form.type === 'sell'
                                             ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400'
                                             : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
@@ -253,7 +253,7 @@ const {
                             <TrendingUp class="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                             <div>
                                 <p class="text-xs font-bold text-amber-800 dark:text-amber-300">Symbol spec unavailable</p>
-                                <p class="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-400 leading-relaxed">
+                                <p class="mt-1 text-xs font-medium text-amber-700 dark:text-amber-400 leading-relaxed">
                                     No contract spec for <strong>{{ form.symbol }}</strong>. PnL will be estimated using a naive 1:1 ratio. Sync your portfolio for accuracy.
                                 </p>
                                 <label class="mt-3 flex items-center gap-2 cursor-pointer">
@@ -338,14 +338,14 @@ const {
                 <!-- Asset + Side -->
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Asset</span>
+                        <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Asset</span>
                         <div class="flex items-center gap-1.5 mt-1">
                             <span class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide leading-none">
                                 {{ form.symbol || '—' }}
                             </span>
                             <span
                                 v-if="form.symbol"
-                                class="self-center text-[9px] font-bold px-1.5 py-0.5 rounded-lg uppercase tracking-wider"
+                                class="self-center text-2xs font-bold px-1.5 py-0.5 rounded-lg uppercase tracking-wider"
                                 :class="currentSpec
                                     ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
                                     : 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300'"
@@ -355,7 +355,7 @@ const {
                         </div>
                     </div>
                     <span
-                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider mt-1"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-wider mt-1"
                         :class="form.type === 'buy'
                             ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                             : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400'"
@@ -368,26 +368,26 @@ const {
                 <!-- Stat Grid -->
                 <div class="grid grid-cols-2 gap-3">
                     <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
-                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Volume</span>
+                        <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Volume</span>
                         <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.volume || '—' }}</div>
                     </div>
                     <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
-                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Entry</span>
+                        <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Entry</span>
                         <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.entry_price || '—' }}</div>
                     </div>
                     <div v-if="form.status === 'closed'" class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
-                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Exit</span>
+                        <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Exit</span>
                         <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.exit_price || '—' }}</div>
                     </div>
                     <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
-                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Status</span>
+                        <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Status</span>
                         <div class="text-sm font-extrabold text-gray-900 dark:text-white capitalize mt-1">{{ form.status }}</div>
                     </div>
                 </div>
 
                 <!-- Net PnL (closed only) -->
                 <div v-if="form.status === 'closed'" class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-4">
-                    <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Net P&L</span>
+                    <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Net P&L</span>
                     <div class="flex items-baseline gap-2 mt-1">
                         <span
                             class="text-xl font-black font-mono"
@@ -402,13 +402,13 @@ const {
                                 {{ estimatedPnl === null ? '—' : (estimatedPnl >= 0 ? '+' : '') + estimatedPnl.toFixed(2) }}
                             </template>
                         </span>
-                        <span v-if="form.pnl_overridden" class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">overridden</span>
+                        <span v-if="form.pnl_overridden" class="text-2xs font-bold text-amber-500 uppercase tracking-widest">overridden</span>
                     </div>
                 </div>
 
                 <!-- Portfolio destination -->
                 <div class="flex items-center justify-between">
-                    <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Portfolio</span>
+                    <span class="text-2xs uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Portfolio</span>
                     <span class="text-xs font-bold text-gray-900 dark:text-white">{{ selectedPortfolio?.name || '—' }}</span>
                 </div>
             </div>

@@ -76,7 +76,7 @@ const submit = () => {
                     <Link
                         v-if="canResetPassword"
                         :href="route('password.request')"
-                        class="text-[10px] font-black text-[var(--ut-accent-color)] hover:opacity-80 uppercase tracking-tighter transition"
+                        class="text-2xs font-black text-[var(--ut-accent-color)] hover:opacity-80 uppercase tracking-tighter transition"
                     >
                         Lupa Password?
                     </Link>

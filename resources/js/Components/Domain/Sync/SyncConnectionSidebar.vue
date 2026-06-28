@@ -41,7 +41,7 @@ const emit = defineEmits([
 <template>
     <aside class="space-y-4">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Copy into MT5 inputs</p>
+            <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Copy into MT5 inputs</p>
 
             <div class="mt-4 space-y-4">
                 <div>
@@ -120,7 +120,7 @@ const emit = defineEmits([
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Verify connection</p>
+                    <p class="text-2xs font-black uppercase tracking-widest text-slate-400">Verify connection</p>
                     <h3 class="mt-2 text-base font-black text-slate-950 dark:text-white">{{ connectionHeadline }}</h3>
                 </div>
                 <button

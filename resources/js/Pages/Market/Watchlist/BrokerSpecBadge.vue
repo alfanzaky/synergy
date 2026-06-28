@@ -14,7 +14,7 @@ const toneClasses = {
 <template>
     <span
         :class="toneClasses[status] || toneClasses.missing"
-        class="inline-flex items-center rounded-md border px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider"
+        class="inline-flex items-center rounded-md border px-1.5 py-0.5 text-2xs font-black uppercase tracking-wider"
     >
         {{ label }}
     </span>

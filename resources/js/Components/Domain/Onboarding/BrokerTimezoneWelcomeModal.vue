@@ -124,7 +124,7 @@ const goToPortfolioSettings = () => {
                             </div>
 
                             <div>
-                                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
+                                <p class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
                                     Broker Time Setup
                                 </p>
 
@@ -229,7 +229,7 @@ const goToPortfolioSettings = () => {
                             <section class="rounded-3xl border border-slate-200 bg-slate-50/60 p-5 dark:border-slate-800 dark:bg-slate-900/40">
                                 <div class="flex items-center justify-between gap-3">
                                     <div>
-                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+                                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
                                             Choose the correct profile
                                         </p>
                                         <h3 class="mt-1 text-base font-black text-slate-950 dark:text-white">
@@ -284,7 +284,7 @@ const goToPortfolioSettings = () => {
 
                         <aside class="space-y-4">
                             <section class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/50">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
                                     Current Portfolio
                                 </p>
 
@@ -300,7 +300,7 @@ const goToPortfolioSettings = () => {
 
                                     <div class="grid grid-cols-2 gap-3">
                                         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
-                                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                                            <p class="text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                                                 Mode
                                             </p>
                                             <p class="mt-2 text-xs font-black leading-5 text-slate-900 dark:text-white">
@@ -309,7 +309,7 @@ const goToPortfolioSettings = () => {
                                         </div>
 
                                         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
-                                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                                            <p class="text-2xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                                                 Offset
                                             </p>
                                             <p class="mt-2 text-sm font-black text-slate-900 dark:text-white">
