@@ -4,7 +4,7 @@ const STORAGE_KEY = 'synergy_ui_preferences';
 const LEGACY_STORAGE_KEY = 'ultrader_ui_preferences';
 
 const defaultPreferences = {
-    fontFamily: 'inter',
+    fontFamily: 'outfit',
     textScale: 'sm',
     accentColor: 'indigo',
     density: 'comfortable',
@@ -16,6 +16,8 @@ const preferences = ref({ ...defaultPreferences });
 const isAppearancePanelOpen = ref(false);
 
 const fontOptions = [
+    { value: 'outfit', label: 'Outfit', css: '"Outfit", "Geist", Inter, ui-sans-serif, system-ui, sans-serif' },
+    { value: 'geist', label: 'Geist', css: '"Geist", "Outfit", Inter, ui-sans-serif, system-ui, sans-serif' },
     { value: 'inter', label: 'Inter', css: 'Inter, ui-sans-serif, system-ui, sans-serif' },
     { value: 'system', label: 'System', css: 'ui-sans-serif, system-ui, sans-serif' },
     { value: 'mono', label: 'Mono', css: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' },
