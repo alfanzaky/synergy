@@ -97,7 +97,7 @@ const activeFilterCount = computed(() => isConfigMode.value
 );
 
 const closeDropdown = (event) => {
-    if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
+    if (isOpen.value && dropdownRef.value && !dropdownRef.value.contains(event.target)) {
         isOpen.value = false;
     }
 };
@@ -167,12 +167,12 @@ const inputBaseClass = 'w-full h-11 px-4 border-none bg-gray-50/90 dark:bg-slate
 const labelBaseClass = 'block text-2xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-2 ml-1';
 
 onMounted(() => {
-    document.addEventListener('click', closeDropdown);
+    document.addEventListener('click', closeDropdown, { capture: true });
     syncConfigFilters();
 });
 
 onUnmounted(() => {
-    document.removeEventListener('click', closeDropdown);
+    document.removeEventListener('click', closeDropdown, { capture: true });
 });
 
 watch(() => props.dateRange, (value) => {

@@ -9,6 +9,8 @@ import {
     Calendar,
     SlidersHorizontal,
 } from 'lucide-vue-next';
+import Button from '@/Components/Common/Button.vue';
+import Dropdown from '@/Components/Common/Dropdown.vue';
 
 const props = defineProps({
     modelValue: {
@@ -51,7 +53,6 @@ const rangeOptions = [
     { value: '1y', label: '1 Year' },
 ];
 
-const isFilterOpen = ref(false);
 const pendingRange = ref(props.range || '7d');
 
 watch(() => props.range, (value) => {
@@ -64,7 +65,6 @@ const selectedRangeLabel = computed(() => (
 
 const applyRange = (range) => {
     pendingRange.value = range;
-    isFilterOpen.value = false;
 
     emit('apply:filters', {
         range,
@@ -91,43 +91,40 @@ const shouldShowMt5Status = computed(() => (
         />
 
         <div class="ml-2 flex flex-shrink-0 items-center gap-5 pl-4">
-            <div class="relative">
-                <button
-                    type="button"
-                    class="flex items-center gap-2 rounded-2xl border border-gray-200/80 bg-white/90 px-3 py-2 text-gray-700 shadow-sm backdrop-blur-xl transition-all duration-200 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-400 dark:hover:bg-slate-800"
-                    :class="isFilterOpen ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-400' : ''"
-                    @click="isFilterOpen = !isFilterOpen"
-                >
-                    <SlidersHorizontal class="h-4 w-4 flex-shrink-0" />
-                    <span class="hidden text-xs font-bold uppercase tracking-widest sm:inline">
-                        {{ selectedRangeLabel }}
-                    </span>
-                </button>
+            <Dropdown align="right" width="48" contentClasses="p-3 bg-white/95 dark:bg-slate-900/95 shadow-2xl shadow-indigo-500/10 backdrop-blur-xl dark:shadow-none min-w-[220px]">
+                <template #trigger="{ open }">
+                    <Button
+                        type="button"
+                        :variant="open ? 'secondary' : 'outline'"
+                        size="md"
+                        class="px-3 py-2 text-xs"
+                    >
+                        <SlidersHorizontal class="h-4 w-4 flex-shrink-0" />
+                        <span class="hidden text-xs font-bold uppercase tracking-widest sm:inline">
+                            {{ selectedRangeLabel }}
+                        </span>
+                    </Button>
+                </template>
 
-                <div
-                    v-if="isFilterOpen"
-                    class="absolute right-0 z-[100] mt-3 w-[220px] rounded-[24px] border border-gray-100 bg-white/95 p-3 shadow-2xl shadow-indigo-500/10 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-none"
-                >
+                <template #content>
                     <p class="mb-3 px-2 text-2xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">
                         Time range
                     </p>
-
                     <div class="space-y-1">
-                        <button
+                        <Button
                             v-for="option in rangeOptions"
                             :key="option.value"
                             type="button"
-                            class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-bold transition-colors"
-                            :class="pendingRange === option.value
-                                ? 'bg-indigo-600 text-white'
-                                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
+                            :variant="pendingRange === option.value ? 'primary' : 'ghost'"
+                            size="sm"
+                            class="w-full justify-start text-xs font-bold"
                             @click="applyRange(option.value)"
                         >
-                            <span>{{ option.label }}</span>
-                        </button>
+                            {{ option.label }}
+                        </Button>
                     </div>
-                </div>
-            </div>
+                </template>
+            </Dropdown>
 
             <Mt5StatusBadge
                 v-if="shouldShowMt5Status"
