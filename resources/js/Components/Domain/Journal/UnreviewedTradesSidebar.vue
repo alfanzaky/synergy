@@ -15,7 +15,7 @@ const props = defineProps({
     },
 });
 
-const { formatDateTime: formatDate } = useFormatter();
+const { formatDateTime: formatDate, formatNumber, formatPnl } = useFormatter();
 
 const tradeList = computed(() => props.unreviewedTrades?.data || []);
 const paginationMeta = computed(() => props.unreviewedTrades?.meta || {});
@@ -64,21 +64,7 @@ const formatVolume = (volume) => {
         return volume;
     }
 
-    return new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(num);
-};
-
-const formatPnl = (pnl) => {
-    if (pnl === null || pnl === undefined) return '—';
-
-    const num = parseFloat(pnl);
-
-    if (Number.isNaN(num)) return '—';
-
-    const sign = num > 0 ? '+' : '';
-    return `${sign}$${num.toFixed(2)}`;
+    return formatNumber(num, 2);
 };
 
 const pnlClass = (pnl) => {

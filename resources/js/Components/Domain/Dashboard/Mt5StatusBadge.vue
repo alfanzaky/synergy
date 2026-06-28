@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useMt5 } from '@/Composables/useMt5';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     health: {
@@ -39,28 +40,18 @@ const lastSyncAt = computed(() => healthValue(
     'last_synced_at',
 ));
 
+const { formatDateTime } = useFormatter();
+
 const displayLastSyncAt = computed(() => (
     isConnected.value && lastSync.value
         ? lastSync.value
         : lastSyncAt.value
 ));
 
-const formattedDateTime = (value) => {
-    if (!value) return null;
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-        return String(value);
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-    }).format(date);
-};
-
-const formattedLastSync = computed(() => formattedDateTime(displayLastSyncAt.value));
+const formattedLastSync = computed(() => {
+    if (!displayLastSyncAt.value) return null;
+    return formatDateTime(displayLastSyncAt.value);
+});
 
 const lastError = computed(() => healthValue(
     'lastError',

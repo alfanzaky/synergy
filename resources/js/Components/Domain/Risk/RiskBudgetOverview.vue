@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Gauge, Repeat2, WalletCards } from 'lucide-vue-next';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     profile: {
@@ -20,6 +21,8 @@ const numberValue = (value) => {
 
 const balance = computed(() => numberValue(props.portfolio?.balance));
 
+const { formatCurrency } = useFormatter();
+
 const formatMoney = (value) => {
     const number = numberValue(value);
 
@@ -27,11 +30,7 @@ const formatMoney = (value) => {
         return '-';
     }
 
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: props.portfolio?.currency || 'USD',
-        maximumFractionDigits: 2,
-    }).format(number);
+    return formatCurrency(number, props.portfolio?.currency || 'USD');
 };
 
 const budgetAmount = (percentage) => {

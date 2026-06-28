@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { CheckCircle2, Clock3, Crosshair, ListChecks, ShieldCheck, Target, TrendingDown } from 'lucide-vue-next';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     profile: {
@@ -23,6 +24,8 @@ const formatPercent = (value) => {
     return number === null ? '-' : `${number.toFixed(2)}%`;
 };
 
+const { formatCurrency } = useFormatter();
+
 const formatMoney = (value) => {
     const number = numberValue(value);
 
@@ -30,11 +33,7 @@ const formatMoney = (value) => {
         return '';
     }
 
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: props.portfolio?.currency || 'USD',
-        maximumFractionDigits: 2,
-    }).format(number);
+    return formatCurrency(number, props.portfolio?.currency || 'USD');
 };
 
 const amountSuffix = (percentage) => {

@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     trade: {
@@ -7,6 +8,8 @@ const props = defineProps({
         default: null,
     },
 });
+
+const { formatNumber, formatDateTime: baseFormatDateTime } = useFormatter();
 
 const formatFallback = (value, fallback = '—') => {
     if (value === null || value === undefined || value === '') {
@@ -16,46 +19,19 @@ const formatFallback = (value, fallback = '—') => {
     return value;
 };
 
-const formatNumber = (value, digits = 2) => {
-    if (value === null || value === undefined || value === '') {
-        return '—';
-    }
-
-    const number = Number(value);
-
-    if (Number.isNaN(number)) {
-        return value;
-    }
-
-    return new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-    }).format(number);
-};
-
 const formatPrice = (value) => formatNumber(value, 5);
 const formatMoney = (value) => formatNumber(value, 2);
 const formatVolume = (value) => formatNumber(value, 2);
 const formatDirection = (value) => (value ? String(value).toUpperCase() : 'TRADE');
-
 const formatDateTime = (value) => {
     if (!value) {
         return '—';
     }
-
     const date = new Date(value);
-
     if (Number.isNaN(date.getTime())) {
         return value;
     }
-
-    return new Intl.DateTimeFormat('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(date);
+    return baseFormatDateTime(value);
 };
 
 const pnlValue = computed(() => {

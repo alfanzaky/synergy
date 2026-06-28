@@ -6,6 +6,7 @@ import Table from '@/Components/Common/Table.vue';
 import PremiumTooltip from '@/Components/Common/PremiumTooltip.vue';
 import Button from '@/Components/Common/Button.vue';
 import Badge from '@/Components/Common/Badge.vue';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     events: {
@@ -45,6 +46,7 @@ const props = defineProps({
 const emit = defineEmits(['update:dateBasis']);
 
 const { isDark } = useDarkMode();
+const { formatPnl } = useFormatter();
 const viewType = ref('yearly');
 
 /**
@@ -371,8 +373,7 @@ const labelColumnHeader = computed(() =>
                                 <div class="flex justify-between items-center text-xs font-black">
                                     <span class="text-white">PNL</span>
                                     <span :class="getEventForDate(dayObj.fullDate).extendedProps.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'">
-                                        {{ (getEventForDate(dayObj.fullDate).extendedProps.pnl >= 0 ? '+' : '') + getEventForDate(dayObj.fullDate).extendedProps.pnl.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}
-                                        <span class="text-2xs ml-0.5 opacity-60 uppercase">{{ currency }}</span>
+                                        {{ formatPnl(getEventForDate(dayObj.fullDate).extendedProps.pnl, currency) }}
                                     </span>
                                 </div>
                                 <div class="flex justify-between items-center text-2xs font-bold text-slate-400">

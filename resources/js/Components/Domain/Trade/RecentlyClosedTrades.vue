@@ -1,5 +1,6 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     trades: {
@@ -8,21 +9,7 @@ const props = defineProps({
     },
 });
 
-const formatCurrency = (value) => {
-    if (value === null || value === undefined) return '-';
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-    }).format(value);
-};
-
-const formatDate = (dateString) => {
-    if (!dateString) return '-';
-    return new Date(dateString).toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-    });
-};
+const { formatCurrency, formatDateTime: formatDate } = useFormatter();
 </script>
 
 <template>

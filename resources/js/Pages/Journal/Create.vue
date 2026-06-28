@@ -9,6 +9,7 @@ import { useJournalForm } from '@/Composables/useJournalForm';
 import JournalTopBar from '@/Components/Domain/Journal/JournalTopBar.vue';
 import JournalTradeDetailPanel from '@/Components/Domain/Journal/JournalTradeDetailPanel.vue';
 import Badge from '@/Components/Common/Badge.vue';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     trades: {
@@ -133,22 +134,7 @@ const selectedTrade = computed(() => {
 const hasSelectedTrade = computed(() => form.type === 'trade_review' && selectedTrade.value);
 const activeType = computed(() => typeOptions.find((type) => type.value === form.type) ?? typeOptions[0]);
 
-const formatNumber = (value, digits = 2) => {
-    if (value === null || value === undefined || value === '') {
-        return '—';
-    }
-
-    const number = Number(value);
-
-    if (Number.isNaN(number)) {
-        return value;
-    }
-
-    return new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-    }).format(number);
-};
+const { formatNumber } = useFormatter();
 
 const formatPrice = (value) => formatNumber(value, 5);
 const formatMoney = (value) => formatNumber(value, 2);

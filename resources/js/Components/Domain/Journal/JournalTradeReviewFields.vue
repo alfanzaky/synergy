@@ -1,6 +1,7 @@
 <script setup>
 import InputLabel from '@/Components/Common/InputLabel.vue';
 import InputError from '@/Components/Common/InputError.vue';
+import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
     form: {
@@ -35,6 +36,8 @@ const props = defineProps({
 
 const emit = defineEmits(['toggle-mistake-tag']);
 
+const { formatNumber } = useFormatter();
+
 const formatVolume = (value) => {
     if (value === null || value === undefined || value === '') {
         return '—';
@@ -46,10 +49,7 @@ const formatVolume = (value) => {
         return value;
     }
 
-    return new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(number);
+    return formatNumber(number, 2);
 };
 
 const tradeOptionLabel = (trade) => {
