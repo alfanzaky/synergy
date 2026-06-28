@@ -1,10 +1,8 @@
 <script setup>
-import DangerButton from '@/Components/Common/DangerButton.vue';
-import InputError from '@/Components/Common/InputError.vue';
-import InputLabel from '@/Components/Common/InputLabel.vue';
+import FormInput from '@/Components/Common/FormInput.vue';
+import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import Modal from '@/Components/Common/Modal.vue';
 import SecondaryButton from '@/Components/Common/SecondaryButton.vue';
-import TextInput from '@/Components/Common/TextInput.vue';
 import { useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
 
@@ -17,80 +15,73 @@ const form = useForm({
 
 const confirmUserDeletion = () => {
     confirmingUserDeletion.value = true;
-
-    nextTick(() => passwordInput.value.focus());
+    nextTick(() => passwordInput.value?.focus());
 };
 
 const deleteUser = () => {
     form.delete(route('profile.destroy'), {
         preserveScroll: true,
         onSuccess: () => closeModal(),
-        onError: () => passwordInput.value.focus(),
+        onError: () => passwordInput.value?.focus(),
         onFinish: () => form.reset(),
     });
 };
 
 const closeModal = () => {
     confirmingUserDeletion.value = false;
-
     form.clearErrors();
     form.reset();
 };
 </script>
 
 <template>
-    <section class="space-y-6">
+    <section class="space-y-4">
+        <p class="text-sm text-gray-500 dark:text-slate-400 font-medium leading-relaxed">
+            Once your account is deleted, all of its resources and data will be permanently removed.
+            Before deleting your account, please download any data or information that you wish to retain.
+        </p>
 
-
-        <DangerButton @click="confirmUserDeletion" class="px-6 py-3 rounded-2xl font-bold shadow-sm shadow-rose-100">Delete Account</DangerButton>
+        <PrimaryButton variant="danger" size="lg" @click="confirmUserDeletion">
+            Delete Account
+        </PrimaryButton>
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
-            <div class="p-6">
-                <h2
-                    class="text-xl font-extrabold text-gray-900"
-                >
-                    Are you sure you want to delete your account?
-                </h2>
-
-                <p class="mt-2 text-sm text-gray-500 font-medium">
-                    Once your account is deleted, all of its resources and data
-                    will be permanently deleted. Please enter your password to
-                    confirm you would like to permanently delete your account.
-                </p>
-
-                <div class="mt-6">
-                    <InputLabel
-                        for="password"
-                        value="Password"
-                        class="sr-only"
-                    />
-
-                    <TextInput
-                        id="password"
-                        ref="passwordInput"
-                        v-model="form.password"
-                        type="password"
-                        class="mt-1 block w-3/4"
-                        placeholder="Password"
-                        @keyup.enter="deleteUser"
-                    />
-
-                    <InputError :message="form.errors.password" class="mt-2" />
+            <div class="p-8 space-y-6">
+                <div class="space-y-2">
+                    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white">
+                        Are you absolutely sure?
+                    </h2>
+                    <p class="text-sm text-gray-500 dark:text-slate-400 font-medium leading-relaxed">
+                        This action is irreversible. Your account and all associated data will be permanently deleted.
+                        Please enter your password to confirm.
+                    </p>
                 </div>
 
-                <div class="mt-6 flex justify-end">
-                    <SecondaryButton @click="closeModal" class="px-6 py-3 rounded-2xl font-bold">
+                <FormInput
+                    id="delete-confirm-password"
+                    ref="passwordInput"
+                    label="Confirm your password"
+                    type="password"
+                    v-model="form.password"
+                    :error="form.errors.password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    @keyup.enter="deleteUser"
+                />
+
+                <div class="flex items-center justify-end gap-3 pt-2 border-t border-gray-100 dark:border-slate-800">
+                    <SecondaryButton @click="closeModal">
                         Cancel
                     </SecondaryButton>
 
-                    <DangerButton
-                        class="ms-3 px-6 py-3 rounded-2xl font-bold"
-                        :class="{ 'opacity-25': form.processing }"
+                    <PrimaryButton
+                        variant="danger"
+                        :loading="form.processing"
                         :disabled="form.processing"
                         @click="deleteUser"
                     >
-                        Delete Account
-                    </DangerButton>
+                        Yes, Delete My Account
+                    </PrimaryButton>
                 </div>
             </div>
         </Modal>

@@ -1,8 +1,6 @@
 <script setup>
-import InputError from '@/Components/Common/InputError.vue';
-import InputLabel from '@/Components/Common/InputLabel.vue';
+import FormInput from '@/Components/Common/FormInput.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
-import TextInput from '@/Components/Common/TextInput.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 
 defineProps({
@@ -38,76 +36,62 @@ const form = useForm({
             </div>
         </header>
 
-        <form
-            @submit.prevent="form.patch(route('profile.update'))"
-            class="mt-6 space-y-6"
-        >
-            <div>
-                <InputLabel for="name" value="Name" />
+        <form @submit.prevent="form.patch(route('profile.update'))" class="space-y-5">
+            <FormInput
+                id="name"
+                label="Full Name"
+                type="text"
+                v-model="form.name"
+                :error="form.errors.name"
+                placeholder="Your name"
+                required
+                autofocus
+                autocomplete="name"
+            />
 
-                <TextInput
-                    id="name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    v-model="form.name"
-                    required
-                    autofocus
-                    autocomplete="name"
-                />
+            <FormInput
+                id="email"
+                label="Email Address"
+                type="email"
+                v-model="form.email"
+                :error="form.errors.email"
+                placeholder="you@example.com"
+                required
+                autocomplete="username"
+            />
 
-                <InputError class="mt-2" :message="form.errors.name" />
-            </div>
-
-            <div>
-                <InputLabel for="email" value="Email" />
-
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autocomplete="username"
-                />
-
-                <InputError class="mt-2" :message="form.errors.email" />
-            </div>
-
-            <div v-if="mustVerifyEmail && user.email_verified_at === null">
-                <p class="mt-2 text-sm text-gray-800 dark:text-slate-300">
+            <div v-if="mustVerifyEmail && user.email_verified_at === null" class="rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40 px-4 py-3">
+                <p class="text-sm text-amber-800 dark:text-amber-300 font-medium">
                     Your email address is unverified.
                     <Link
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="rounded-md text-sm text-gray-600 dark:text-slate-400 underline hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+                        class="ml-1 font-bold underline decoration-dotted hover:decoration-solid transition-all focus:outline-none"
                     >
                         Click here to re-send the verification email.
                     </Link>
                 </p>
 
-                <div
-                    v-show="status === 'verification-link-sent'"
-                    class="mt-2 text-sm font-medium text-green-600"
-                >
+                <div v-show="status === 'verification-link-sent'" class="mt-2 text-sm font-bold text-emerald-600 dark:text-emerald-400">
                     A new verification link has been sent to your email address.
                 </div>
             </div>
 
-            <div class="flex items-center gap-4">
-                <PrimaryButton :disabled="form.processing" class="px-8 py-3 rounded-2xl font-bold">Save Changes</PrimaryButton>
+            <div class="flex items-center gap-4 pt-2">
+                <PrimaryButton size="lg" :disabled="form.processing" :loading="form.processing">
+                    Save Changes
+                </PrimaryButton>
 
                 <Transition
-                    enter-active-class="transition ease-in-out"
-                    enter-from-class="opacity-0"
-                    leave-active-class="transition ease-in-out"
-                    leave-to-class="opacity-0"
+                    enter-active-class="transition ease-out duration-200"
+                    enter-from-class="opacity-0 translate-x-2"
+                    leave-active-class="transition ease-in duration-150"
+                    leave-to-class="opacity-0 translate-x-2"
                 >
-                    <p
-                        v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600 dark:text-slate-400"
-                    >
-                        Saved.
+                    <p v-if="form.recentlySuccessful" class="flex items-center gap-1.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Saved successfully.
                     </p>
                 </Transition>
             </div>
