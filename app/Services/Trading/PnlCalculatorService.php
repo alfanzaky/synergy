@@ -21,20 +21,13 @@ class PnlCalculatorService
     /**
      * Calculate PnL based on a given symbol spec.
      * Uses bcmath to avoid floating point precision issues during intermediate steps.
-     * 
+     *
      * Formula:
      * BUY: ((exit_price - entry_price) / tick_size) * tick_value * volume
      * SELL: ((entry_price - exit_price) / tick_size) * tick_value * volume
      * Net = Gross - commission + swap
      *
-     * @param string $type 'buy' or 'sell'
-     * @param float $entryPrice
-     * @param float $exitPrice
-     * @param float $volume
-     * @param SymbolSpec|null $spec
-     * @param float $commission
-     * @param float $swap
-     * @return PnlResult
+     * @param  string  $type  'buy' or 'sell'
      */
     public function calculate(
         string $type,

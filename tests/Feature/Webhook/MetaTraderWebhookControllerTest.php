@@ -209,14 +209,14 @@ class MetaTraderWebhookControllerTest extends TestCase
         $portfolio = $this->makePortfolio('bootstrap-batch-token-12345678901');
 
         $response = $this->postJson(route('webhook.mt5'), [
-            'type'            => 'bootstrap_history_batch',
+            'type' => 'bootstrap_history_batch',
             'broker_sequence' => 42,
             'broker_timestamp_ms' => 1715760000000,
-            'session_id'      => 'boot-reg-1',
-            'batch_number'    => 1,
-            'total_batches'   => 1,
-            'is_last'         => true,
-            'history'         => [],
+            'session_id' => 'boot-reg-1',
+            'batch_number' => 1,
+            'total_batches' => 1,
+            'is_last' => true,
+            'history' => [],
         ], [
             'X-Webhook-Token' => $portfolio->webhook_token,
         ]);

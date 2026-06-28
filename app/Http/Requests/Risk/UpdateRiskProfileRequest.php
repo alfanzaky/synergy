@@ -14,16 +14,16 @@ class UpdateRiskProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'                    => ['nullable', 'string', 'max:100'],
-            'risk_per_trade_percent'  => ['nullable', 'numeric', 'min:0.01', 'max:10'],
-            'max_daily_loss_percent'  => ['nullable', 'numeric', 'min:0.01', 'max:50'],
+            'name' => ['nullable', 'string', 'max:100'],
+            'risk_per_trade_percent' => ['nullable', 'numeric', 'min:0.01', 'max:10'],
+            'max_daily_loss_percent' => ['nullable', 'numeric', 'min:0.01', 'max:50'],
             'max_weekly_loss_percent' => ['nullable', 'numeric', 'min:0.01', 'max:80'],
-            'max_open_risk_percent'   => ['nullable', 'numeric', 'min:0.01', 'max:100'],
-            'max_trades_per_day'      => ['nullable', 'integer', 'min:1', 'max:100'],
-            'min_risk_reward_ratio'   => ['nullable', 'numeric', 'min:0', 'max:20'],
-            'require_stop_loss'       => ['nullable', 'boolean'],
-            'cooldown_after_losses'   => ['nullable', 'integer', 'min:0', 'max:20'],
-            'is_active'               => ['nullable', 'boolean'],
+            'max_open_risk_percent' => ['nullable', 'numeric', 'min:0.01', 'max:100'],
+            'max_trades_per_day' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'min_risk_reward_ratio' => ['nullable', 'numeric', 'min:0', 'max:20'],
+            'require_stop_loss' => ['nullable', 'boolean'],
+            'cooldown_after_losses' => ['nullable', 'integer', 'min:0', 'max:20'],
+            'is_active' => ['nullable', 'boolean'],
         ];
     }
 }

@@ -26,15 +26,15 @@ class RiskProfile extends Model
     ];
 
     protected $casts = [
-        'risk_per_trade_percent'  => 'decimal:2',
-        'max_daily_loss_percent'  => 'decimal:2',
+        'risk_per_trade_percent' => 'decimal:2',
+        'max_daily_loss_percent' => 'decimal:2',
         'max_weekly_loss_percent' => 'decimal:2',
-        'max_open_risk_percent'   => 'decimal:2',
-        'max_trades_per_day'      => 'integer',
-        'min_risk_reward_ratio'   => 'decimal:2',
-        'require_stop_loss'       => 'boolean',
-        'cooldown_after_losses'   => 'integer',
-        'is_active'               => 'boolean',
+        'max_open_risk_percent' => 'decimal:2',
+        'max_trades_per_day' => 'integer',
+        'min_risk_reward_ratio' => 'decimal:2',
+        'require_stop_loss' => 'boolean',
+        'cooldown_after_losses' => 'integer',
+        'is_active' => 'boolean',
     ];
 
     // ─────────────────────────────────────────────────────────────────────────

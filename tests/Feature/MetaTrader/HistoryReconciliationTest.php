@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\MetaTrader;
 
-use App\Enums\TradeStatus;
 use App\Models\Portfolio;
 use App\Models\Trade;
 use App\Models\User;
@@ -35,9 +34,9 @@ class HistoryReconciliationTest extends TestCase
         parent::setUp();
 
         config([
-            'database.default'                     => 'sqlite',
+            'database.default' => 'sqlite',
             'database.connections.sqlite.database' => ':memory:',
-            'cache.default'                        => 'array',
+            'cache.default' => 'array',
         ]);
 
         DB::purge('sqlite');
@@ -260,9 +259,9 @@ class HistoryReconciliationTest extends TestCase
         $this->assertDatabaseCount('trades', 1);
         $this->assertDatabaseHas('broker_transactions', [
             'portfolio_id' => $portfolio->id,
-            'external_id'  => 'DEP-01',
-            'type'         => 'deposit',
-            'amount'       => '412.00',
+            'external_id' => 'DEP-01',
+            'type' => 'deposit',
+            'amount' => '412.00',
         ]);
 
         $trade = Trade::where('portfolio_id', $portfolio->id)->first();
@@ -344,7 +343,7 @@ class HistoryReconciliationTest extends TestCase
 
         return Portfolio::factory()->for($user)->create([
             'connection_type' => 'manual',
-            'balance'         => 0.00,
+            'balance' => 0.00,
             'broker_timezone' => 0,
         ]);
     }

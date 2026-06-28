@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Portfolio;
 use App\Models\SymbolSpec;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -19,9 +20,9 @@ class SymbolSpecLookupTest extends TestCase
         $this->assertEquals('XAGUSD', SymbolSpec::canonicalize('XAGUSD'));
     }
 
-    public function test_resolveForTrade_cascade_logic()
+    public function test_resolve_for_trade_cascade_logic()
     {
-        $portfolio = \App\Models\Portfolio::factory()->create();
+        $portfolio = Portfolio::factory()->create();
         $portfolioId = $portfolio->id;
 
         // 1. Setup exact portfolio match
@@ -34,7 +35,7 @@ class SymbolSpecLookupTest extends TestCase
             'contract_size' => 100,
             'tick_size' => 0.01,
             'tick_value' => 1,
-            'source' => 'mt5'
+            'source' => 'mt5',
         ]);
 
         // 2. Setup exact global match
@@ -47,7 +48,7 @@ class SymbolSpecLookupTest extends TestCase
             'contract_size' => 100,
             'tick_size' => 0.02,
             'tick_value' => 2,
-            'source' => 'mt5'
+            'source' => 'mt5',
         ]);
 
         // 3. Setup canonical portfolio match
@@ -60,7 +61,7 @@ class SymbolSpecLookupTest extends TestCase
             'contract_size' => 100,
             'tick_size' => 0.03,
             'tick_value' => 3,
-            'source' => 'mt5'
+            'source' => 'mt5',
         ]);
 
         // 4. Setup canonical global match
@@ -73,7 +74,7 @@ class SymbolSpecLookupTest extends TestCase
             'contract_size' => 100,
             'tick_size' => 0.04,
             'tick_value' => 4,
-            'source' => 'mt5'
+            'source' => 'mt5',
         ]);
 
         // Cascade test 1: Matches exact portfolio

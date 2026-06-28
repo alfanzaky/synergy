@@ -55,4 +55,3 @@ class DashboardIndexRequest extends FormRequest
         return $this->validated('calendar_date_basis') ?? 'opened_at';
     }
 }
-

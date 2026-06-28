@@ -546,7 +546,7 @@ class TradePlanTest extends TestCase
             $table->timestamp('expired_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
-            
+
             $table->index(['user_id', 'planning_score']);
         });
     }

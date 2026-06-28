@@ -315,17 +315,17 @@ class JournalIndexTest extends TestCase
         // Create 15 entries that all match the search term
         foreach (range(1, 15) as $i) {
             JournalEntry::create([
-                'user_id'    => $user->id,
+                'user_id' => $user->id,
                 'entry_date' => sprintf('2026-05-%02d', $i),
-                'title'      => sprintf('Breakout review %02d', $i),
-                'content'    => 'Breakout entry content.',
+                'title' => sprintf('Breakout review %02d', $i),
+                'content' => 'Breakout entry content.',
             ]);
         }
 
         // Page 2 with search filter active — should return the 5 older entries
         $response = $this->actingAs($user)->get(route('journal.index', [
             'search' => 'Breakout',
-            'page'   => 2,
+            'page' => 2,
         ]));
 
         $response->assertOk();
@@ -343,18 +343,18 @@ class JournalIndexTest extends TestCase
 
     public function test_journal_create_trade_dropdown_only_includes_closed_trades(): void
     {
-        $user      = User::factory()->create();
+        $user = User::factory()->create();
         $portfolio = Portfolio::factory()->create(['user_id' => $user->id]);
 
         // One closed trade
         $closedTradeId = $this->createTradeRecord($user->id, $portfolio->id, [
-            'status'    => 'closed',
+            'status' => 'closed',
             'closed_at' => now()->subDay()->toDateTimeString(),
         ]);
 
         // One open trade — should NOT appear
         $this->createTradeRecord($user->id, $portfolio->id, [
-            'status'    => 'open',
+            'status' => 'open',
             'closed_at' => null,
         ]);
 
@@ -374,10 +374,10 @@ class JournalIndexTest extends TestCase
 
         // Entry with no discipline_score
         JournalEntry::create([
-            'user_id'         => $user->id,
-            'entry_date'      => '2026-05-20',
-            'title'           => 'Entry without discipline',
-            'content'         => 'No score set.',
+            'user_id' => $user->id,
+            'entry_date' => '2026-05-20',
+            'title' => 'Entry without discipline',
+            'content' => 'No score set.',
             'discipline_score' => null,
         ]);
 

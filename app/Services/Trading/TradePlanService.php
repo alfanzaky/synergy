@@ -20,7 +20,7 @@ class TradePlanService
 
         $plan = new TradePlan(array_merge($data, [
             'user_id' => $user->id,
-            'status'  => $status,
+            'status' => $status,
         ]));
 
         // Sync legacy fields for backward compat
@@ -31,8 +31,8 @@ class TradePlanService
         }
 
         $metrics = $this->calculateMetrics($plan);
-        $plan->rr_ratio      = $metrics['rr_ratio'];
-        $plan->score         = $metrics['legacy_score'];
+        $plan->rr_ratio = $metrics['rr_ratio'];
+        $plan->score = $metrics['legacy_score'];
         $plan->planning_score = $metrics['planning_score'];
 
         $plan->save();
@@ -63,8 +63,8 @@ class TradePlanService
         }
 
         $metrics = $this->calculateMetrics($plan);
-        $plan->rr_ratio       = $metrics['rr_ratio'];
-        $plan->score          = $metrics['legacy_score'];
+        $plan->rr_ratio = $metrics['rr_ratio'];
+        $plan->score = $metrics['legacy_score'];
         $plan->planning_score = $metrics['planning_score'];
 
         $plan->save();
@@ -75,7 +75,7 @@ class TradePlanService
     public function cancel(TradePlan $plan): TradePlan
     {
         $plan->update([
-            'status'       => TradePlanStatus::CANCELLED,
+            'status' => TradePlanStatus::CANCELLED,
             'cancelled_at' => now(),
         ]);
 
@@ -85,7 +85,7 @@ class TradePlanService
     public function invalidate(TradePlan $plan): TradePlan
     {
         $plan->update([
-            'status'         => TradePlanStatus::INVALID,
+            'status' => TradePlanStatus::INVALID,
             'invalidated_at' => now(),
         ]);
 
@@ -95,7 +95,7 @@ class TradePlanService
     public function markExpired(TradePlan $plan): TradePlan
     {
         $plan->update([
-            'status'     => TradePlanStatus::EXPIRED,
+            'status' => TradePlanStatus::EXPIRED,
             'expired_at' => now(),
         ]);
 
@@ -111,18 +111,18 @@ class TradePlanService
      */
     public function calculateMetrics(TradePlan $plan): array
     {
-        $entry      = (float) $plan->entry_price;
-        $sl         = (float) $plan->stop_loss;
-        $tp         = (float) $plan->take_profit;
+        $entry = (float) $plan->entry_price;
+        $sl = (float) $plan->stop_loss;
+        $tp = (float) $plan->take_profit;
         $slDistance = abs($entry - $sl);
         $tpDistance = abs($tp - $entry);
-        $rrRatio    = $slDistance > 0 ? round($tpDistance / $slDistance, 2) : null;
+        $rrRatio = $slDistance > 0 ? round($tpDistance / $slDistance, 2) : null;
 
         return [
-            'sl_distance'    => $slDistance,
-            'tp_distance'    => $tpDistance,
-            'rr_ratio'       => $rrRatio,
-            'legacy_score'   => $this->calcLegacyScore($plan, $rrRatio),
+            'sl_distance' => $slDistance,
+            'tp_distance' => $tpDistance,
+            'rr_ratio' => $rrRatio,
+            'legacy_score' => $this->calcLegacyScore($plan, $rrRatio),
             'planning_score' => $this->calcPlanningScore($plan),
         ];
     }

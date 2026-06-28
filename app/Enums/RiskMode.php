@@ -5,5 +5,5 @@ namespace App\Enums;
 enum RiskMode: string
 {
     case PERCENT = 'percent';
-    case FIXED   = 'fixed';
+    case FIXED = 'fixed';
 }

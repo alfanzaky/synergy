@@ -6,6 +6,7 @@ use App\Models\Portfolio;
 use App\Models\User;
 use App\Services\MetaTrader\AccountSyncService;
 use App\Services\MetaTrader\HistorySyncService;
+use App\Services\MetaTrader\PendingOrderSyncService;
 use App\Services\MetaTrader\PositionSyncService;
 use App\Services\MetaTrader\SyncService;
 use Illuminate\Database\Schema\Blueprint;
@@ -57,7 +58,7 @@ class SyncServiceTest extends TestCase
         $positionSync = Mockery::mock(PositionSyncService::class);
         $historySync = Mockery::mock(HistorySyncService::class);
         $accountSync = Mockery::mock(AccountSyncService::class);
-        $pendingOrderSync = Mockery::mock(\App\Services\MetaTrader\PendingOrderSyncService::class);
+        $pendingOrderSync = Mockery::mock(PendingOrderSyncService::class);
 
         $accountSync
             ->shouldReceive('sync')
@@ -101,6 +102,7 @@ class SyncServiceTest extends TestCase
                     $callOrder[] = 'pending_order.sync';
                     $this->assertSame(1, DB::transactionLevel());
                     $this->assertSame($portfolio->id, $resolved->id);
+
                     return true;
                 }),
                 $payload['orders'] ?? []
@@ -159,10 +161,11 @@ class SyncServiceTest extends TestCase
             ->shouldReceive('broadcast')
             ->once()
             ->with(
-                Mockery::on(function (Portfolio $resolved) use ($portfolio, &$callOrder, $dashboardKey): bool {
+                Mockery::on(function (Portfolio $resolved) use ($portfolio, &$callOrder): bool {
                     $callOrder[] = 'pending_order.broadcast';
                     $this->assertSame(0, DB::transactionLevel());
                     $this->assertSame($portfolio->id, $resolved->id);
+
                     return true;
                 }),
                 $payload
@@ -194,7 +197,7 @@ class SyncServiceTest extends TestCase
         $positionSync = Mockery::mock(PositionSyncService::class);
         $historySync = Mockery::mock(HistorySyncService::class);
         $accountSync = Mockery::mock(AccountSyncService::class);
-        $pendingOrderSync = Mockery::mock(\App\Services\MetaTrader\PendingOrderSyncService::class);
+        $pendingOrderSync = Mockery::mock(PendingOrderSyncService::class);
 
         $accountSync
             ->shouldReceive('sync')
@@ -253,7 +256,7 @@ class SyncServiceTest extends TestCase
         $positionSync = Mockery::mock(PositionSyncService::class);
         $historySync = Mockery::mock(HistorySyncService::class);
         $accountSync = Mockery::mock(AccountSyncService::class);
-        $pendingOrderSync = Mockery::mock(\App\Services\MetaTrader\PendingOrderSyncService::class);
+        $pendingOrderSync = Mockery::mock(PendingOrderSyncService::class);
 
         $accountSync
             ->shouldReceive('sync')
@@ -317,7 +320,7 @@ class SyncServiceTest extends TestCase
         $positionSync = Mockery::mock(PositionSyncService::class);
         $historySync = Mockery::mock(HistorySyncService::class);
         $accountSync = Mockery::mock(AccountSyncService::class);
-        $pendingOrderSync = Mockery::mock(\App\Services\MetaTrader\PendingOrderSyncService::class);
+        $pendingOrderSync = Mockery::mock(PendingOrderSyncService::class);
 
         $accountSync
             ->shouldReceive('sync')

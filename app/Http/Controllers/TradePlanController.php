@@ -46,9 +46,9 @@ class TradePlanController extends Controller
             $biasValue = (string) $request->input('bias');
             $query->where(function ($q) use ($biasValue) {
                 $q->where('market_bias', $biasValue)
-                  ->orWhere(function ($q2) use ($biasValue) {
-                      $q2->whereNull('market_bias')->where('bias', $biasValue);
-                  });
+                    ->orWhere(function ($q2) use ($biasValue) {
+                        $q2->whereNull('market_bias')->where('bias', $biasValue);
+                    });
             });
         }
 
@@ -59,11 +59,11 @@ class TradePlanController extends Controller
 
         $summaryQuery = clone $query;
         $summary = [
-            'total'         => (clone $summaryQuery)->count(),
-            'active'        => (clone $summaryQuery)->whereIn('status', [
+            'total' => (clone $summaryQuery)->count(),
+            'active' => (clone $summaryQuery)->whereIn('status', [
                 'draft', 'planned', 'watching', 'waiting', 'ready',
             ])->count(),
-            'executed'      => (clone $summaryQuery)->where('status', 'executed')->count(),
+            'executed' => (clone $summaryQuery)->where('status', 'executed')->count(),
             'average_score' => round((clone $summaryQuery)->avg('planning_score') ?? (clone $summaryQuery)->avg('score') ?? 0),
         ];
 
@@ -81,10 +81,10 @@ class TradePlanController extends Controller
             ->get();
 
         return Inertia::render('TradePlan/Index', [
-            'plans'      => $plans,
+            'plans' => $plans,
             'portfolios' => $portfolios,
-            'summary'    => $summary,
-            'filters'    => $request->only(['portfolio_id', 'status', 'bias', 'symbol']),
+            'summary' => $summary,
+            'filters' => $request->only(['portfolio_id', 'status', 'bias', 'symbol']),
         ]);
     }
 
@@ -109,16 +109,16 @@ class TradePlanController extends Controller
             ->get()
             ->flatMap(fn ($wl) => $wl->items)
             ->map(fn ($item) => [
-                'symbol'   => $item->symbol?->symbol ?? $item->symbol_text ?? null,
-                'name'     => $item->symbol?->name ?? null,
-                'watchlist'=> $item->watchlist?->name ?? 'Watchlist',
+                'symbol' => $item->symbol?->symbol ?? $item->symbol_text ?? null,
+                'name' => $item->symbol?->name ?? null,
+                'watchlist' => $item->watchlist?->name ?? 'Watchlist',
             ])
             ->filter(fn ($i) => ! empty($i['symbol']))
             ->unique('symbol')
             ->values();
 
         return Inertia::render('TradePlan/Create', [
-            'portfolios'     => $portfolios,
+            'portfolios' => $portfolios,
             'watchlistItems' => $watchlistItems,
         ]);
     }
@@ -183,8 +183,8 @@ class TradePlanController extends Controller
             ->get()
             ->flatMap(fn ($wl) => $wl->items)
             ->map(fn ($item) => [
-                'symbol'    => $item->symbol?->symbol ?? $item->symbol_text ?? null,
-                'name'      => $item->symbol?->name ?? null,
+                'symbol' => $item->symbol?->symbol ?? $item->symbol_text ?? null,
+                'name' => $item->symbol?->name ?? null,
                 'watchlist' => $item->watchlist?->name ?? 'Watchlist',
             ])
             ->filter(fn ($i) => ! empty($i['symbol']))
@@ -192,8 +192,8 @@ class TradePlanController extends Controller
             ->values();
 
         return Inertia::render('TradePlan/Edit', [
-            'tradePlan'      => $tradePlan,
-            'portfolios'     => $portfolios,
+            'tradePlan' => $tradePlan,
+            'portfolios' => $portfolios,
             'watchlistItems' => $watchlistItems,
         ]);
     }

@@ -4,6 +4,10 @@ namespace App\Services\MetaTrader;
 
 use App\Helpers\CacheHelper;
 use App\Models\Portfolio;
+use App\Services\AnalyticsService;
+use App\Services\CalendarService;
+use App\Services\TimeMetricsService;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -57,13 +61,13 @@ class SyncService
             [
                 "dashboard_summary:{$portfolio->user_id}",
                 "dashboard_summary:{$portfolio->user_id}:default",
-                "dashboard_summary:{$portfolio->user_id}:{$portfolio->id}"
+                "dashboard_summary:{$portfolio->user_id}:{$portfolio->id}",
             ]
         );
 
-        app(\App\Services\AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-        app(\App\Services\TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-        app(\App\Services\CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
     }
 
     private function updateLiveDealCursor(Portfolio $portfolio, array $history): void
@@ -84,7 +88,7 @@ class SyncService
         DB::table('portfolios')->where('id', $portfolio->id)->update([
             'last_synced_deal_ticket' => (string) $latestDeal['ticket'],
             'last_synced_deal_time' => isset($latestDeal['time'])
-                ? \Carbon\Carbon::createFromTimestampUTC((int) $latestDeal['time'])
+                ? Carbon::createFromTimestampUTC((int) $latestDeal['time'])
                 : null,
         ]);
     }

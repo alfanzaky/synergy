@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\CalendarService;
 use App\Services\MetaTrader\SyncService;
 use App\Services\TimeMetricsService;
+use Carbon\Carbon;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -96,8 +97,8 @@ class DashboardMetricsFinalizationTest extends TestCase
                 'exit_price' => 1.2000,
                 'status' => 'closed',
                 'profit_loss' => 100.00, // Win
-                'opened_at' => \Carbon\Carbon::create(2026, 6, 1, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Monday
-                'closed_at' => \Carbon\Carbon::create(2026, 6, 1, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Hold time = 2 hours
+                'opened_at' => Carbon::create(2026, 6, 1, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Monday
+                'closed_at' => Carbon::create(2026, 6, 1, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Hold time = 2 hours
             ]);
 
             Trade::create([
@@ -110,8 +111,8 @@ class DashboardMetricsFinalizationTest extends TestCase
                 'exit_price' => 1.2500,
                 'status' => 'closed',
                 'profit_loss' => -50.00, // Loss
-                'opened_at' => \Carbon\Carbon::create(2026, 6, 2, 14, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Tuesday
-                'closed_at' => \Carbon\Carbon::create(2026, 6, 2, 15, 30, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Hold time = 1.5 hours
+                'opened_at' => Carbon::create(2026, 6, 2, 14, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Tuesday
+                'closed_at' => Carbon::create(2026, 6, 2, 15, 30, 0, 'Asia/Jakarta')->setTimezone('UTC'), // Hold time = 1.5 hours
             ]);
         });
 
@@ -165,8 +166,8 @@ class DashboardMetricsFinalizationTest extends TestCase
                 'exit_price' => 1.2000,
                 'status' => 'closed',
                 'profit_loss' => 100.00,
-                'opened_at' => \Carbon\Carbon::create(2026, 6, 1, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
-                'closed_at' => \Carbon\Carbon::create(2026, 6, 1, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
+                'opened_at' => Carbon::create(2026, 6, 1, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
+                'closed_at' => Carbon::create(2026, 6, 1, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
             ]);
 
             // Trade on 2026-06-02 (no daily note)
@@ -180,8 +181,8 @@ class DashboardMetricsFinalizationTest extends TestCase
                 'exit_price' => 1.0500,
                 'status' => 'closed',
                 'profit_loss' => -50.00,
-                'opened_at' => \Carbon\Carbon::create(2026, 6, 2, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
-                'closed_at' => \Carbon\Carbon::create(2026, 6, 2, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
+                'opened_at' => Carbon::create(2026, 6, 2, 10, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
+                'closed_at' => Carbon::create(2026, 6, 2, 12, 0, 0, 'Asia/Jakarta')->setTimezone('UTC'),
             ]);
         });
 

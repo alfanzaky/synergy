@@ -109,7 +109,6 @@ class CalendarTimezoneTest extends TestCase
         $this->assertEquals('Asia/Jakarta', $closedEvents[0]['extendedProps']['display_timezone']);
     }
 
-
     // ─────────────────────────────────────────────────────────────────────────
     // Test 2: entry-date basis vs realized-date basis differ at midnight
     // ─────────────────────────────────────────────────────────────────────────

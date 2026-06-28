@@ -4,7 +4,6 @@ namespace App\Services\Risk;
 
 use App\Enums\RiskStatus;
 use App\Models\Portfolio;
-use App\Models\RiskProfile;
 use App\Models\SymbolSpec;
 use App\Models\User;
 
@@ -20,27 +19,28 @@ class RiskPositionSizeService
      */
     public function calculate(User $user, Portfolio $portfolio, array $input): RiskCalculationResult
     {
-        $symbol     = strtoupper($input['symbol']);
+        $symbol = strtoupper($input['symbol']);
         $brokerSymbolInput = $input['broker_symbol'] ?? null;
-        $direction  = $input['direction'];
+        $direction = $input['direction'];
         $entryPrice = (float) $input['entry_price'];
-        $stopLoss   = isset($input['stop_loss']) ? (float) $input['stop_loss'] : null;
+        $stopLoss = isset($input['stop_loss']) ? (float) $input['stop_loss'] : null;
         $takeProfit = isset($input['take_profit']) ? (float) $input['take_profit'] : null;
-        $riskMode   = $input['risk_mode'];
-        $riskValue  = (float) $input['risk_value'];
+        $riskMode = $input['risk_mode'];
+        $riskValue = (float) $input['risk_value'];
 
         $warnings = [];
 
         // 1. Load active risk profile for this portfolio (or use sensible defaults)
-        $profile = app(\App\Services\Risk\RiskProfileResolver::class)->resolveActiveProfile($user, $portfolio);
+        $profile = app(RiskProfileResolver::class)->resolveActiveProfile($user, $portfolio);
 
-        $requireStopLoss    = $profile->require_stop_loss ?? true;
+        $requireStopLoss = $profile->require_stop_loss ?? true;
         $minRiskRewardRatio = (float) ($profile->min_risk_reward_ratio ?? 2.00);
-        $riskPerTradeLimit  = (float) ($profile->risk_per_trade_percent ?? 1.00);
+        $riskPerTradeLimit = (float) ($profile->risk_per_trade_percent ?? 1.00);
 
         // Guard: Stop loss required
         if ($stopLoss === null && $requireStopLoss) {
             $warnings[] = 'Stop loss is required by your risk profile but was not provided.';
+
             return $this->buildIncompleteResult(
                 $symbol, $brokerSymbolInput, $direction, $entryPrice,
                 $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -51,6 +51,7 @@ class RiskPositionSizeService
         // Guard: Zero stop distance
         if ($stopLoss !== null && $stopLoss == $entryPrice) {
             $warnings[] = 'Stop loss cannot be equal to entry price.';
+
             return $this->buildIncompleteResult(
                 $symbol, $brokerSymbolInput, $direction, $entryPrice,
                 $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -62,6 +63,7 @@ class RiskPositionSizeService
         if ($stopLoss !== null) {
             if (strtoupper($direction) === 'BUY' && $stopLoss > $entryPrice) {
                 $warnings[] = 'For a BUY position, stop loss must be below entry price.';
+
                 return $this->buildIncompleteResult(
                     $symbol, $brokerSymbolInput, $direction, $entryPrice,
                     $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -70,6 +72,7 @@ class RiskPositionSizeService
             }
             if (strtoupper($direction) === 'SELL' && $stopLoss < $entryPrice) {
                 $warnings[] = 'For a SELL position, stop loss must be above entry price.';
+
                 return $this->buildIncompleteResult(
                     $symbol, $brokerSymbolInput, $direction, $entryPrice,
                     $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -81,6 +84,7 @@ class RiskPositionSizeService
         if ($takeProfit !== null) {
             if ($takeProfit == $entryPrice) {
                 $warnings[] = 'Take profit cannot be equal to entry price.';
+
                 return $this->buildIncompleteResult(
                     $symbol, $brokerSymbolInput, $direction, $entryPrice,
                     $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -89,6 +93,7 @@ class RiskPositionSizeService
             }
             if (strtoupper($direction) === 'BUY' && $takeProfit < $entryPrice) {
                 $warnings[] = 'For a BUY position, take profit must be above entry price.';
+
                 return $this->buildIncompleteResult(
                     $symbol, $brokerSymbolInput, $direction, $entryPrice,
                     $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -97,6 +102,7 @@ class RiskPositionSizeService
             }
             if (strtoupper($direction) === 'SELL' && $takeProfit > $entryPrice) {
                 $warnings[] = 'For a SELL position, take profit must be below entry price.';
+
                 return $this->buildIncompleteResult(
                     $symbol, $brokerSymbolInput, $direction, $entryPrice,
                     $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -109,12 +115,13 @@ class RiskPositionSizeService
         $canonicalSymbol = SymbolSpec::canonicalize($symbol);
         $spec = SymbolSpec::resolveForTrade($portfolio->id, strtolower($symbol), $canonicalSymbol, $brokerSymbolInput);
 
-        $brokerSymbol       = $spec?->symbol_original ?? $brokerSymbolInput;
+        $brokerSymbol = $spec?->symbol_original ?? $brokerSymbolInput;
         $symbolSpecSnapshot = $spec ? $this->snapshotSpec($spec) : null;
 
         // Guard: No symbol spec
         if ($spec === null) {
             $warnings[] = 'No symbol spec found. Calculation is estimated and volume cannot be calculated.';
+
             return $this->buildIncompleteResult(
                 $symbol, $brokerSymbol, $direction, $entryPrice,
                 $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -131,16 +138,16 @@ class RiskPositionSizeService
             $riskAmount = round($riskValue, 2);
         }
 
-        $tickSize  = (float) $spec->tick_size;
+        $tickSize = (float) $spec->tick_size;
         $tickValue = (float) $spec->tick_value;
         $contractSize = (float) $spec->contract_size;
 
         $stopDistance = null;
         $recommendedVolume = null;
-        $normalizedVolume  = null;
-        $potentialLoss     = null;
-        $potentialProfit   = null;
-        $riskRewardRatio   = null;
+        $normalizedVolume = null;
+        $potentialLoss = null;
+        $potentialProfit = null;
+        $riskRewardRatio = null;
 
         if ($stopLoss !== null) {
             $stopDistance = abs($entryPrice - $stopLoss);
@@ -156,7 +163,7 @@ class RiskPositionSizeService
                             $recommendedVolume = round($riskAmount / $lossPerVolume, 8);
                             $normalizedVolume = $this->normalizeVolume($recommendedVolume, $spec);
                             $potentialLoss = round($normalizedVolume * $lossPerVolume, 2);
-                            
+
                             if ($takeProfit !== null) {
                                 $tpDistance = abs($takeProfit - $entryPrice);
                                 $potentialProfit = round($normalizedVolume * ($tpDistance * $contractSize), 2);
@@ -164,6 +171,7 @@ class RiskPositionSizeService
                         }
                     } else {
                         $warnings[] = "Symbol spec for {$spec->symbol_original} has invalid tick_size ({$tickSize}) or tick_value ({$tickValue}).";
+
                         return $this->buildIncompleteResult(
                             $symbol, $brokerSymbol, $direction, $entryPrice,
                             $stopLoss, $takeProfit, $riskMode, $riskValue,
@@ -254,33 +262,33 @@ class RiskPositionSizeService
         }
 
         $priceSnapshot = [
-            'balance'     => $balance,
+            'balance' => $balance,
             'entry_price' => $entryPrice,
-            'stop_loss'   => $stopLoss,
+            'stop_loss' => $stopLoss,
             'take_profit' => $takeProfit,
             'captured_at' => now()->toIso8601String(),
         ];
 
         return new RiskCalculationResult(
-            symbol:              $symbol,
-            brokerSymbol:        $brokerSymbol,
-            direction:           $direction,
-            entryPrice:          $entryPrice,
-            stopLoss:            $stopLoss,
-            takeProfit:          $takeProfit,
-            riskMode:            $riskMode,
-            riskValue:           $riskValue,
-            riskAmount:          $riskAmount,
-            stopDistance:        $stopDistance,
-            recommendedVolume:   $recommendedVolume,
-            normalizedVolume:    $normalizedVolume,
-            potentialLoss:       $potentialLoss,
-            potentialProfit:     $potentialProfit,
-            riskRewardRatio:     $riskRewardRatio,
-            status:              $status,
-            warnings:            $warnings,
-            symbolSpecSnapshot:  $symbolSpecSnapshot,
-            priceSnapshot:       $priceSnapshot,
+            symbol: $symbol,
+            brokerSymbol: $brokerSymbol,
+            direction: $direction,
+            entryPrice: $entryPrice,
+            stopLoss: $stopLoss,
+            takeProfit: $takeProfit,
+            riskMode: $riskMode,
+            riskValue: $riskValue,
+            riskAmount: $riskAmount,
+            stopDistance: $stopDistance,
+            recommendedVolume: $recommendedVolume,
+            normalizedVolume: $normalizedVolume,
+            potentialLoss: $potentialLoss,
+            potentialProfit: $potentialProfit,
+            riskRewardRatio: $riskRewardRatio,
+            status: $status,
+            warnings: $warnings,
+            symbolSpecSnapshot: $symbolSpecSnapshot,
+            priceSnapshot: $priceSnapshot,
         );
     }
 
@@ -289,8 +297,8 @@ class RiskPositionSizeService
      */
     private function normalizeVolume(float $rawVolume, SymbolSpec $spec): float
     {
-        $volumeMin  = (float) ($spec->volume_min ?? 0.01);
-        $volumeMax  = (float) ($spec->volume_max ?? 100.0);
+        $volumeMin = (float) ($spec->volume_min ?? 0.01);
+        $volumeMax = (float) ($spec->volume_max ?? 100.0);
         $volumeStep = (float) ($spec->volume_step ?? 0.01);
 
         if ($volumeStep <= 0) {
@@ -321,25 +329,25 @@ class RiskPositionSizeService
         RiskStatus $status = RiskStatus::BLOCKED
     ): RiskCalculationResult {
         return new RiskCalculationResult(
-            symbol:              $symbol,
-            brokerSymbol:        $brokerSymbol,
-            direction:           $direction,
-            entryPrice:          $entryPrice,
-            stopLoss:            $stopLoss,
-            takeProfit:          $takeProfit,
-            riskMode:            $riskMode,
-            riskValue:           $riskValue,
-            riskAmount:          null,
-            stopDistance:        null,
-            recommendedVolume:   null,
-            normalizedVolume:    null,
-            potentialLoss:       null,
-            potentialProfit:     null,
-            riskRewardRatio:     null,
-            status:              $status,
-            warnings:            $warnings,
-            symbolSpecSnapshot:  $symbolSpecSnapshot,
-            priceSnapshot:       null,
+            symbol: $symbol,
+            brokerSymbol: $brokerSymbol,
+            direction: $direction,
+            entryPrice: $entryPrice,
+            stopLoss: $stopLoss,
+            takeProfit: $takeProfit,
+            riskMode: $riskMode,
+            riskValue: $riskValue,
+            riskAmount: null,
+            stopDistance: null,
+            recommendedVolume: null,
+            normalizedVolume: null,
+            potentialLoss: null,
+            potentialProfit: null,
+            riskRewardRatio: null,
+            status: $status,
+            warnings: $warnings,
+            symbolSpecSnapshot: $symbolSpecSnapshot,
+            priceSnapshot: null,
         );
     }
 
@@ -349,20 +357,20 @@ class RiskPositionSizeService
     private function snapshotSpec(SymbolSpec $spec): array
     {
         return [
-            'id'              => $spec->id,
+            'id' => $spec->id,
             'symbol_original' => $spec->symbol_original,
-            'symbol_key'      => $spec->symbol_key,
+            'symbol_key' => $spec->symbol_key,
             'canonical_symbol' => $spec->canonical_symbol,
-            'contract_size'   => (float) $spec->contract_size,
-            'tick_size'       => (float) $spec->tick_size,
-            'tick_value'      => (float) $spec->tick_value,
-            'volume_min'      => (float) ($spec->volume_min ?? 0.01),
-            'volume_max'      => (float) ($spec->volume_max ?? 100.0),
-            'volume_step'     => (float) ($spec->volume_step ?? 0.01),
-            'point'           => $spec->point ? (float) $spec->point : null,
-            'digits'          => $spec->digits,
-            'source'          => $spec->source,
-            'confidence'      => $spec->confidenceLabel(),
+            'contract_size' => (float) $spec->contract_size,
+            'tick_size' => (float) $spec->tick_size,
+            'tick_value' => (float) $spec->tick_value,
+            'volume_min' => (float) ($spec->volume_min ?? 0.01),
+            'volume_max' => (float) ($spec->volume_max ?? 100.0),
+            'volume_step' => (float) ($spec->volume_step ?? 0.01),
+            'point' => $spec->point ? (float) $spec->point : null,
+            'digits' => $spec->digits,
+            'source' => $spec->source,
+            'confidence' => $spec->confidenceLabel(),
         ];
     }
 }

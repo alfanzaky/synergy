@@ -9,6 +9,7 @@ use Carbon\CarbonTimeZone;
 class BrokerTimeResolver
 {
     public const MODE_FIXED_OFFSET = 'fixed_offset';
+
     public const MODE_NEW_YORK_CLOSE = 'new_york_close';
 
     public function modeFor(?Portfolio $portfolio): string

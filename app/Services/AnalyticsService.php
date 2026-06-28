@@ -165,11 +165,10 @@ class AnalyticsService
                 // returned all-zeros for every analytics metric.
                 $driver = DB::connection()->getDriverName();
                 $avgTimeSql = match (true) {
-                    in_array($driver, ['mysql', 'mariadb'], true)
-                        => 'AVG(TIMESTAMPDIFF(SECOND, opened_at, closed_at))',
+                    in_array($driver, ['mysql', 'mariadb'], true) => 'AVG(TIMESTAMPDIFF(SECOND, opened_at, closed_at))',
                     default
-                        // SQLite: julianday returns days; multiply by 86 400 for seconds
-                        => 'AVG(CAST((julianday(closed_at) - julianday(opened_at)) * 86400 AS INTEGER))',
+                    // SQLite: julianday returns days; multiply by 86 400 for seconds
+                    => 'AVG(CAST((julianday(closed_at) - julianday(opened_at)) * 86400 AS INTEGER))',
                 };
 
                 $stats = Trade::where('user_id', $userId)
@@ -375,9 +374,9 @@ class AnalyticsService
      * suffixes, so the test suite reliably exercises the invalidation path after
      * bootstrap or live sync completes.
      *
-     * @param int       $userId      The user whose analytics caches should be cleared.
-     * @param int|null  $portfolioId When provided, also forget the per-portfolio key
-     *                               variants (e.g. after a single-portfolio sync).
+     * @param  int  $userId  The user whose analytics caches should be cleared.
+     * @param  int|null  $portfolioId  When provided, also forget the per-portfolio key
+     *                                 variants (e.g. after a single-portfolio sync).
      */
     public function clearCache(int $userId, ?int $portfolioId = null): void
     {

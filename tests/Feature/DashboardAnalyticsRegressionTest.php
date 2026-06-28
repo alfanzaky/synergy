@@ -2,13 +2,15 @@
 
 namespace Tests\Feature;
 
-use App\Helpers\CacheHelper;
+use App\Enums\DateRange;
 use App\Models\Mt5RawEvent;
 use App\Models\Portfolio;
 use App\Models\Trade;
 use App\Models\User;
+use App\Services\AnalyticsService;
 use App\Services\MetaTrader\BootstrapSyncService;
 use App\Services\MetaTrader\SyncService;
+use App\Services\PortfolioService;
 use Carbon\Carbon;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Cache;
@@ -85,8 +87,8 @@ class DashboardAnalyticsRegressionTest extends TestCase
             ]);
         });
 
-        $analytics = app(\App\Services\AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
-        
+        $analytics = app(AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
+
         $this->assertEquals(100.00, $analytics['total_pnl']);
         $this->assertEquals(100.00, $analytics['realized_pnl']);
         $this->assertEquals(1, $analytics['total_trades']);
@@ -141,8 +143,8 @@ class DashboardAnalyticsRegressionTest extends TestCase
             ]);
         });
 
-        $analytics = app(\App\Services\AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
-        
+        $analytics = app(AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
+
         $this->assertEquals(3, $analytics['total_trades']);
         $this->assertEquals(1, $analytics['winning_trades']);
         $this->assertEquals(1, $analytics['losing_trades']);
@@ -183,8 +185,8 @@ class DashboardAnalyticsRegressionTest extends TestCase
             ]);
         });
 
-        $analytics = app(\App\Services\AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
-        
+        $analytics = app(AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
+
         // 100 / 25 = 4.0
         $this->assertEquals(4.0, $analytics['profit_factor']);
     }
@@ -222,11 +224,11 @@ class DashboardAnalyticsRegressionTest extends TestCase
             ]);
         });
 
-        $dailyPnl = app(\App\Services\AnalyticsService::class)->getDailyPnl($user->id, \App\Enums\DateRange::SEVEN_DAYS, $portfolio->id);
-        
+        $dailyPnl = app(AnalyticsService::class)->getDailyPnl($user->id, DateRange::SEVEN_DAYS, $portfolio->id);
+
         $yesterdayLabel = now()->subDays(1)->format('M d');
         $index = array_search($yesterdayLabel, $dailyPnl['labels']);
-        
+
         $this->assertNotFalse($index);
         $this->assertEquals(150.00, $dailyPnl['data'][$index]); // 100 + 50
         $this->assertSame('fixed_offset', $dailyPnl['timezone']['mode']);
@@ -254,8 +256,8 @@ class DashboardAnalyticsRegressionTest extends TestCase
         });
 
         // The query should succeed without throwing an exception (which would otherwise fail the test)
-        $analytics = app(\App\Services\AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
-        
+        $analytics = app(AnalyticsService::class)->getBasicAnalytics($user->id, true, $portfolio->id);
+
         $this->assertEquals(1, $analytics['total_trades']);
         // If it crashed, total_trades would be 0, but it is 1, so it didn't crash.
         $this->assertGreaterThan(0, $analytics['average_trade_time']);
@@ -265,21 +267,21 @@ class DashboardAnalyticsRegressionTest extends TestCase
     {
         [$user, $portfolio] = $this->createBaseSetup();
 
-        $summary = app(\App\Services\PortfolioService::class)->getDashboardSummary($user->id, $portfolio->id);
-        
+        $summary = app(PortfolioService::class)->getDashboardSummary($user->id, $portfolio->id);
+
         $this->assertEquals($portfolio->last_sync_at->toDateTimeString(), $summary['last_sync_at']->toDateTimeString());
     }
 
     public function test_mt5_health_is_offline_error_when_last_sync_error_is_present(): void
     {
         [$user, $portfolio] = $this->createBaseSetup();
-        
+
         $portfolio->update([
             'last_sync_error' => 'Connection timed out',
         ]);
 
-        $summary = app(\App\Services\PortfolioService::class)->getDashboardSummary($user->id, $portfolio->id);
-        
+        $summary = app(PortfolioService::class)->getDashboardSummary($user->id, $portfolio->id);
+
         $this->assertFalse($summary['is_connected']);
         $this->assertEquals('Connection timed out', $summary['last_sync_error']);
     }

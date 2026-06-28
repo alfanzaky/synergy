@@ -115,7 +115,6 @@ class DashboardController extends Controller
         ]);
     }
 
-
     private function buildOnboardingState(DashboardIndexRequest $request, ?Portfolio $portfolio): array
     {
         $brokerTimezone = (int) ($portfolio?->broker_timezone ?? 0);

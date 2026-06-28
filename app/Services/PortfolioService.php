@@ -146,19 +146,19 @@ class PortfolioService
                 $withdrawals = abs((float) $stats->total_loss);
 
                 return [
-                    'balance'          => (float) $portfolio->balance,
-                    'equity'           => (float) $portfolio->equity,
-                    'total_pnl'        => (float) $totalPnL,
-                    'floating_pnl'     => (float) $floatingPnL,
-                    'withdrawals'      => (float) $withdrawals,
-                    'currency'         => $portfolio->currency,
-                    'portfolio_id'     => $portfolio->id,
-                    'connection_type'  => $portfolio->connection_type,
+                    'balance' => (float) $portfolio->balance,
+                    'equity' => (float) $portfolio->equity,
+                    'total_pnl' => (float) $totalPnL,
+                    'floating_pnl' => (float) $floatingPnL,
+                    'withdrawals' => (float) $withdrawals,
+                    'currency' => $portfolio->currency,
+                    'portfolio_id' => $portfolio->id,
+                    'connection_type' => $portfolio->connection_type,
                     'connection_status' => $portfolio->connection_status,
                     // MT5 Health badge fields — were missing, causing the badge to always show OFFLINE
-                    'last_sync_at'     => $portfolio->last_sync_at,
-                    'last_sync_error'  => $portfolio->last_sync_error,
-                    'is_connected'     => in_array($portfolio->connection_status, ['connected', 'active'], true)
+                    'last_sync_at' => $portfolio->last_sync_at,
+                    'last_sync_error' => $portfolio->last_sync_error,
+                    'is_connected' => in_array($portfolio->connection_status, ['connected', 'active'], true)
                                          && $portfolio->last_sync_error === null,
                 ];
             } catch (\Exception $e) {

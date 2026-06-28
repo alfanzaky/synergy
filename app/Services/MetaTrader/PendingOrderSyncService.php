@@ -2,8 +2,9 @@
 
 namespace App\Services\MetaTrader;
 
-use App\Models\Portfolio;
+use App\Events\MT5DataStreamed;
 use App\Models\PendingOrder;
+use App\Models\Portfolio;
 use Carbon\Carbon;
 
 class PendingOrderSyncService
@@ -16,6 +17,7 @@ class PendingOrderSyncService
         if (empty($orders)) {
             // Delete all pending orders for this portfolio
             PendingOrder::where('portfolio_id', $portfolio->id)->delete();
+
             return;
         }
 
@@ -24,7 +26,7 @@ class PendingOrderSyncService
 
         foreach ($orders as $order) {
             $ticket = (string) ($order['ticket'] ?? '');
-            if (!$ticket) {
+            if (! $ticket) {
                 continue;
             }
 
@@ -78,7 +80,7 @@ class PendingOrderSyncService
             'time_setup' => (int) ($o['time_setup'] ?? 0),
         ])->values()->all();
 
-        \App\Events\MT5DataStreamed::dispatch($portfolio->id, 'trades', [
+        MT5DataStreamed::dispatch($portfolio->id, 'trades', [
             'pending_orders' => $orders,
             'broker_sequence' => $data['broker_sequence'] ?? 0,
             'broker_timestamp_ms' => $data['broker_timestamp_ms'] ?? 0,

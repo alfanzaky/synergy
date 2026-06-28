@@ -66,7 +66,7 @@ class PendingOrdersTest extends TestCase
     {
         $user = User::factory()->create();
         $activePortfolio = $user->portfolios()->where('is_default', true)->firstOrFail();
-        
+
         // Disable UserObserver for other portfolios, or just create non-default
         $otherPortfolio = Portfolio::factory()->create(['user_id' => $user->id, 'is_default' => false]);
 

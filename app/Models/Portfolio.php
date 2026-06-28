@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Events\PortfolioFinancialSnapshotUpdated;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -56,7 +57,7 @@ class Portfolio extends Model
     public function getBrokerTimezoneAttribute($value): int
     {
         if (($this->attributes['broker_timezone_mode'] ?? null) === 'new_york_close') {
-            $newYorkTime = \Carbon\CarbonImmutable::now('UTC')->setTimezone('America/New_York');
+            $newYorkTime = CarbonImmutable::now('UTC')->setTimezone('America/New_York');
 
             return $newYorkTime->isDST() ? 3 : 2;
         }

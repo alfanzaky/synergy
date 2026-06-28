@@ -84,7 +84,7 @@ class SymbolSpec extends Model
     public static function canonicalize(string $symbol): string
     {
         $symbol = strtoupper($symbol);
-        
+
         // Strip common broker suffixes
         $symbol = preg_replace('/[._-](m|pro|i|c|ecn|raw|stp|std)$/i', '', $symbol);
         $symbol = preg_replace('/(m|c)$/i', '', $symbol); // sometimes no separator like EURUSDc
@@ -100,24 +100,34 @@ class SymbolSpec extends Model
         // 0. Exact broker symbol match for portfolio
         if ($brokerSymbol) {
             $spec = self::where('portfolio_scope', $portfolioId)->where('symbol_original', $brokerSymbol)->first();
-            if ($spec) return $spec;
+            if ($spec) {
+                return $spec;
+            }
         }
 
         // 1. Exact match for portfolio
         $spec = self::where('portfolio_scope', $portfolioId)->where('symbol_key', $symbolKey)->first();
-        if ($spec) return $spec;
+        if ($spec) {
+            return $spec;
+        }
 
         // 2. Exact match global
         $spec = self::where('portfolio_scope', 0)->where('symbol_key', $symbolKey)->first();
-        if ($spec) return $spec;
+        if ($spec) {
+            return $spec;
+        }
 
         // 3. Canonical match for portfolio
         $spec = self::where('portfolio_scope', $portfolioId)->where('canonical_symbol', $canonicalSymbol)->first();
-        if ($spec) return $spec;
+        if ($spec) {
+            return $spec;
+        }
 
         // 4. Canonical match global
         $spec = self::where('portfolio_scope', 0)->where('canonical_symbol', $canonicalSymbol)->first();
-        if ($spec) return $spec;
+        if ($spec) {
+            return $spec;
+        }
 
         // 5. No match
         return null;

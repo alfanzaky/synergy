@@ -5,13 +5,15 @@ namespace App\Services\MetaTrader;
 use App\Enums\TradeStatus;
 use App\Helpers\CacheHelper;
 use App\Models\BalanceLedgerEntry;
-use App\Models\BrokerTransaction;
 use App\Models\Mt5RawEvent;
 use App\Models\Mt5StagedDeal;
 use App\Models\Mt5SyncSession;
 use App\Models\Portfolio;
 use App\Models\Trade;
+use App\Services\AnalyticsService;
 use App\Services\BalanceMutationService;
+use App\Services\CalendarService;
+use App\Services\TimeMetricsService;
 use App\Services\TimezoneService;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
@@ -79,14 +81,14 @@ class BootstrapSyncService
             [
                 "dashboard_summary:{$portfolio->user_id}",
                 "dashboard_summary:{$portfolio->user_id}:default",
-                "dashboard_summary:{$portfolio->user_id}:{$portfolio->id}"
+                "dashboard_summary:{$portfolio->user_id}:{$portfolio->id}",
             ]
         );
 
         // Clear analytics, time metrics, and calendar caches
-        app(\App\Services\AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-        app(\App\Services\TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-        app(\App\Services\CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+        app(CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
     }
 
     private function resolveSession(Portfolio $portfolio, array $data, ?string $accountLogin, ?string $server): Mt5SyncSession

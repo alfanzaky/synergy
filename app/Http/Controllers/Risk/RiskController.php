@@ -135,7 +135,7 @@ class RiskController extends Controller
      */
     public function calculate(CalculatePositionSizeRequest $request): JsonResponse
     {
-        $user      = $request->user();
+        $user = $request->user();
         $portfolio = Portfolio::where('id', $request->validated('portfolio_id'))
             ->where('user_id', $user->id)
             ->firstOrFail();
@@ -145,7 +145,7 @@ class RiskController extends Controller
         // Optionally persist the calculation for history/audit
         if ($request->boolean('persist', false)) {
             RiskCalculation::create([
-                'user_id'      => $user->id,
+                'user_id' => $user->id,
                 'portfolio_id' => $portfolio->id,
                 ...$result->toArray(),
             ]);

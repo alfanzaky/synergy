@@ -33,14 +33,14 @@ class CalculatePositionSizeRequest extends FormRequest
                 Rule::exists('portfolios', 'id')->where('user_id', $this->user()->id),
             ],
             'broker_symbol' => ['nullable', 'string', 'max:50'],
-            'symbol'      => ['required', 'string', 'max:50'],
-            'direction'   => ['required', Rule::enum(RiskDirection::class)],
+            'symbol' => ['required', 'string', 'max:50'],
+            'direction' => ['required', Rule::enum(RiskDirection::class)],
             'entry_price' => ['required', 'numeric', 'min:0.00001'],
-            'stop_loss'   => ['nullable', 'numeric', 'min:0.00001'],
+            'stop_loss' => ['nullable', 'numeric', 'min:0.00001'],
             'take_profit' => ['nullable', 'numeric', 'min:0.00001'],
-            'risk_mode'   => ['required', Rule::enum(RiskMode::class)],
-            'risk_value'  => ['required', 'numeric', 'min:0.01', 'max:100000'],
-            'persist'     => ['nullable', 'boolean'],
+            'risk_mode' => ['required', Rule::enum(RiskMode::class)],
+            'risk_value' => ['required', 'numeric', 'min:0.01', 'max:100000'],
+            'persist' => ['nullable', 'boolean'],
         ];
     }
 }

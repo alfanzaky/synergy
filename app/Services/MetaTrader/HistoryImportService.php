@@ -6,7 +6,10 @@ use App\Enums\TradeStatus;
 use App\Helpers\CacheHelper;
 use App\Models\Portfolio;
 use App\Models\Trade;
+use App\Services\AnalyticsService;
 use App\Services\BalanceMutationService;
+use App\Services\CalendarService;
+use App\Services\TimeMetricsService;
 use App\Services\TimezoneService;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -84,9 +87,9 @@ class HistoryImportService
             );
 
             // Clear analytics, time metrics, and calendar caches
-            app(\App\Services\AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-            app(\App\Services\TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
-            app(\App\Services\CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
+            app(AnalyticsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+            app(TimeMetricsService::class)->clearCache($portfolio->user_id, $portfolio->id);
+            app(CalendarService::class)->clearCache($portfolio->user_id, $portfolio->id);
 
             Log::info("HistoryImportService: Import selesai untuk portfolio {$portfolio->id}", [
                 'total_imported' => $imported,

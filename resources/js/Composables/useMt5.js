@@ -109,7 +109,7 @@ export function useMt5() {
 
         // Cleanup jika ganti portfolio
         if (isListenerActive) {
-            console.log(`useMt5: 🏃 Leaving channels for ${isListenerActive}`);
+
             window.Echo.leave(`${isListenerActive}-prices`);
             window.Echo.leave(`${isListenerActive}-account`);
             window.Echo.leave(`${isListenerActive}-trades`);
@@ -118,7 +118,7 @@ export function useMt5() {
             metaState.lastTradeSequence = 0;
         }
 
-        console.log(`useMt5: Joining partitioned channels for: ${portfolioKey}`);
+
         isListenerActive = portfolioKey;
 
         // 1. Channel Harga (High Frequency)

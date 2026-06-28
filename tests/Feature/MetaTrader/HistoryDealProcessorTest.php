@@ -328,8 +328,8 @@ class HistoryDealProcessorTest extends TestCase
     /**
      * Build a trade row via HistoryDealProcessor::buildTradeRow().
      *
-     * @param  array<string, mixed>|null  $entryDeal   Opening (entry=in) deal, or null for cold-start
-     * @param  string                     $closingDealType  The MT5 closing deal type ('buy'|'sell')
+     * @param  array<string, mixed>|null  $entryDeal  Opening (entry=in) deal, or null for cold-start
+     * @param  string  $closingDealType  The MT5 closing deal type ('buy'|'sell')
      * @return array<string, mixed>
      */
     private function buildRow(

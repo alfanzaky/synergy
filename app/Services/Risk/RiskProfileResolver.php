@@ -20,7 +20,7 @@ class RiskProfileResolver
             ->latest()
             ->first();
 
-        if (!$profile) {
+        if (! $profile) {
             $profile = RiskProfile::create([
                 'user_id' => $user->id,
                 'portfolio_id' => $portfolio->id,

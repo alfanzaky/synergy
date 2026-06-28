@@ -15,7 +15,7 @@ class PnlCalculatorServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->service = new PnlCalculatorService();
+        $this->service = new PnlCalculatorService;
     }
 
     public function test_xauusd_buy_uses_tick_specification(): void

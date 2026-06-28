@@ -49,25 +49,25 @@ class RiskProfileApiTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.profiles.store'), [
-            'portfolio_id'           => $portfolio->id,
-            'name'                   => 'Conservative',
+            'portfolio_id' => $portfolio->id,
+            'name' => 'Conservative',
             'risk_per_trade_percent' => 0.5,
             'max_daily_loss_percent' => 2.0,
-            'min_risk_reward_ratio'  => 2.5,
-            'require_stop_loss'      => true,
+            'min_risk_reward_ratio' => 2.5,
+            'require_stop_loss' => true,
         ]);
 
         $response->assertCreated();
         $response->assertJsonFragment([
-            'name'                   => 'Conservative',
+            'name' => 'Conservative',
             'risk_per_trade_percent' => '0.50',
-            'min_risk_reward_ratio'  => '2.50',
+            'min_risk_reward_ratio' => '2.50',
         ]);
 
         $this->assertDatabaseHas('risk_profiles', [
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
-            'name'         => 'Conservative',
+            'name' => 'Conservative',
         ]);
     }
 
@@ -80,7 +80,7 @@ class RiskProfileApiTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.profiles.store'), [
-            'portfolio_id'           => $otherPortfolio->id,
+            'portfolio_id' => $otherPortfolio->id,
             'risk_per_trade_percent' => 1.0,
         ]);
 
@@ -96,14 +96,14 @@ class RiskProfileApiTest extends TestCase
         $otherPortfolio = Portfolio::factory()->for($other)->create();
 
         RiskProfile::create([
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
-            'name'         => 'Mine',
+            'name' => 'Mine',
         ]);
         RiskProfile::create([
-            'user_id'      => $other->id,
+            'user_id' => $other->id,
             'portfolio_id' => $otherPortfolio->id,
-            'name'         => 'Not mine',
+            'name' => 'Not mine',
         ]);
 
         $this->actingAs($user);
@@ -143,9 +143,9 @@ class RiskProfileApiTest extends TestCase
         $portfolio = Portfolio::factory()->for($user)->create();
 
         $profile = RiskProfile::create([
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
-            'name'         => 'Test',
+            'name' => 'Test',
         ]);
 
         $this->actingAs($user);
@@ -162,9 +162,9 @@ class RiskProfileApiTest extends TestCase
         $portfolio = Portfolio::factory()->for($other)->create();
 
         $profile = RiskProfile::create([
-            'user_id'      => $other->id,
+            'user_id' => $other->id,
             'portfolio_id' => $portfolio->id,
-            'name'         => 'Secret',
+            'name' => 'Secret',
         ]);
 
         $this->actingAs($user);
@@ -179,20 +179,20 @@ class RiskProfileApiTest extends TestCase
         $portfolio = Portfolio::factory()->for($user)->create();
 
         $profile = RiskProfile::create([
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
-            'name'         => 'Old Name',
+            'name' => 'Old Name',
         ]);
 
         $this->actingAs($user);
 
         $this->putJson(route('risk.profiles.update', $profile), [
-            'name'                   => 'New Name',
+            'name' => 'New Name',
             'risk_per_trade_percent' => 2.0,
         ])
             ->assertOk()
             ->assertJsonFragment([
-                'name'                   => 'New Name',
+                'name' => 'New Name',
                 'risk_per_trade_percent' => '2.00',
             ]);
     }
@@ -203,7 +203,7 @@ class RiskProfileApiTest extends TestCase
         $portfolio = Portfolio::factory()->for($user)->create();
 
         $profile = RiskProfile::create([
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
         ]);
 
@@ -226,31 +226,31 @@ class RiskProfileApiTest extends TestCase
 
         // Create a symbol spec for resolution
         SymbolSpec::create([
-            'portfolio_id'     => $portfolio->id,
-            'portfolio_scope'  => $portfolio->id,
-            'symbol_original'  => 'EURUSD',
-            'symbol_key'       => 'eurusd',
+            'portfolio_id' => $portfolio->id,
+            'portfolio_scope' => $portfolio->id,
+            'symbol_original' => 'EURUSD',
+            'symbol_key' => 'eurusd',
             'canonical_symbol' => 'EURUSD',
-            'contract_size'    => 100000,
-            'tick_size'        => 0.00001,
-            'tick_value'       => 1.0,
-            'volume_min'       => 0.01,
-            'volume_max'       => 100.0,
-            'volume_step'      => 0.01,
-            'source'           => 'mt5',
+            'contract_size' => 100000,
+            'tick_size' => 0.00001,
+            'tick_value' => 1.0,
+            'volume_min' => 0.01,
+            'volume_max' => 100.0,
+            'volume_step' => 0.01,
+            'source' => 'mt5',
         ]);
 
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'stop_loss'    => 1.09500,
-            'take_profit'  => 1.11500,
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'EURUSD',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'stop_loss' => 1.09500,
+            'take_profit' => 1.11500,
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
 
         $response->assertOk();
@@ -291,12 +291,12 @@ class RiskProfileApiTest extends TestCase
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'UNKNOWNSYMBOL',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'stop_loss'    => 1.09500,
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'UNKNOWNSYMBOL',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'stop_loss' => 1.09500,
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
 
         $response->assertOk();
@@ -311,21 +311,21 @@ class RiskProfileApiTest extends TestCase
 
         // Create active risk profile that requires SL
         RiskProfile::create([
-            'user_id'          => $user->id,
-            'portfolio_id'     => $portfolio->id,
-            'require_stop_loss'=> true,
-            'is_active'        => true,
+            'user_id' => $user->id,
+            'portfolio_id' => $portfolio->id,
+            'require_stop_loss' => true,
+            'is_active' => true,
         ]);
 
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'EURUSD',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
 
         $response->assertOk();
@@ -338,40 +338,40 @@ class RiskProfileApiTest extends TestCase
         $portfolio = Portfolio::factory()->for($user)->create(['balance' => 10000.00]);
 
         SymbolSpec::create([
-            'portfolio_id'     => $portfolio->id,
-            'portfolio_scope'  => $portfolio->id,
-            'symbol_original'  => 'XAUUSD',
-            'symbol_key'       => 'xauusd',
+            'portfolio_id' => $portfolio->id,
+            'portfolio_scope' => $portfolio->id,
+            'symbol_original' => 'XAUUSD',
+            'symbol_key' => 'xauusd',
             'canonical_symbol' => 'XAUUSD',
-            'contract_size'    => 100,
-            'tick_size'        => 0.01,
-            'tick_value'       => 1.0,
-            'volume_min'       => 0.01,
-            'volume_max'       => 100.0,
-            'volume_step'      => 0.01,
-            'source'           => 'mt5',
+            'contract_size' => 100,
+            'tick_size' => 0.01,
+            'tick_value' => 1.0,
+            'volume_min' => 0.01,
+            'volume_max' => 100.0,
+            'volume_step' => 0.01,
+            'source' => 'mt5',
         ]);
 
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'XAUUSD',
-            'direction'    => 'sell',
-            'entry_price'  => 2350.00,
-            'stop_loss'    => 2360.00,
-            'take_profit'  => 2330.00,
-            'risk_mode'    => 'fixed',
-            'risk_value'   => 200.00,
-            'persist'      => true,
+            'symbol' => 'XAUUSD',
+            'direction' => 'sell',
+            'entry_price' => 2350.00,
+            'stop_loss' => 2360.00,
+            'take_profit' => 2330.00,
+            'risk_mode' => 'fixed',
+            'risk_value' => 200.00,
+            'persist' => true,
         ]);
 
         $response->assertOk();
         $this->assertDatabaseHas('risk_calculations', [
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'XAUUSD',
-            'direction'    => 'sell',
+            'symbol' => 'XAUUSD',
+            'direction' => 'sell',
         ]);
     }
 
@@ -384,11 +384,11 @@ class RiskProfileApiTest extends TestCase
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'invalid',
-            'entry_price'  => 1.10000,
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'EURUSD',
+            'direction' => 'invalid',
+            'entry_price' => 1.10000,
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
 
         $response->assertUnprocessable();
@@ -398,7 +398,6 @@ class RiskProfileApiTest extends TestCase
     // ─────────────────────────────────────────────────────────────────────────
     // Schema
     // ─────────────────────────────────────────────────────────────────────────
-
 
     public function test_active_profile_endpoints(): void
     {
@@ -427,7 +426,7 @@ class RiskProfileApiTest extends TestCase
     {
         $user = User::factory()->create();
         $portfolio = Portfolio::factory()->for($user)->create();
-        
+
         $profile1 = RiskProfile::create([
             'user_id' => $user->id,
             'portfolio_id' => $portfolio->id,
@@ -459,12 +458,12 @@ class RiskProfileApiTest extends TestCase
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'stop_loss'    => 1.15000, // Above entry, wrong for buy
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'EURUSD',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'stop_loss' => 1.15000, // Above entry, wrong for buy
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
         $response->assertOk();
         $this->assertSame('blocked', $response->json('status'));
@@ -478,12 +477,12 @@ class RiskProfileApiTest extends TestCase
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'stop_loss'    => 1.10000,
-            'risk_mode'    => 'percent',
-            'risk_value'   => 1.0,
+            'symbol' => 'EURUSD',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'stop_loss' => 1.10000,
+            'risk_mode' => 'percent',
+            'risk_value' => 1.0,
         ]);
         $response->assertOk();
         $this->assertSame('blocked', $response->json('status'));
@@ -493,31 +492,31 @@ class RiskProfileApiTest extends TestCase
     {
         $user = User::factory()->create();
         $portfolio = Portfolio::factory()->for($user)->create(['balance' => 10000.00]);
-        
+
         SymbolSpec::create([
-            'portfolio_id'     => $portfolio->id,
-            'portfolio_scope'  => $portfolio->id,
-            'symbol_original'  => 'EURUSD',
-            'symbol_key'       => 'eurusd',
+            'portfolio_id' => $portfolio->id,
+            'portfolio_scope' => $portfolio->id,
+            'symbol_original' => 'EURUSD',
+            'symbol_key' => 'eurusd',
             'canonical_symbol' => 'EURUSD',
-            'contract_size'    => 100000,
-            'tick_size'        => 0, // Missing
-            'tick_value'       => 0, // Missing
-            'source'           => 'mt5',
+            'contract_size' => 100000,
+            'tick_size' => 0, // Missing
+            'tick_value' => 0, // Missing
+            'source' => 'mt5',
         ]);
 
         $this->actingAs($user);
 
         $response = $this->postJson(route('risk.calculate'), [
             'portfolio_id' => $portfolio->id,
-            'symbol'       => 'EURUSD',
-            'direction'    => 'buy',
-            'entry_price'  => 1.10000,
-            'stop_loss'    => 1.09500, // 0.005 distance
-            'risk_mode'    => 'fixed',
-            'risk_value'   => 50.0, // Risk 50. Loss per vol = 0.005 * 100000 = 500. Vol = 50 / 500 = 0.1
+            'symbol' => 'EURUSD',
+            'direction' => 'buy',
+            'entry_price' => 1.10000,
+            'stop_loss' => 1.09500, // 0.005 distance
+            'risk_mode' => 'fixed',
+            'risk_value' => 50.0, // Risk 50. Loss per vol = 0.005 * 100000 = 500. Vol = 50 / 500 = 0.1
         ]);
-        
+
         $response->assertOk();
         $this->assertSame('caution', $response->json('status'));
         $this->assertEquals(0.1, $response->json('normalized_volume'));

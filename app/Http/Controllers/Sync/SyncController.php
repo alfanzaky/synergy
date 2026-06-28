@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Sync;
 
-use App\Services\MetaTrader\BrokerTimeObservationService;
 use App\Http\Controllers\Controller;
 use App\Models\Mt5RawEvent;
 use App\Models\Mt5SyncSession;
 use App\Models\Portfolio;
 use App\Models\SymbolSpec;
 use App\Models\Trade;
+use App\Services\MetaTrader\BrokerTimeObservationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;

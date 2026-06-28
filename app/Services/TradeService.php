@@ -74,7 +74,7 @@ class TradeService
 
                 if ($spec === null && $this->symbolSpecsAvailable() && empty($data['use_fallback_estimate'])) {
                     throw ValidationException::withMessages([
-                        'symbol' => 'Symbol spec unavailable. Enable fallback estimate to proceed.'
+                        'symbol' => 'Symbol spec unavailable. Enable fallback estimate to proceed.',
                     ]);
                 }
 
@@ -82,7 +82,7 @@ class TradeService
                 $exitPrice = isset($data['exit_price']) ? (float) $data['exit_price'] : 0.0;
                 $commission = isset($data['commission']) ? (float) $data['commission'] : 0.0;
                 $swap = isset($data['swap']) ? (float) $data['swap'] : 0.0;
-                
+
                 $pnlResult = $this->pnlCalculator->calculate(
                     $data['type'],
                     (float) $data['entry_price'],
@@ -94,7 +94,7 @@ class TradeService
                 );
 
                 $finalPnl = $pnlResult->netPnl;
-                if (!empty($data['pnl_overridden']) && isset($data['profit_loss_override'])) {
+                if (! empty($data['pnl_overridden']) && isset($data['profit_loss_override'])) {
                     $finalPnl = (float) $data['profit_loss_override'];
                 }
 
@@ -108,20 +108,20 @@ class TradeService
                     'entry_price' => $data['entry_price'],
                     'exit_price' => $exitPrice,
                     'status' => TradeStatus::CLOSED,
-                    
+
                     // Audit fields
                     'profit_loss' => $finalPnl,
                     'calculated_profit_loss' => $pnlResult->netPnl,
                     'gross_profit_loss' => $pnlResult->grossPnl,
                     'pnl_calculation_method' => $pnlResult->calculationMethod,
-                    'pnl_overridden' => !empty($data['pnl_overridden']),
+                    'pnl_overridden' => ! empty($data['pnl_overridden']),
                     'profit_loss_override' => isset($data['profit_loss_override']) ? (float) $data['profit_loss_override'] : null,
                     'pnl_override_reason' => $data['pnl_override_reason'] ?? null,
                     'symbol_spec_id' => $pnlResult->symbolSpecId,
                     'pnl_warning' => $pnlResult->warning,
                     'commission' => $commission,
                     'swap' => $swap,
-                    
+
                     'opened_at' => isset($data['opened_at'])
                         ? $this->timezoneService->convertToWibForDb(Carbon::parse($data['opened_at']))
                         : $this->timezoneService->nowWibForDb(),
@@ -185,7 +185,7 @@ class TradeService
 
                 if ($spec === null && $this->symbolSpecsAvailable() && empty($exitData['use_fallback_estimate'])) {
                     throw ValidationException::withMessages([
-                        'symbol' => 'Symbol spec unavailable. Enable fallback estimate to proceed.'
+                        'symbol' => 'Symbol spec unavailable. Enable fallback estimate to proceed.',
                     ]);
                 }
 
@@ -193,7 +193,7 @@ class TradeService
                 $exitPrice = (float) $exitData['exit_price'];
                 $commission = isset($exitData['commission']) ? (float) $exitData['commission'] : 0.0;
                 $swap = isset($exitData['swap']) ? (float) $exitData['swap'] : 0.0;
-                
+
                 $pnlResult = $this->pnlCalculator->calculate(
                     $trade->type,
                     (float) $trade->entry_price,
@@ -205,27 +205,27 @@ class TradeService
                 );
 
                 $finalPnl = $pnlResult->netPnl;
-                if (!empty($exitData['pnl_overridden']) && isset($exitData['profit_loss_override'])) {
+                if (! empty($exitData['pnl_overridden']) && isset($exitData['profit_loss_override'])) {
                     $finalPnl = (float) $exitData['profit_loss_override'];
                 }
 
                 $trade->update($this->filterTradeColumns([
                     'exit_price' => $exitPrice,
                     'status' => TradeStatus::CLOSED,
-                    
+
                     // Audit fields
                     'profit_loss' => $finalPnl,
                     'calculated_profit_loss' => $pnlResult->netPnl,
                     'gross_profit_loss' => $pnlResult->grossPnl,
                     'pnl_calculation_method' => $pnlResult->calculationMethod,
-                    'pnl_overridden' => !empty($exitData['pnl_overridden']),
+                    'pnl_overridden' => ! empty($exitData['pnl_overridden']),
                     'profit_loss_override' => isset($exitData['profit_loss_override']) ? (float) $exitData['profit_loss_override'] : null,
                     'pnl_override_reason' => $exitData['pnl_override_reason'] ?? null,
                     'symbol_spec_id' => $pnlResult->symbolSpecId,
                     'pnl_warning' => $pnlResult->warning,
                     'commission' => $commission,
                     'swap' => $swap,
-                    
+
                     'closed_at' => isset($exitData['closed_at'])
                         ? $this->timezoneService->convertToWibForDb(Carbon::parse($exitData['closed_at']))
                         : $this->timezoneService->nowWibForDb(),
@@ -256,8 +256,6 @@ class TradeService
             throw new \RuntimeException('Failed to close trade. Please try again.');
         }
     }
-
-
 
     /**
      * Get open trades for a user and portfolio with optional filters.

@@ -120,11 +120,11 @@ class HistoryDealProcessor
         $commission = Mt5MoneyNormalizer::normalize($deal['commission'] ?? 0, $accountCurrency);
 
         return [
-            'exitPrice'  => $exitPrice,
-            'profit'     => $profit,
-            'swap'       => $swap,
+            'exitPrice' => $exitPrice,
+            'profit' => $profit,
+            'swap' => $swap,
             'commission' => $commission,
-            'netPnl'     => $profit + $swap + $commission,
+            'netPnl' => $profit + $swap + $commission,
         ];
     }
 
@@ -180,13 +180,13 @@ class HistoryDealProcessor
         }
 
         return [
-            'netPnl'         => $totalProfit + $totalSwap + $totalCommission,
-            'swap'           => $totalSwap,
-            'commission'     => $totalCommission,
-            'exitPrice'      => $lastPrice,
-            'closedAt'       => $lastTime,
+            'netPnl' => $totalProfit + $totalSwap + $totalCommission,
+            'swap' => $totalSwap,
+            'commission' => $totalCommission,
+            'exitPrice' => $lastPrice,
+            'closedAt' => $lastTime,
             'lastDealTicket' => $lastTicket,
-            'volume'         => $totalVolume,
+            'volume' => $totalVolume,
         ];
     }
 
@@ -209,8 +209,8 @@ class HistoryDealProcessor
      * When only the closing deal is available (cold-start), invert it.
      * ────────────────────────────────────────────────────────────────────────
      *
-     * @param  array<string, mixed>       $closingDeal  A representative closing deal (for symbol/sl/tp)
-     * @param  array<string, mixed>|null  $entryDeal    The opening (entry=in) deal for this position
+     * @param  array<string, mixed>  $closingDeal  A representative closing deal (for symbol/sl/tp)
+     * @param  array<string, mixed>|null  $entryDeal  The opening (entry=in) deal for this position
      * @return array<string, mixed>
      */
     public static function buildPositionRow(
