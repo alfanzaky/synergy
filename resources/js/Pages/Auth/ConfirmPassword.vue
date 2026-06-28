@@ -2,7 +2,6 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 
@@ -42,9 +41,9 @@ const submit = () => {
             </div>
 
             <div class="mt-4 flex justify-end">
-                <PrimaryButton class="ms-4" :loading="form.processing">
+                <Button class="ms-4" :loading="form.processing">
                     Confirm
-                </PrimaryButton>
+                </Button>
             </div>
         </form>
     </GuestLayout>

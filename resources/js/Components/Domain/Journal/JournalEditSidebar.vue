@@ -1,6 +1,5 @@
 <script setup>
 import InputError from '@/Components/Common/InputError.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { Link } from '@inertiajs/vue3';
 
 defineProps({
@@ -89,14 +88,14 @@ defineEmits(['handle-screenshot-change', 'clear-screenshot', 'delete-entry']);
         <!-- Actions -->
         <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-col gap-3">
-                <PrimaryButton
+                <Button
                     type="submit"
                     class="h-11 w-full justify-center rounded-xl text-xs font-bold"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
                     {{ form.processing ? 'Updating...' : 'Update Review' }}
-                </PrimaryButton>
+                </Button>
 
                 <button
                     type="button"

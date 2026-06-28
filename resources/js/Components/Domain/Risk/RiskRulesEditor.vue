@@ -1,6 +1,5 @@
 <script setup>
 import { ref, watch } from 'vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { Loader2, Save, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -191,7 +190,7 @@ const submit = () => {
             </div>
 
             <div class="flex justify-end border-t border-slate-100 pt-5 dark:border-slate-800">
-                <PrimaryButton
+                <Button
                     type="submit"
                     size="lg"
                     :loading="isUpdating"
@@ -200,7 +199,7 @@ const submit = () => {
                     <Loader2 v-if="isUpdating" class="h-4 w-4 animate-spin" />
                     <Save v-else class="h-4 w-4" />
                     {{ isUpdating ? 'Saving...' : 'Save Rules' }}
-                </PrimaryButton>
+                </Button>
             </div>
         </form>
     </section>

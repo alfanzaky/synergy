@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
 import SymbolSelect from '@/Components/Domain/Trade/SymbolSelect.vue';
 import { useManualTradeForm } from '@/Composables/useManualTradeForm';
@@ -388,14 +387,14 @@ const {
                     {{ cancelLabel }}
                 </button>
 
-                <PrimaryButton
+                <Button
                     type="submit"
                     class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
                     :disabled="form.processing"
                 >
                     <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                     <span>{{ form.processing ? 'Saving Trade...' : submitLabel }}</span>
-                </PrimaryButton>
+                </Button>
             </div>
         </div>
     </form>

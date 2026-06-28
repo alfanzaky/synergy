@@ -1,6 +1,5 @@
 <script setup>
 import FilterBar from '@/Components/Shared/FilterBar.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { Link } from '@inertiajs/vue3';
 import { DatabaseZap, Plus } from 'lucide-vue-next';
 
@@ -39,20 +38,20 @@ defineEmits(['apply', 'reset']);
         </div>
 
         <div v-if="portfolio" class="flex shrink-0 items-center gap-3">
-            <PrimaryButton
+            <Button
                 :href="route('symbols.specs.create', { portfolio_id: portfolio.id })"
                 variant="secondary"
             >
                 <Plus class="h-4 w-4" :stroke-width="2.5" />
                 <span>Add Manual Spec</span>
-            </PrimaryButton>
+            </Button>
 
-            <PrimaryButton
+            <Button
                 :href="route('sync.index', { portfolio_id: portfolio.id })"
                 variant="outline"
             >
                 MT5 Sync
-            </PrimaryButton>
+            </Button>
 
             <FilterBar
                 :fields="fields"

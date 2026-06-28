@@ -2,7 +2,6 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
 import { useUiPreferences } from '@/Composables/useUiPreferences';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -113,14 +112,14 @@ const submit = () => {
             </div>
 
             <div class="pt-4">
-                <PrimaryButton
+                <Button
                     variant="none"
                     class="w-full py-4 border-none bg-[var(--ut-accent-color)] text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
                     style="box-shadow: 0 22px 45px -18px rgba(var(--ut-accent-rgb), 0.72);"
                     :loading="form.processing"
                 >
                     Create Free Account
-                </PrimaryButton>
+                </Button>
             </div>
         </form>
 

@@ -1,6 +1,5 @@
 <script setup>
 import FormInput from '@/Components/Common/FormInput.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
@@ -67,9 +66,9 @@ const updatePassword = () => {
             />
 
             <div class="flex items-center gap-4 pt-2">
-                <PrimaryButton size="lg" :disabled="form.processing" :loading="form.processing">
+                <Button size="lg" :disabled="form.processing" :loading="form.processing">
                     Update Password
-                </PrimaryButton>
+                </Button>
 
                 <Transition
                     enter-active-class="transition ease-out duration-200"

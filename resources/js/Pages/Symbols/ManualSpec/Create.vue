@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 const props = defineProps({
     portfolios: { type: Array, default: () => [] },
     initial: { type: Object, default: () => ({}) },
@@ -173,9 +172,9 @@ const submit = () => {
                                 <h3 class="text-base font-bold text-gray-900 dark:text-white">Contract and tick settings</h3>
                                 <p class="mt-0.5 text-xs text-gray-400 dark:text-slate-500">These values drive manual PnL calculation.</p>
                             </div>
-                            <PrimaryButton type="button" class="inline-flex items-center justify-center rounded-xl bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-amber-600 transition hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20" @click="applyGoldPreset">
+                            <Button type="button" class="inline-flex items-center justify-center rounded-xl bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-amber-600 transition hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20" @click="applyGoldPreset">
                                 Gold CFD preset
-                            </PrimaryButton>
+                            </Button>
                         </div>
 
                         <div class="grid gap-4 md:grid-cols-3">
@@ -275,9 +274,9 @@ const submit = () => {
                             Saved specs will be attached to this portfolio and used by manual trade PnL calculation.
                         </p>
 
-                        <PrimaryButton type="submit" :disabled="form.processing" class="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold uppercase tracking-wider flex items-center justify-center transition-colors disabled:opacity-60">
+                        <Button type="submit" :disabled="form.processing" class="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold uppercase tracking-wider flex items-center justify-center transition-colors disabled:opacity-60">
                             {{ form.processing ? 'Saving...' : saveLabel }}
-                        </PrimaryButton>
+                        </Button>
                     </div>
                 </form>
 

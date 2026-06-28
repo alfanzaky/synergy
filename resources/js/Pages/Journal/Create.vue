@@ -5,7 +5,6 @@ import { Head, Link } from '@inertiajs/vue3';
 import TextInput from '@/Components/Common/TextInput.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
 import InputError from '@/Components/Common/InputError.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useJournalForm } from '@/Composables/useJournalForm';
 import JournalTopBar from '@/Components/Domain/Journal/JournalTopBar.vue';
 import JournalTradeDetailPanel from '@/Components/Domain/Journal/JournalTradeDetailPanel.vue';
@@ -593,9 +592,9 @@ onMounted(() => {
                                 <Link :href="route('journal.index')" class="inline-flex h-10 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-xs font-bold uppercase tracking-widest text-gray-700 transition-colors hover:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">
                                     Cancel
                                 </Link>
-                                <PrimaryButton type="submit" class="h-10 justify-center rounded-xl px-4 text-xs font-bold" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                                <Button type="submit" class="h-10 justify-center rounded-xl px-4 text-xs font-bold" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                                     {{ form.processing ? 'Saving...' : activeType.saveLabel }}
-                                </PrimaryButton>
+                                </Button>
                             </div>
                         </div>
                     </div>

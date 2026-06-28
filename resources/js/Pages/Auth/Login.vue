@@ -3,7 +3,6 @@ import Checkbox from '@/Components/Common/Checkbox.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
 import InputLabel from '@/Components/Common/InputLabel.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import TextInput from '@/Components/Common/TextInput.vue';
 import { useLoadingState } from '@/Composables/useLoadingState';
 import { useUiPreferences } from '@/Composables/useUiPreferences';
@@ -104,14 +103,14 @@ const submit = () => {
             </div>
 
             <div class="pt-4">
-                <PrimaryButton
+                <Button
                     variant="none"
                     class="w-full py-4 border-none bg-[var(--ut-accent-color)] text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
                     style="box-shadow: 0 22px 45px -18px rgba(var(--ut-accent-rgb), 0.72);"
                     :loading="form.processing"
                 >
                     Sign In to Dashboard
-                </PrimaryButton>
+                </Button>
             </div>
         </form>
 

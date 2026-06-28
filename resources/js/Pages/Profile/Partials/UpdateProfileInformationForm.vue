@@ -1,6 +1,5 @@
 <script setup>
 import FormInput from '@/Components/Common/FormInput.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 
 defineProps({
@@ -79,9 +78,9 @@ const form = useForm({
             </div>
 
             <div class="flex items-center gap-4 pt-2">
-                <PrimaryButton size="lg" :disabled="form.processing" :loading="form.processing">
+                <Button size="lg" :disabled="form.processing" :loading="form.processing">
                     Save Changes
-                </PrimaryButton>
+                </Button>
 
                 <Transition
                     enter-active-class="transition ease-out duration-200"

@@ -11,7 +11,6 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
 import FormInput from '@/Components/Common/FormInput.vue';
 import Select from '@/Components/Common/Select.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import SymbolSelect from '@/Components/Domain/Trade/SymbolSelect.vue';
 import { useTradeCreatePage } from '@/Composables/useTradeCreatePage';
 
@@ -41,434 +40,379 @@ const {
     <Head title="Add Manual Trade" />
 
     <AuthenticatedLayout>
-        <!-- Compact Header -->
-        <div class="sticky -top-0 sm:-top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-auto sm:h-[72px] py-4 sm:py-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
-            <div class="flex items-center gap-3">
-                <Link 
-                    :href="form.status === 'closed' ? route('trades.history') : route('trades.index')" 
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-400"
-                >
-                    <ChevronLeft class="h-5 w-5" :stroke-width="2" />
-                </Link>
-
-                <div>
-                    <h2 class="text-sm font-bold text-gray-900 dark:text-white leading-none">Add Manual Trade</h2>
-                    <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1.5 leading-none uppercase tracking-widest">Log an open or completed manual trade.</p>
-                </div>
+        <!-- Page Header -->
+        <div class="sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-6 h-[68px] flex items-center gap-3 border-b border-gray-100/80 dark:border-slate-800/80">
+            <Link
+                :href="form.status === 'closed' ? route('trades.history') : route('trades.index')"
+                class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+            >
+                <ChevronLeft class="h-4 w-4" :stroke-width="2.5" />
+            </Link>
+            <div>
+                <h1 class="text-sm font-extrabold text-gray-900 dark:text-white leading-none">Add Manual Trade</h1>
+                <p class="text-[10px] text-gray-400 dark:text-slate-500 font-bold mt-1 leading-none uppercase tracking-widest">Log an open or completed trade</p>
             </div>
         </div>
 
-        <div v-if="!hasPortfolios" class="max-w-xl mx-auto rounded-[32px] border border-dashed border-gray-200 bg-gray-50/80 p-8 text-center dark:border-slate-800 dark:bg-slate-950/60 mt-12">
-            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-300">
+        <!-- Empty State: No Portfolios -->
+        <div v-if="!hasPortfolios" class="max-w-md mx-auto text-center py-16">
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-500 dark:text-indigo-400">
                 <BriefcaseBusiness class="h-7 w-7" />
             </div>
-            <p class="mt-5 text-lg font-bold text-gray-900 dark:text-white">Create a portfolio before logging a manual trade.</p>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-gray-500 dark:text-slate-400">
-                Every manual trade needs one destination portfolio so the entry lands in the right journal, analytics, and history views.
+            <p class="text-base font-extrabold text-gray-900 dark:text-white">No portfolio yet</p>
+            <p class="mt-2 text-sm font-medium text-gray-500 dark:text-slate-400 leading-relaxed">
+                Create a portfolio first so your trade lands in the right journal and analytics.
             </p>
-            <div class="mt-6">
-                <Link
-                    :href="route('portfolios.index')"
-                    class="inline-flex h-11 items-center justify-center rounded-2xl bg-indigo-600 px-6 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
-                >
-                    Open Portfolios
-                </Link>
-            </div>
+            <Link
+                :href="route('portfolios.index')"
+                class="mt-6 inline-flex h-10 items-center gap-2 rounded-2xl bg-indigo-600 px-5 text-xs font-bold text-white hover:bg-indigo-700 transition-colors"
+            >
+                Open Portfolios
+            </Link>
         </div>
 
-        <!-- Main Form Grid Layout -->
+        <!-- Main Form Grid -->
         <div v-else class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 items-start">
-            <!-- Left: Form Panel -->
-            <form @submit.prevent="submit" class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white">Trade Details</h3>
-                    <p class="text-xs text-gray-400 dark:text-slate-500 mt-0.5">Input details for manual trade execution.</p>
-                </div>
 
-                <!-- Error Messages Panel -->
-                <div v-if="form.hasErrors" class="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 dark:border-rose-500/20 dark:bg-rose-500/10">
-                    <div class="flex items-start gap-3">
-                        <div class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-white text-rose-500 shadow-sm dark:bg-slate-950/70">
-                            <ShieldCheck class="h-4 w-4 text-rose-500" />
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-rose-700 dark:text-rose-300">The trade still needs a few fixes before it can be saved.</p>
-                            <ul class="mt-2 space-y-1 text-xs font-medium text-rose-600 dark:text-rose-200">
-                                <li v-for="message in errorMessages" :key="message">{{ message }}</li>
-                            </ul>
-                        </div>
+            <!-- Left: Form Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 space-y-6">
+
+                <!-- Validation Errors -->
+                <div v-if="form.hasErrors" class="flex items-start gap-3 rounded-2xl bg-rose-50 dark:bg-rose-500/10 px-4 py-3.5">
+                    <ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+                    <div>
+                        <p class="text-xs font-bold text-rose-700 dark:text-rose-300">Please fix the following before saving:</p>
+                        <ul class="mt-1.5 space-y-0.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+                            <li v-for="msg in errorMessages" :key="msg">{{ msg }}</li>
+                        </ul>
                     </div>
                 </div>
 
-                <fieldset :disabled="form.processing" class="space-y-5">
-                    <!-- Row 1: Portfolio & Trade Status -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <Select
-                            id="trade-portfolio"
-                            label="Portfolio"
-                            v-model="form.portfolio_id"
-                            :options="portfolioOptions"
-                            :error="form.errors.portfolio_id"
-                            required
-                        />
+                <form @submit.prevent="submit">
+                    <fieldset :disabled="form.processing" class="space-y-5">
 
-                        <div>
-                            <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
-                            <div class="mt-2 grid grid-cols-2 rounded-2xl bg-gray-50 p-1 dark:bg-slate-950">
-                                <button
-                                    type="button"
-                                    @click="form.status = 'closed'"
-                                    class="rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
-                                    :class="form.status === 'closed'
-                                        ? 'bg-slate-900 text-white shadow-sm dark:bg-slate-800 dark:text-white'
-                                        : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
-                                >
-                                    Closed Trade
-                                </button>
-                                <button
-                                    type="button"
-                                    @click="form.status = 'open'"
-                                    class="rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
-                                    :class="form.status === 'open'
-                                        ? 'bg-slate-900 text-white shadow-sm dark:bg-slate-800 dark:text-white'
-                                        : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
-                                >
-                                    Open Trade
-                                </button>
+                        <!-- Row 1: Portfolio + Status -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <Select
+                                id="trade-portfolio"
+                                label="Portfolio"
+                                v-model="form.portfolio_id"
+                                :options="portfolioOptions"
+                                :error="form.errors.portfolio_id"
+                                required
+                            />
+
+                            <div>
+                                <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
+                                <div class="h-14 grid grid-cols-2 rounded-2xl bg-gray-50 dark:bg-slate-800 p-1">
+                                    <button
+                                        type="button"
+                                        @click="form.status = 'closed'"
+                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        :class="form.status === 'closed'
+                                            ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-sm'
+                                            : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
+                                    >Closed</button>
+                                    <button
+                                        type="button"
+                                        @click="form.status = 'open'"
+                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        :class="form.status === 'open'
+                                            ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-sm'
+                                            : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
+                                    >Open</button>
+                                </div>
+                                <InputError :message="form.errors.status" />
                             </div>
-                            <InputError :message="form.errors.status" />
-                        </div>
-                    </div>
-
-                    <!-- Row 2: Symbol, Side, Volume -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <SymbolSelect
-                            v-model="form.symbol"
-                            :options="symbolOptions"
-                            :selected-portfolio-id="form.portfolio_id"
-                            :error="form.errors.symbol"
-                            autofocus
-                        />
-
-                        <div>
-                            <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Side</p>
-                            <div class="mt-2 grid grid-cols-2 rounded-2xl bg-gray-50 p-1 dark:bg-slate-950">
-                                <button
-                                    type="button"
-                                    @click="form.type = 'buy'"
-                                    class="rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
-                                    :class="form.type === 'buy'
-                                        ? 'bg-emerald-100 text-emerald-700 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-400'
-                                        : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
-                                >
-                                    Buy
-                                </button>
-                                <button
-                                    type="button"
-                                    @click="form.type = 'sell'"
-                                    class="rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all"
-                                    :class="form.type === 'sell'
-                                        ? 'bg-rose-100 text-rose-700 shadow-sm dark:bg-rose-500/20 dark:text-rose-400'
-                                        : 'text-gray-400 hover:text-gray-600 dark:text-slate-500 dark:hover:text-slate-300'"
-                                >
-                                    Sell
-                                </button>
-                            </div>
-                            <InputError :message="form.errors.type" />
                         </div>
 
-                        <FormInput
-                            id="trade-volume"
-                            label="Volume"
-                            type="text"
-                            inputmode="decimal"
-                            v-model="form.volume"
-                            :error="form.errors.volume"
-                            placeholder="0.10"
-                            size="sm"
-                            required
-                        />
-                    </div>
+                        <!-- Row 2: Symbol + Side + Volume -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <SymbolSelect
+                                v-model="form.symbol"
+                                :options="symbolOptions"
+                                :selected-portfolio-id="form.portfolio_id"
+                                :error="form.errors.symbol"
+                                autofocus
+                            />
 
-                    <!-- Row 3: Entry Price, Exit Price -->
-                    <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'md:grid-cols-2' : 'md:grid-cols-1'">
-                        <FormInput
-                            id="trade-entry-price"
-                            label="Entry Price"
-                            type="text"
-                            inputmode="decimal"
-                            v-model="form.entry_price"
-                            :error="form.errors.entry_price"
-                            placeholder="2650.50"
-                            size="sm"
-                            required
-                        />
+                            <div>
+                                <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Side</p>
+                                <div class="h-14 grid grid-cols-2 rounded-2xl bg-gray-50 dark:bg-slate-800 p-1">
+                                    <button
+                                        type="button"
+                                        @click="form.type = 'buy'"
+                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        :class="form.type === 'buy'
+                                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
+                                            : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
+                                    >Buy</button>
+                                    <button
+                                        type="button"
+                                        @click="form.type = 'sell'"
+                                        class="rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-200"
+                                        :class="form.type === 'sell'
+                                            ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400'
+                                            : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
+                                    >Sell</button>
+                                </div>
+                                <InputError :message="form.errors.type" />
+                            </div>
 
-                        <FormInput
-                            v-if="form.status === 'closed'"
-                            id="trade-exit-price"
-                            label="Exit Price"
-                            type="text"
-                            inputmode="decimal"
-                            v-model="form.exit_price"
-                            :error="form.errors.exit_price"
-                            placeholder="2660.00"
-                            size="sm"
-                            required
-                        />
-                    </div>
+                            <FormInput
+                                id="trade-volume"
+                                label="Volume"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.volume"
+                                :error="form.errors.volume"
+                                placeholder="0.10"
+                                required
+                            />
+                        </div>
 
-                    <!-- Row 3.5: Commission & Swap (Optional) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" v-if="form.status === 'closed'">
-                        <FormInput
-                            id="trade-commission"
-                            label="Commission (Optional)"
-                            type="text"
-                            inputmode="decimal"
-                            v-model="form.commission"
-                            :error="form.errors.commission"
-                            placeholder="0.00"
-                            size="sm"
-                        />
-                        <FormInput
-                            id="trade-swap"
-                            label="Swap (Optional)"
-                            type="text"
-                            inputmode="decimal"
-                            v-model="form.swap"
-                            :error="form.errors.swap"
-                            placeholder="0.00"
-                            size="sm"
-                        />
-                    </div>
+                        <!-- Row 3: Entry / Exit Price -->
+                        <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'sm:grid-cols-2' : ''">
+                            <FormInput
+                                id="trade-entry-price"
+                                label="Entry Price"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.entry_price"
+                                :error="form.errors.entry_price"
+                                placeholder="2650.50"
+                                required
+                            />
+                            <FormInput
+                                v-if="form.status === 'closed'"
+                                id="trade-exit-price"
+                                label="Exit Price"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.exit_price"
+                                :error="form.errors.exit_price"
+                                placeholder="2660.00"
+                                required
+                            />
+                        </div>
 
-                    <!-- Row 4: Opened At, Closed At -->
-                    <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'md:grid-cols-2' : 'md:grid-cols-1'">
-                        <div>
+                        <!-- Row 4: Commission & Swap (closed only) -->
+                        <div v-if="form.status === 'closed'" class="grid grid-cols-2 gap-4">
+                            <FormInput
+                                id="trade-commission"
+                                label="Commission"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.commission"
+                                :error="form.errors.commission"
+                                placeholder="0.00"
+                            />
+                            <FormInput
+                                id="trade-swap"
+                                label="Swap"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.swap"
+                                :error="form.errors.swap"
+                                placeholder="0.00"
+                            />
+                        </div>
+
+                        <!-- Row 5: Opened / Closed At -->
+                        <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'sm:grid-cols-2' : ''">
                             <FormInput
                                 id="trade-opened-at"
                                 label="Opened At"
                                 type="datetime-local"
                                 v-model="form.opened_at"
                                 :error="form.errors.opened_at"
-                                size="sm"
                             />
-                        </div>
-
-                        <div v-if="form.status === 'closed'">
                             <FormInput
+                                v-if="form.status === 'closed'"
                                 id="trade-closed-at"
                                 label="Closed At"
                                 type="datetime-local"
                                 v-model="form.closed_at"
                                 :error="form.errors.closed_at"
-                                size="sm"
                             />
                         </div>
-                    </div>
 
-                    <!-- Row 5: Notes -->
-                    <FormInput
-                        id="trade-notes"
-                        label="Notes (Optional)"
-                        type="textarea"
-                        v-model="form.notes"
-                        :error="form.errors.notes"
-                        placeholder="Setup context, execution notes, or a reminder for the journal."
-                        rows="4"
-                    />
+                        <!-- Row 6: Notes -->
+                        <FormInput
+                            id="trade-notes"
+                            label="Notes (Optional)"
+                            type="textarea"
+                            v-model="form.notes"
+                            :error="form.errors.notes"
+                            placeholder="Setup context, execution notes, or a reminder for the journal."
+                            rows="3"
+                        />
 
-                    <!-- Fallback Estimate Warning -->
-                    <div v-if="!currentSpec && form.symbol && form.status === 'closed'" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
-                        <div class="flex items-start gap-3">
-                            <div class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-white text-amber-500 shadow-sm dark:bg-slate-950/70">
-                                <TrendingUp class="h-4 w-4 text-amber-500" />
-                            </div>
+                        <!-- Fallback Estimate Warning -->
+                        <div v-if="!currentSpec && form.symbol && form.status === 'closed'" class="flex items-start gap-3 rounded-2xl bg-amber-50 dark:bg-amber-500/10 px-4 py-3.5">
+                            <TrendingUp class="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                             <div>
-                                <p class="text-xs font-bold text-amber-800 dark:text-amber-300">Symbol spec unavailable.</p>
-                                <p class="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
-                                    We don't have the exact contract specification for {{ form.symbol }}. The system will calculate an estimated PnL using a naive 1:1 ratio. To ensure accuracy, sync your portfolio.
+                                <p class="text-xs font-bold text-amber-800 dark:text-amber-300">Symbol spec unavailable</p>
+                                <p class="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-400 leading-relaxed">
+                                    No contract spec for <strong>{{ form.symbol }}</strong>. PnL will be estimated using a naive 1:1 ratio. Sync your portfolio for accuracy.
                                 </p>
                                 <label class="mt-3 flex items-center gap-2 cursor-pointer">
-                                    <input 
-                                        type="checkbox" 
-                                        v-model="form.use_fallback_estimate" 
-                                        class="rounded-md border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                    <input
+                                        type="checkbox"
+                                        v-model="form.use_fallback_estimate"
+                                        class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                                     />
                                     <span class="text-xs font-semibold text-amber-900 dark:text-amber-200">I understand, use estimated PnL</span>
                                 </label>
                                 <InputError :message="form.errors.use_fallback_estimate" class="mt-1" />
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Advanced Override (Closed Only) -->
-                    <div v-if="form.status === 'closed'" class="pt-4 border-t border-gray-100 dark:border-slate-800">
-                        <label class="flex items-center gap-2 cursor-pointer mb-4">
-                            <input 
-                                type="checkbox" 
-                                v-model="form.pnl_overridden" 
-                                class="rounded-md border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
-                            />
-                            <span class="text-xs font-bold text-gray-700 dark:text-slate-300">Override Calculated PnL</span>
-                        </label>
+                        <!-- PnL Override (closed only) -->
+                        <div v-if="form.status === 'closed'" class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-4 space-y-4">
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    v-model="form.pnl_overridden"
+                                    class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                                />
+                                <span class="text-xs font-bold text-gray-700 dark:text-slate-300">Override Calculated PnL</span>
+                            </label>
 
-                        <div v-if="form.pnl_overridden" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 dark:bg-slate-950 p-4 rounded-2xl">
-                            <FormInput
-                                id="trade-override-pnl"
-                                label="Final Net PnL"
-                                type="text"
-                                inputmode="decimal"
-                                v-model="form.profit_loss_override"
-                                :error="form.errors.profit_loss_override"
-                                placeholder="-150.50"
-                                size="sm"
-                            />
-                            <FormInput
-                                id="trade-override-reason"
-                                label="Reason for Override"
-                                type="text"
-                                v-model="form.pnl_override_reason"
-                                :error="form.errors.pnl_override_reason"
-                                placeholder="Slippage, split, partial close..."
-                                size="sm"
-                            />
+                            <div v-if="form.pnl_overridden" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <FormInput
+                                    id="trade-override-pnl"
+                                    label="Final Net PnL"
+                                    type="text"
+                                    inputmode="decimal"
+                                    v-model="form.profit_loss_override"
+                                    :error="form.errors.profit_loss_override"
+                                    placeholder="-150.50"
+                                />
+                                <FormInput
+                                    id="trade-override-reason"
+                                    label="Reason"
+                                    type="text"
+                                    v-model="form.pnl_override_reason"
+                                    :error="form.errors.pnl_override_reason"
+                                    placeholder="Slippage, partial close..."
+                                />
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Actions -->
+                    <div class="flex items-center justify-between gap-4 mt-6">
+                        <span class="flex items-center gap-1.5 text-xs text-gray-400 dark:text-slate-500">
+                            <ShieldCheck class="h-3.5 w-3.5 text-emerald-500" />
+                            {{ redirectHint }}
+                        </span>
+                        <div class="flex items-center gap-3">
+                            <Link
+                                :href="form.status === 'closed' ? route('trades.history') : route('trades.index')"
+                                class="inline-flex h-10 items-center rounded-2xl bg-gray-100 dark:bg-slate-800 px-5 text-xs font-bold text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+                            >
+                                Cancel
+                            </Link>
+                            <Button
+                                type="submit"
+                                size="md"
+                                :disabled="submitDisabled"
+                                :loading="form.processing"
+                            >
+                                {{ form.processing ? 'Saving...' : (form.status === 'closed' ? 'Save Closed Trade' : 'Save Open Trade') }}
+                            </Button>
                         </div>
                     </div>
-                </fieldset>
+                </form>
+            </div>
 
-                <!-- Actions Footer -->
-                <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-gray-100 dark:border-slate-800">
-                    <div class="flex items-center gap-2 text-xs text-gray-400 dark:text-slate-500">
-                        <ShieldCheck class="w-4 h-4 text-emerald-500" />
-                        <span>{{ redirectHint }}</span>
-                    </div>
-
-                    <div class="flex items-center gap-3 justify-end">
-                        <Link
-                            :href="form.status === 'closed' ? route('trades.history') : route('trades.index')"
-                            class="inline-flex h-11 items-center justify-center rounded-2xl bg-gray-150 hover:bg-gray-200 text-gray-600 text-xs font-bold uppercase tracking-wider px-6 transition-colors dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300"
-                        >
-                            Cancel
-                        </Link>
-
-                        <PrimaryButton
-                            type="submit"
-                            size="lg"
-                            :disabled="submitDisabled"
-                            :loading="form.processing"
-                        >
-                            {{ form.processing ? 'Saving...' : (form.status === 'closed' ? 'Save Closed Trade' : 'Save Open Trade') }}
-                        </PrimaryButton>
-                    </div>
-                </div>
-            </form>
-
-            <!-- Right: Live Summary Panel -->
-            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-200 dark:border-slate-800 p-6 shadow-sm space-y-6 lg:sticky lg:top-24">
+            <!-- Right: Live Summary -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 space-y-5 lg:sticky lg:top-24">
                 <div>
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white">Summary</h3>
-                    <p class="text-xs text-gray-400 dark:text-slate-500 mt-0.5">Real-time trade contract preview.</p>
+                    <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Summary</h3>
+                    <p class="text-xs text-gray-400 dark:text-slate-500 mt-0.5">Live trade preview</p>
                 </div>
 
-                <div class="bg-gray-50 dark:bg-slate-950/60 rounded-2xl p-5 border border-gray-100/50 dark:border-slate-850/50 space-y-4">
-                    <!-- Symbol, Status & Side -->
-                    <div class="flex justify-between items-center pb-4 border-b border-gray-100 dark:border-slate-850">
-                        <div>
-                            <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500">Asset</span>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">
-                                    {{ form.symbol || '—' }}
-                                </div>
-                                <span v-if="form.symbol" 
-                                    class="text-[9px] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider"
-                                    :class="currentSpec ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300'"
-                                >
-                                    {{ currentSpec ? currentSpec.confidence : 'estimated' }}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="text-right mr-2">
-                                <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 block">Status</span>
-                                <span class="text-xs font-bold text-gray-900 dark:text-white capitalize">
-                                    {{ form.status }}
-                                </span>
-                            </div>
-
-                            <div class="text-right">
-                                <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500 block">Side</span>
-                                <span 
-                                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border mt-1"
-                                    :class="form.type === 'buy'
-                                        ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30'
-                                        : 'bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/30'"
-                                >
-                                    <component :is="form.type === 'buy' ? TrendingUp : TrendingDown" class="w-3.5 h-3.5" />
-                                    {{ form.type }}
-                                </span>
-                            </div>
+                <!-- Asset + Side -->
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Asset</span>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide leading-none">
+                                {{ form.symbol || '—' }}
+                            </span>
+                            <span
+                                v-if="form.symbol"
+                                class="self-center text-[9px] font-bold px-1.5 py-0.5 rounded-lg uppercase tracking-wider"
+                                :class="currentSpec
+                                    ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
+                                    : 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300'"
+                            >
+                                {{ currentSpec ? currentSpec.confidence : 'est.' }}
+                            </span>
                         </div>
                     </div>
-
-                    <!-- Volume, Entry & Exit Price -->
-                    <div 
-                        class="grid gap-4 pb-4 border-b border-gray-100 dark:border-slate-850"
-                        :class="form.status === 'closed' ? 'grid-cols-3' : 'grid-cols-2'"
+                    <span
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider mt-1"
+                        :class="form.type === 'buy'
+                            ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                            : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400'"
                     >
-                        <div>
-                            <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500">Volume</span>
-                            <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-0.5">
-                                {{ form.volume || '0.00' }}
-                            </div>
-                        </div>
+                        <component :is="form.type === 'buy' ? TrendingUp : TrendingDown" class="h-3 w-3" />
+                        {{ form.type }}
+                    </span>
+                </div>
 
-                        <div>
-                            <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500">Entry Price</span>
-                            <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-0.5">
-                                {{ form.entry_price || '0.00' }}
-                            </div>
-                        </div>
-
-                        <div v-if="form.status === 'closed'">
-                            <span class="text-[9px] uppercase tracking-widest font-bold text-gray-400 dark:text-slate-500">Exit Price</span>
-                            <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-0.5">
-                                {{ form.exit_price || '0.00' }}
-                            </div>
-                        </div>
+                <!-- Stat Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
+                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Volume</span>
+                        <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.volume || '—' }}</div>
                     </div>
-
-                    <!-- Estimated PnL (only if closed) -->
-                    <div v-if="form.status === 'closed'" class="pb-4 border-b border-gray-100 dark:border-slate-850 pt-1 space-y-2">
-                        <div class="flex justify-between items-center text-xs font-semibold text-gray-500 dark:text-slate-400">
-                            <span class="text-[9px] uppercase tracking-widest font-bold text-slate-400 dark:text-slate-500">Net Profit/Loss</span>
-                            <div class="flex flex-col items-end">
-                                <span 
-                                    class="text-sm font-black font-mono"
-                                    :class="form.pnl_overridden 
-                                        ? (Number(form.profit_loss_override) >= 0 ? 'text-emerald-500' : 'text-rose-500')
-                                        : (estimatedPnl === null ? 'text-gray-900 dark:text-white' : (estimatedPnl >= 0 ? 'text-emerald-500' : 'text-rose-500'))"
-                                >
-                                    <template v-if="form.pnl_overridden && form.profit_loss_override">
-                                        {{ Number(form.profit_loss_override) >= 0 ? '+' : '' }}{{ Number(form.profit_loss_override).toFixed(2) }}
-                                    </template>
-                                    <template v-else>
-                                        {{ estimatedPnl === null ? '—' : (estimatedPnl >= 0 ? '+' : '') + estimatedPnl.toFixed(2) }}
-                                    </template>
-                                </span>
-                                <span v-if="form.pnl_overridden" class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">Overridden</span>
-                            </div>
-                        </div>
+                    <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
+                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Entry</span>
+                        <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.entry_price || '—' }}</div>
                     </div>
-
-                    <!-- Portfolio -->
-                    <div class="flex justify-between items-center text-xs font-semibold text-gray-500 dark:text-slate-400 pt-1">
-                        <span class="text-[9px] uppercase tracking-widest font-bold text-slate-400 dark:text-slate-500">Destination</span>
-                        <span class="text-gray-900 dark:text-white text-xs font-bold">{{ selectedPortfolio?.name || '—' }}</span>
+                    <div v-if="form.status === 'closed'" class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
+                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Exit</span>
+                        <div class="text-sm font-extrabold text-gray-900 dark:text-white font-mono mt-1">{{ form.exit_price || '—' }}</div>
                     </div>
+                    <div class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-3">
+                        <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Status</span>
+                        <div class="text-sm font-extrabold text-gray-900 dark:text-white capitalize mt-1">{{ form.status }}</div>
+                    </div>
+                </div>
+
+                <!-- Net PnL (closed only) -->
+                <div v-if="form.status === 'closed'" class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 px-4 py-4">
+                    <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Net P&L</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span
+                            class="text-xl font-black font-mono"
+                            :class="form.pnl_overridden
+                                ? (Number(form.profit_loss_override) >= 0 ? 'text-emerald-500' : 'text-rose-500')
+                                : (estimatedPnl === null ? 'text-gray-900 dark:text-white' : estimatedPnl >= 0 ? 'text-emerald-500' : 'text-rose-500')"
+                        >
+                            <template v-if="form.pnl_overridden && form.profit_loss_override">
+                                {{ Number(form.profit_loss_override) >= 0 ? '+' : '' }}{{ Number(form.profit_loss_override).toFixed(2) }}
+                            </template>
+                            <template v-else>
+                                {{ estimatedPnl === null ? '—' : (estimatedPnl >= 0 ? '+' : '') + estimatedPnl.toFixed(2) }}
+                            </template>
+                        </span>
+                        <span v-if="form.pnl_overridden" class="text-[9px] font-bold text-amber-500 uppercase tracking-widest">overridden</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio destination -->
+                <div class="flex items-center justify-between">
+                    <span class="text-[9px] uppercase tracking-widest font-black text-gray-400 dark:text-slate-500">Portfolio</span>
+                    <span class="text-xs font-bold text-gray-900 dark:text-white">{{ selectedPortfolio?.name || '—' }}</span>
                 </div>
             </div>
+
         </div>
     </AuthenticatedLayout>
 </template>

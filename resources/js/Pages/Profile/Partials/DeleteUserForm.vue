@@ -1,8 +1,6 @@
 <script setup>
 import FormInput from '@/Components/Common/FormInput.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import Modal from '@/Components/Common/Modal.vue';
-import SecondaryButton from '@/Components/Common/SecondaryButton.vue';
 import { useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
 
@@ -41,9 +39,9 @@ const closeModal = () => {
             Before deleting your account, please download any data or information that you wish to retain.
         </p>
 
-        <PrimaryButton variant="danger" size="lg" @click="confirmUserDeletion">
+        <Button variant="danger" size="lg" @click="confirmUserDeletion">
             Delete Account
-        </PrimaryButton>
+        </Button>
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
             <div class="p-8 space-y-6">
@@ -70,18 +68,18 @@ const closeModal = () => {
                 />
 
                 <div class="flex items-center justify-end gap-3 pt-2 border-t border-gray-100 dark:border-slate-800">
-                    <SecondaryButton @click="closeModal">
+                    <Button variant="secondary" @click="closeModal">
                         Cancel
-                    </SecondaryButton>
+                    </Button>
 
-                    <PrimaryButton
+                    <Button
                         variant="danger"
                         :loading="form.processing"
                         :disabled="form.processing"
                         @click="deleteUser"
                     >
                         Yes, Delete My Account
-                    </PrimaryButton>
+                    </Button>
                 </div>
             </div>
         </Modal>

@@ -9,8 +9,6 @@ import AddWatchlistModal from './AddWatchlistModal.vue';
 // Global Components
 import Table from '@/Components/Common/Table.vue';
 import StatCard from '@/Components/Common/StatCard.vue';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
-import DangerButton from '@/Components/Common/DangerButton.vue';
 
 const props = defineProps({
     watchlists: {
@@ -115,12 +113,12 @@ const formatDate = (dateString) => {
             <!-- ═══════════════════════════════════════════════════════════ -->
             <div class="w-[300px] lg:w-[350px] flex-shrink-0 flex flex-col bg-white dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 overflow-hidden">
                 <div class="p-4 border-b border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-800/50">
-                    <PrimaryButton @click="showAddListModal = true" class="w-full justify-center py-2.5">
+                    <Button @click="showAddListModal = true" class="w-full justify-center py-2.5">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
                         </svg>
                         New Watchlist
-                    </PrimaryButton>
+                    </Button>
                 </div>
 
                 <div class="flex-1 overflow-y-auto p-3 space-y-1 custom-scrollbar">
@@ -270,9 +268,9 @@ const formatDate = (dateString) => {
                                             </option>
                                         </template>
                                     </select>
-                                    <DangerButton @click="deleteItem(selectedWatchlist.id, item.id)" class="py-1 px-3 text-[10px] tracking-tighter uppercase font-black">
+                                    <Button variant="danger" @click="deleteItem(selectedWatchlist.id, item.id)" class="py-1 px-3 text-[10px] tracking-tighter uppercase font-black">
                                         Remove
-                                    </DangerButton>
+                                    </Button>
                                 </div>
                             </td>
                         </template>

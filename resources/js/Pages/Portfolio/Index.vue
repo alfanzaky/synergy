@@ -2,7 +2,6 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
-import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import { useFormatter } from '@/Composables/useFormatter';
 import { Wallet } from 'lucide-vue-next';
 import AddPortfolioModal from '@/Components/Domain/Portfolio/AddPortfolioModal.vue';
@@ -117,12 +116,12 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <PrimaryButton 
+            <Button 
                 @click="openAddPortfolioModal"
                 class="h-10 px-5"
             >
                 New Portfolio
-            </PrimaryButton>
+            </Button>
         </div>
 
         <!-- Portfolio Grid (Removing max-w limit to match Dashboard) -->
