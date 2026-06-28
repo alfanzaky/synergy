@@ -159,9 +159,8 @@ const closeBrokerTimezoneWelcome = () => {
 </script>
 
 <template>
-    <Head title="Dashboard" />
-
     <AuthenticatedLayout>
+        <Head title="Dashboard" />
         <!-- Tabs Navigation -->
         <DashboardTopBar
             v-model="activeTab"

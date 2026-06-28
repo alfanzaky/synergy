@@ -22,9 +22,9 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Welcome" />
-
     <div class="min-h-screen bg-slate-950 text-slate-300 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+        <Head title="Welcome" />
+        
         <!-- Navigation -->
         <nav class="absolute top-0 w-full z-50 px-6 py-8 lg:px-12">
             <div class="max-w-7xl mx-auto flex items-center justify-between">

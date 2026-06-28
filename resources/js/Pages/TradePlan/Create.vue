@@ -11,9 +11,8 @@ defineProps({
 </script>
 
 <template>
-    <Head title="New Trade Plan" />
-
     <AuthenticatedLayout>
+        <Head title="New Trade Plan" />
         <TradePlanTopBar
             title="New Trade Plan"
             subtitle="Answer each question carefully. The planner will guide your decision step by step."

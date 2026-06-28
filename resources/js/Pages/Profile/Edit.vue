@@ -17,9 +17,8 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Profile Settings" />
-
     <AuthenticatedLayout>
+        <Head title="Profile Settings" />
         <div class="space-y-8 pb-16 max-w-full w-full mx-auto">
             
             <!-- Standardized Header with Glassmorphism -->

@@ -39,9 +39,8 @@ const {
 </script>
 
 <template>
-    <Head title="Add Manual Trade" />
-
     <AuthenticatedLayout>
+        <Head title="Add Manual Trade" />
         <!-- Page Header -->
         <div class="sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-6 h-[68px] flex items-center gap-3 border-b border-gray-100/80 dark:border-slate-800/80">
             <Link

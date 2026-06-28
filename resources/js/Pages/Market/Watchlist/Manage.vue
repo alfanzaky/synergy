@@ -68,9 +68,8 @@ const formatDate = (dateString) => {
 </script>
 
 <template>
-    <Head title="Manage Watchlists" />
-
     <AuthenticatedLayout>
+        <Head title="Manage Watchlists" />
         <!-- ─────────────────────────────────────────────────────────────── -->
         <!-- STICKY HEADER (Glassmorphism)                                 -->
         <!-- ─────────────────────────────────────────────────────────────── -->

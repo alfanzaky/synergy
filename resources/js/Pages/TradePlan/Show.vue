@@ -62,9 +62,8 @@ const cancel = () => {
 </script>
 
 <template>
-    <Head :title="`${plan.symbol} — Trade Plan`" />
-
     <AuthenticatedLayout>
+        <Head :title="`${plan.symbol} — Trade Plan`" />
         <div class="space-y-6 mt-6">
             <!-- Header section -->
             <section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">

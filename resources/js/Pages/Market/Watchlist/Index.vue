@@ -70,9 +70,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Watchlist" />
-
     <AuthenticatedLayout>
+        <Head title="Watchlist" />
         <!-- ─────────────────────────────────────────────────────────────── -->
         <!-- HEADER GLOBAL (Konsisten dengan Dashboard)                     -->
         <!-- ─────────────────────────────────────────────────────────────── -->

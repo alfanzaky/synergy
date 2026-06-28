@@ -12,9 +12,8 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Edit Trade Plan" />
-
     <AuthenticatedLayout>
+        <Head title="Edit Trade Plan" />
         <TradePlanTopBar
             title="Edit Trade Plan"
             subtitle="Refine your setup before execution."

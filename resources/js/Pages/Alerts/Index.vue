@@ -5,9 +5,8 @@ import { BellRing } from 'lucide-vue-next';
 </script>
 
 <template>
-    <Head title="Alerts" />
-
     <AuthenticatedLayout>
+        <Head title="Alerts" />
         <div class="text-center py-12">
             <h1 class="text-2xl font-bold text-gray-900 mb-4">Price Alerts</h1>
             <p class="text-gray-600 mb-8">Coming soon</p>

@@ -257,9 +257,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head :title="activeType.title" />
-
     <AuthenticatedLayout>
+        <Head :title="activeType.title" />
+
         <JournalTopBar
             :title="activeType.title"
             :subtitle="activeType.subtitle"

@@ -99,9 +99,8 @@ const {
 </script>
 
 <template>
-    <Head title="Symbols" />
-
     <AuthenticatedLayout>
+        <Head title="Symbols" />
         <div class="space-y-6">
             <SymbolCenterHeader
                 :portfolio="portfolio"

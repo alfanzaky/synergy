@@ -54,9 +54,8 @@ const brokerTimeStatusClass = (status) => ({
 </script>
 
 <template>
-    <Head title="MT5 Diagnostics" />
-
     <AuthenticatedLayout>
+        <Head title="MT5 Diagnostics" />
         <div class="space-y-6">
             <div class="sticky -top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-[72px] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-3">

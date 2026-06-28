@@ -83,9 +83,8 @@ const triggerPreview = (plan) => {
 </script>
 
 <template>
-    <Head title="Trade Planner" />
-
     <AuthenticatedLayout>
+        <Head title="Trade Planner" />
         <TradePlanTopBar
             title="Trade Planner"
             subtitle="Plan before you trade. Better miss a trade than lose capital."

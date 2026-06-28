@@ -206,9 +206,8 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head title="Edit Journal Review" />
-
     <AuthenticatedLayout>
+        <Head title="Edit Journal Review" />
         <JournalTopBar
             title="Edit Trade Review"
             subtitle="Capture the setup, emotion, mistake, and lesson behind this trade."

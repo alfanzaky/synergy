@@ -68,9 +68,8 @@ const {
 </script>
 
 <template>
-    <Head title="MT5 Connection Center" />
-
     <AuthenticatedLayout>
+        <Head title="MT5 Connection Center" />
         <div class="mx-auto w-full max-w-full space-y-6">
             <SyncPageHeader
                 :has-portfolio="hasPortfolio"

@@ -68,9 +68,8 @@ const handleUpdateProfile = async (payload) => {
 </script>
 
 <template>
-    <Head title="Risk Management" />
-
     <AuthenticatedLayout>
+        <Head title="Risk Management" />
         <div class="space-y-6">
             <RiskManagementHeader
                 :portfolio="currentPortfolio"

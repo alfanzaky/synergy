@@ -100,9 +100,9 @@ const entriesQueryParams = computed(() => {
 </script>
 
 <template>
-    <Head title="Trading Journal" />
-
     <AuthenticatedLayout>
+        <Head title="Trading Journal" />
+
         <JournalTopBar
             title="Review Center"
             subtitle="Use this page to review closed trades, write daily process notes, and find the mistakes that keep repeating."

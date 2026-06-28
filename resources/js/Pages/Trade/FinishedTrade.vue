@@ -52,9 +52,8 @@ const finishedTradeFilterFields = [
 </script>
 
 <template>
-  <Head title="Finished Trades" />
-
-  <AuthenticatedLayout>
+    <AuthenticatedLayout>
+        <Head title="Finished Trades" />
     <div class="space-y-6">
       <div class="sticky -top-6 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl -mx-6 -mt-6 mb-8 px-4 sm:px-6 h-[72px] shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100 dark:border-slate-800 flex items-center justify-between transition-all duration-300">
         <div class="flex items-center gap-3">
