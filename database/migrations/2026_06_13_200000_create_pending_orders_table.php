@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('pending_orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('portfolio_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->string('ticket', 50)->index();
             $table->string('symbol', 20)->index();
             $table->string('type', 30); // buy_limit, sell_limit, buy_stop, sell_stop, buy_stop_limit, sell_stop_limit

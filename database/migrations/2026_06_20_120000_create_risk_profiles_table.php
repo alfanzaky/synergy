@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('risk_profiles', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
 
             $table->string('name', 100)->nullable();
 

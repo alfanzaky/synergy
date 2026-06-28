@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('portfolio_financial_snapshots', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
 
             // Snapshot Data
             $table->decimal('balance', 15, 2);

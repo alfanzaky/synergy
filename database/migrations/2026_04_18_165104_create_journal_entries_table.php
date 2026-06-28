@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('journal_entries', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->foreignId('trade_id')->nullable()->constrained()->onDelete('set null');
             $table->date('entry_date')->index();
             $table->string('title');

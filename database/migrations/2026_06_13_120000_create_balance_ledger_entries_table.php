@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('balance_ledger_entries', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->foreignId('trade_id')->nullable()->constrained()->nullOnDelete();
             $table->decimal('delta', 15, 2);
             $table->decimal('balance_before', 15, 2)->nullable();

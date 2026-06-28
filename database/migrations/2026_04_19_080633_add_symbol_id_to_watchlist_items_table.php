@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::table('watchlist_items', function (Blueprint $table) {
             // Tambah kolom sebagai nullable dulu untuk migrasi data
-            $table->foreignId('symbol_id')->after('watchlist_id')->nullable()->constrained('symbols')->onDelete('cascade');
+            $table->foreignId('symbol_id')->after('watchlist_id')->nullable()->constrained('symbols')->restrictOnDelete();
         });
 
         // Migrasi Data: Pindahkan string "symbol" ke tabel "symbols"
@@ -43,6 +43,9 @@ return new class extends Migration
 
             // Sekarang aman untuk menghapus unique constraint lama
             $table->dropUnique(['watchlist_id', 'symbol']);
+
+            // Hapus index biasa
+            $table->dropIndex(['symbol']);
 
             // Hapus kolom lama
             $table->dropColumn('symbol');

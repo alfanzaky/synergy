@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('trade_plans', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->foreignId('trade_id')->nullable()->constrained()->nullOnDelete();
 
             // Trade setup details

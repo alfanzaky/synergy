@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('broker_time_observations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->timestamp('observed_at_utc')->index();
             $table->string('source')->default('mt5_ea');
             $table->string('event_type')->nullable()->index();

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('broker_transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->string('external_id')->unique();
             $table->string('type');
             $table->decimal('amount', 15, 2);

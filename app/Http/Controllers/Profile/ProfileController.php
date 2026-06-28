@@ -41,9 +41,6 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit');
     }
 
-    /**
-     * Delete the user's account.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validate([
@@ -52,7 +49,17 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Prevent deletion if user has actual financial data.
+        if ($user->trades()->exists() || $user->portfolios()->where('balance', '>', 0)->exists()) {
+            return back()->withErrors(['user' => 'Akun tidak dapat dihapus karena masih memiliki data transaksi finansial atau saldo aktif.']);
+        }
+
         Auth::logout();
+
+        // Clean up empty portfolios and related data to satisfy restrictOnDelete constraints
+        $user->portfolios()->delete();
+        $user->watchlists()->delete();
+        $user->tradePlans()->delete();
 
         $user->delete();
 

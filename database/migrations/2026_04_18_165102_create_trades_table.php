@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('trades', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('portfolio_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->string('symbol', 20)->index();
             $table->enum('type', ['buy', 'sell']);
             $table->decimal('volume', 15, 8);

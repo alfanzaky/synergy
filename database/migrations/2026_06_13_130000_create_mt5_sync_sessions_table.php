@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('mt5_sync_sessions', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('portfolio_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('portfolio_id')->constrained()->restrictOnDelete();
             $table->string('external_session_id')->nullable()->index();
             $table->string('account_login')->nullable()->index();
             $table->string('server')->nullable()->index();

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('watchlist_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('watchlist_id')->constrained()->onDelete('cascade');
+            $table->foreignId('watchlist_id')->constrained()->restrictOnDelete();
             $table->string('symbol', 20)->index();
             $table->text('notes')->nullable();
             $table->timestamps();
