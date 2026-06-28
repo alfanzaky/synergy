@@ -236,14 +236,10 @@ const estimatedPnl = computed(() => {
                             id="trade-portfolio"
                             label="Portfolio"
                             v-model="form.portfolio_id"
+                            :options="portfolios.map(p => ({ value: p.id, label: p.name }))"
                             :error="form.errors.portfolio_id"
-                            size="sm"
                             required
-                        >
-                            <option v-for="portfolio in portfolios" :key="portfolio.id" :value="portfolio.id">
-                                {{ portfolio.name }}
-                            </option>
-                        </Select>
+                        />
 
                         <div>
                             <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
