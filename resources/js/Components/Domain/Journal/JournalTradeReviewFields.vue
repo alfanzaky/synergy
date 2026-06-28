@@ -36,27 +36,7 @@ const props = defineProps({
 
 const emit = defineEmits(['toggle-mistake-tag']);
 
-const { formatNumber } = useFormatter();
-
-const formatVolume = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return '—';
-    }
-
-    const number = Number(value);
-
-    if (Number.isNaN(number)) {
-        return value;
-    }
-
-    return formatNumber(number, 2);
-};
-
-const tradeOptionLabel = (trade) => {
-    const direction = trade.type ? String(trade.type).toUpperCase() : 'TRADE';
-
-    return `${trade.symbol} · ${direction} · Vol ${formatVolume(trade.volume)} · #${trade.id}`;
-};
+const { formatTradeOptionLabel: tradeOptionLabel } = useFormatter();
 
 const toggleMistakeTag = (tag) => {
     emit('toggle-mistake-tag', tag);

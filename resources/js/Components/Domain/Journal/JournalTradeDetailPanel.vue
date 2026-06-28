@@ -9,7 +9,7 @@ const props = defineProps({
     },
 });
 
-const { formatNumber, formatDateTime: baseFormatDateTime } = useFormatter();
+const { formatNumber, formatDateTime: baseFormatDateTime, formatVolume, formatDirection } = useFormatter();
 
 const formatFallback = (value, fallback = '—') => {
     if (value === null || value === undefined || value === '') {
@@ -21,8 +21,6 @@ const formatFallback = (value, fallback = '—') => {
 
 const formatPrice = (value) => formatNumber(value, 5);
 const formatMoney = (value) => formatNumber(value, 2);
-const formatVolume = (value) => formatNumber(value, 2);
-const formatDirection = (value) => (value ? String(value).toUpperCase() : 'TRADE');
 const formatDateTime = (value) => {
     if (!value) {
         return '—';

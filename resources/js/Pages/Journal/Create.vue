@@ -9,6 +9,7 @@ import { useJournalForm } from '@/Composables/useJournalForm';
 import JournalTopBar from '@/Components/Domain/Journal/JournalTopBar.vue';
 import JournalTradeDetailPanel from '@/Components/Domain/Journal/JournalTradeDetailPanel.vue';
 import Badge from '@/Components/Common/Badge.vue';
+import Button from '@/Components/Common/Button.vue';
 import { useFormatter } from '@/Composables/useFormatter';
 
 const props = defineProps({
@@ -134,16 +135,9 @@ const selectedTrade = computed(() => {
 const hasSelectedTrade = computed(() => form.type === 'trade_review' && selectedTrade.value);
 const activeType = computed(() => typeOptions.find((type) => type.value === form.type) ?? typeOptions[0]);
 
-const { formatNumber } = useFormatter();
+const { formatNumber, formatPrice, formatVolume, formatDirection, formatTradeOptionLabel: tradeOptionLabel } = useFormatter();
 
-const formatPrice = (value) => formatNumber(value, 5);
 const formatMoney = (value) => formatNumber(value, 2);
-const formatVolume = (value) => formatNumber(value, 2);
-const formatDirection = (value) => (value ? String(value).toUpperCase() : 'TRADE');
-
-const tradeOptionLabel = (trade) => (
-    `${trade.symbol} · ${formatDirection(trade.type)} · Vol ${formatVolume(trade.volume)} · #${trade.id}`
-);
 
 const tradeDirectionVariant = computed(() => {
     if (selectedTrade.value?.type === 'buy') {

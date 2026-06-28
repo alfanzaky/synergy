@@ -113,6 +113,15 @@ export function useFormatter() {
         return `${sign}${formatCurrency(Math.abs(v), currencyCode)}`;
     };
 
+    const formatVolume = (val) => formatNumber(val, 2);
+
+    const formatDirection = (val) => (val ? String(val).toUpperCase() : 'TRADE');
+
+    const formatTradeOptionLabel = (trade) => {
+        if (!trade) return 'No trade selected';
+        return `${trade.symbol} · ${formatDirection(trade.type)} · Vol ${formatVolume(trade.volume)} · #${trade.id}`;
+    };
+
     return {
         formatPrice,
         formatCurrency,
@@ -120,6 +129,9 @@ export function useFormatter() {
         formatChangePercent,
         formatNumber,
         formatPnl,
+        formatVolume,
+        formatDirection,
+        formatTradeOptionLabel,
         ensureString,
         displayTimezone,
     };
