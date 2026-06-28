@@ -4,6 +4,8 @@ import { useDarkMode } from '@/Composables/useDarkMode';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, LayoutGrid, Clock, TrendingUp } from 'lucide-vue-next';
 import Table from '@/Components/Common/Table.vue';
 import PremiumTooltip from '@/Components/Common/PremiumTooltip.vue';
+import Button from '@/Components/Common/Button.vue';
+import Badge from '@/Components/Common/Badge.vue';
 
 const props = defineProps({
     events: {
@@ -196,25 +198,25 @@ const labelColumnHeader = computed(() =>
                     </h2>
                     <!-- Navigation -->
                     <div class="flex items-center bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-2xl overflow-hidden p-1 shadow-sm">
-                        <button class="p-2 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-500 rounded-xl transition-colors" @click="prev">
+                        <Button variant="ghost" size="icon" @click="prev">
                             <ChevronLeft class="w-5 h-5" />
-                        </button>
-                        <button class="p-2 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-500 rounded-xl transition-colors" @click="next">
+                        </Button>
+                        <Button variant="ghost" size="icon" @click="next">
                             <ChevronRight class="w-5 h-5" />
-                        </button>
+                        </Button>
                     </div>
                 </div>
 
                 <!-- Timezone and basis subtitle -->
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/50 px-2.5 py-0.5 rounded-full">
+                    <Badge variant="primary" size="md">
                         <TrendingUp class="w-3 h-3" />
                         {{ basisLabel }}
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full">
+                    </Badge>
+                    <Badge variant="secondary" size="md">
                         <Clock class="w-3 h-3" />
                         {{ displayTimezone }}
-                    </span>
+                    </Badge>
                 </div>
             </div>
 
@@ -222,44 +224,48 @@ const labelColumnHeader = computed(() =>
             <div class="flex flex-wrap items-center gap-3">
                 <!-- Date Basis Segmented Control (triggers real server reload) -->
                 <div class="flex p-1 bg-gray-100/70 dark:bg-slate-950/60 rounded-2xl border border-gray-200 dark:border-slate-800">
-                    <button
+                    <Button
+                        type="button"
                         @click="onBasisToggle('opened_at')"
-                        :class="dateBasis === 'opened_at'
-                            ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700'
-                            : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-2xs font-black uppercase tracking-wider transition-all"
+                        :variant="dateBasis === 'opened_at' ? 'primary' : 'secondary'"
+                        size="md"
+                        class="px-4 py-1.5"
                         title="Group trades by the date they were opened (entry date)"
                     >
                         Entry Date
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                        type="button"
                         @click="onBasisToggle('closed_at')"
-                        :class="dateBasis === 'closed_at'
-                            ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700'
-                            : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-2xs font-black uppercase tracking-wider transition-all"
+                        :variant="dateBasis === 'closed_at' ? 'primary' : 'secondary'"
+                        size="md"
+                        class="px-4 py-1.5"
                         title="Group trades by the date they were closed (realized PnL date)"
                     >
                         Realized Date
-                    </button>
+                    </Button>
                 </div>
 
                 <!-- Monthly / Yearly View Toggle -->
                 <div class="flex p-1.5 bg-gray-100/50 dark:bg-slate-950/50 rounded-2xl border border-gray-100 dark:border-slate-800">
-                    <button
+                    <Button
+                        type="button"
                         @click="viewType = 'monthly'"
-                        :class="viewType === 'monthly' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                        :variant="viewType === 'monthly' ? 'primary' : 'secondary'"
+                        size="md"
+                        class="uppercase font-black tracking-wider"
                     >
                         <CalendarIcon class="w-3.5 h-3.5" /> Monthly
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                        type="button"
                         @click="viewType = 'yearly'"
-                        :class="viewType === 'yearly' ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-gray-100 dark:border-slate-700' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'"
-                        class="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                        :variant="viewType === 'yearly' ? 'primary' : 'secondary'"
+                        size="md"
+                        class="uppercase font-black tracking-wider"
                     >
                         <LayoutGrid class="w-3.5 h-3.5" /> Yearly
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>
