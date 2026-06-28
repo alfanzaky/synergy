@@ -35,7 +35,7 @@ const appName = 'Synergy';
 </script>
 
 <template>
-  <nav class="h-[60px] lg:h-[70px] bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 z-40 flex-shrink-0 transition-colors duration-300">
+  <nav class="h-[60px] lg:h-[70px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200/50 dark:border-slate-800/50 z-40 flex-shrink-0 transition-colors duration-300">
     <div class="h-full flex items-center justify-between px-5">
       <!-- Left Section -->
       <div class="flex items-center gap-3">

@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --ut-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    --ut-font-family: 'Outfit', Inter, ui-sans-serif, system-ui, sans-serif;
     --ut-font-size: 14px;
     --ut-accent-color: #4f46e5;
     --ut-accent-rgb: 79, 70, 229;
@@ -16,12 +18,12 @@
 @layer base {
     html {
         font-size: var(--ut-font-size, 14px);
-        font-family: var(--ut-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+        font-family: var(--ut-font-family, 'Outfit', Inter, ui-sans-serif, system-ui, sans-serif);
     }
 
     body,
     #app {
-        font-family: var(--ut-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+        font-family: var(--ut-font-family, 'Outfit', Inter, ui-sans-serif, system-ui, sans-serif);
     }
 
     button,
@@ -37,7 +39,7 @@
 html[data-ui-font] body,
 html[data-ui-font] #app,
 html[data-ui-font] #app :where(*):not(code):not(pre):not(kbd):not(samp):not(.font-mono) {
-    font-family: var(--ut-font-family, Inter, ui-sans-serif, system-ui, sans-serif) !important;
+    font-family: var(--ut-font-family, 'Outfit', Inter, ui-sans-serif, system-ui, sans-serif) !important;
 }
 
 html[data-ui-font='mono'] #app :where(code, pre, kbd, samp, .font-mono) {

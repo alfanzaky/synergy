@@ -36,7 +36,7 @@ const {
 <template>
   <aside
     :class="[sidebarOpen ? 'w-72' : 'w-20']"
-    class="h-full bg-gradient-to-b from-slate-900 to-slate-800 dark:from-slate-950 dark:to-slate-900 text-white transition-all duration-500 ease-in-out z-50 flex-shrink-0 border-r border-white/5"
+    class="h-full bg-slate-950/70 backdrop-blur-2xl text-white transition-all duration-500 ease-in-out z-50 flex-shrink-0 border-r border-white/5 shadow-2xl"
   >
     <!-- Portfolio Selector Section -->
     <div class="h-24 flex items-center justify-center border-b border-white/5 px-4 relative portfolio-selector">
