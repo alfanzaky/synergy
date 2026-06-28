@@ -223,7 +223,7 @@ const labelColumnHeader = computed(() =>
             <!-- Right-side controls: Date-Basis Toggle + View Toggle -->
             <div class="flex flex-wrap items-center gap-3">
                 <!-- Date Basis Segmented Control (triggers real server reload) -->
-                <div class="flex p-1 bg-gray-100/70 dark:bg-slate-950/60 rounded-2xl border border-gray-200 dark:border-slate-800">
+                <div class="flex p-1 bg-gray-100/70 dark:bg-slate-950/50 rounded-2xl border border-gray-100 dark:border-slate-800 gap-2">
                     <Button
                         type="button"
                         @click="onBasisToggle('opened_at')"
@@ -247,7 +247,7 @@ const labelColumnHeader = computed(() =>
                 </div>
 
                 <!-- Monthly / Yearly View Toggle -->
-                <div class="flex p-1.5 bg-gray-100/50 dark:bg-slate-950/50 rounded-2xl border border-gray-100 dark:border-slate-800">
+                <div class="flex p-1.5 bg-gray-100/50 dark:bg-slate-950/50 rounded-2xl border border-gray-100 dark:border-slate-800 gap-2">
                     <Button
                         type="button"
                         @click="viewType = 'monthly'"
