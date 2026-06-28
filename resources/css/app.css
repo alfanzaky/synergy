@@ -231,25 +231,6 @@ html[data-accent-color] :is(
 }
 
 @layer utilities {
-    .text-xs {
-        font-size: 0.75rem;
-    }
-    .text-sm {
-        font-size: 0.8rem;
-    }
-    .text-base {
-        font-size: 0.9rem;
-    }
-    .text-lg {
-        font-size: 1rem;
-    }
-    .text-xl {
-        font-size: 1.1rem;
-    }
-    .text-2xl {
-        font-size: 1.25rem;
-    }
-
     @keyframes shimmer {
         100% {
             transform: translateX(100%);
