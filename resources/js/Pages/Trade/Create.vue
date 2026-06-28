@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { 
     ChevronLeft, 
-    Clock3, 
     ShieldCheck, 
     BriefcaseBusiness,
     TrendingUp,
@@ -247,7 +246,7 @@ const estimatedPnl = computed(() => {
                         </Select>
 
                         <div>
-                            <InputLabel value="Trade Status" />
+                            <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Trade Status</p>
                             <div class="mt-2 grid grid-cols-2 rounded-2xl bg-gray-50 p-1 dark:bg-slate-950">
                                 <button
                                     type="button"
@@ -285,7 +284,7 @@ const estimatedPnl = computed(() => {
                         />
 
                         <div>
-                            <InputLabel value="Side" />
+                            <p class="mb-2 ml-1 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-slate-500">Side</p>
                             <div class="mt-2 grid grid-cols-2 rounded-2xl bg-gray-50 p-1 dark:bg-slate-950">
                                 <button
                                     type="button"
