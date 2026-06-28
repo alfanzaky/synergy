@@ -284,7 +284,7 @@ const labelColumnHeader = computed(() =>
                         : 'bg-transparent border-transparent pointer-events-none'
                     ]"
                 >
-                    <span v-if="dayObj.day" class="text-xs font-bold text-slate-400 dark:text-slate-500">{{ dayObj.day }}</span>
+                    <span v-if="dayObj.day" class="text-sm font-bold text-slate-400 dark:text-slate-500">{{ dayObj.day }}</span>
 
                     <!-- Trade Content -->
                     <div v-if="getEventForDate(dayObj.fullDate)" class="mt-auto pt-4 flex flex-col gap-1.5">
@@ -338,7 +338,7 @@ const labelColumnHeader = computed(() =>
                             : ''
                         ]"
                     >
-                        <span class="text-2xs font-bold"
+                        <span class="text-xs font-bold"
                             :class="[
                                 dayObj.day
                                 ? (getEventForDate(dayObj.fullDate)
