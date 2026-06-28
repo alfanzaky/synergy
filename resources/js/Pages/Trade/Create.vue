@@ -1,49 +1,26 @@
 <script setup>
-import { computed } from 'vue';
-import { Head, Link, usePage } from '@inertiajs/vue3';
-import { 
-    ChevronLeft, 
-    ShieldCheck, 
+import { Head, Link } from '@inertiajs/vue3';
+import {
+    ChevronLeft,
+    ShieldCheck,
     BriefcaseBusiness,
     TrendingUp,
     TrendingDown,
 } from 'lucide-vue-next';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { useManualTradeForm } from '@/Composables/useManualTradeForm';
 import InputError from '@/Components/Common/InputError.vue';
 import FormInput from '@/Components/Common/FormInput.vue';
 import Select from '@/Components/Common/Select.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
 import SymbolSelect from '@/Components/Domain/Trade/SymbolSelect.vue';
+import { useTradeCreatePage } from '@/Composables/useTradeCreatePage';
 
 const props = defineProps({
-    portfolios: {
-        type: Array,
-        default: () => [],
-    },
-    symbolSpecs: {
-        type: Object,
-        default: () => ({}),
-    },
-    symbolSpecsExact: {
-        type: Object,
-        default: () => ({
-            portfolio: {},
-            global: {},
-        }),
-    },
-    symbolSpecsCanonical: {
-        type: Object,
-        default: () => ({
-            portfolio: {},
-            global: {},
-        }),
-    },
+    portfolios: { type: Array, default: () => [] },
+    symbolSpecs: { type: Object, default: () => ({}) },
+    symbolSpecsExact: { type: Object, default: () => ({ portfolio: {}, global: {} }) },
+    symbolSpecsCanonical: { type: Object, default: () => ({ portfolio: {}, global: {} }) },
 });
-
-const page = usePage();
-
-const defaultPortfolioId = computed(() => page.props.currentPortfolio?.id ?? props.portfolios[0]?.id ?? null);
 
 const {
     form,
@@ -52,118 +29,12 @@ const {
     errorMessages,
     redirectHint,
     submit,
-} = useManualTradeForm(
-    {
-        portfolios: props.portfolios,
-        defaultPortfolioId: defaultPortfolioId.value,
-    },
-    {
-        success: () => {},
-        cancel: () => {},
-    }
-);
-
-const canonicalizeSymbol = (symbol) => symbol
-    .toUpperCase()
-    .replace(/[._-](M|PRO|I|C|ECN|RAW|STP|STD)$/i, '')
-    .replace(/(M|C)$/i, '');
-
-const resolveSymbolSpec = (symbol, portfolioId) => {
-    if (!symbol) {
-        return null;
-    }
-
-    const symbolKey = symbol.toUpperCase();
-    const canonicalSymbol = canonicalizeSymbol(symbolKey);
-    const portfolioScope = String(portfolioId ?? '');
-
-    return props.symbolSpecsExact?.portfolio?.[portfolioScope]?.[symbolKey]
-        || props.symbolSpecsExact?.global?.[symbolKey]
-        || props.symbolSpecsCanonical?.portfolio?.[portfolioScope]?.[canonicalSymbol]
-        || props.symbolSpecsCanonical?.global?.[canonicalSymbol]
-        || props.symbolSpecs?.[symbolKey]
-        || null;
-};
-
-const currentSpec = computed(() => resolveSymbolSpec(form.symbol, form.portfolio_id));
-
-const symbolOptions = computed(() => {
-    const options = [];
-    const seen = new Set();
-
-    const pushOption = (value, spec, source, sourceLabel, portfolioScope = 0) => {
-        if (!value || seen.has(`${source}:${portfolioScope}:${value}`)) {
-            return;
-        }
-
-        seen.add(`${source}:${portfolioScope}:${value}`);
-
-        options.push({
-            value,
-            label: value,
-            canonical_symbol: spec?.canonical_symbol ?? value,
-            source,
-            source_label: sourceLabel,
-            has_specs: true,
-            spec_id: spec?.id ?? null,
-            portfolio_id: spec?.portfolio_id ?? null,
-            portfolio_scope: portfolioScope,
-            tick_size: spec?.tick_size ?? null,
-            tick_value: spec?.tick_value ?? null,
-            confidence: spec?.confidence ?? 'synced',
-        });
-    };
-
-    Object.entries(props.symbolSpecsExact?.global ?? {}).forEach(([value, spec]) => {
-        pushOption(value, spec, 'global_spec', 'Global specs', 0);
-    });
-
-    Object.entries(props.symbolSpecsExact?.portfolio ?? {}).forEach(([portfolioScope, group]) => {
-        Object.entries(group ?? {}).forEach(([value, spec]) => {
-            pushOption(value, spec, 'broker_spec', 'Broker specs', portfolioScope);
-        });
-    });
-
-    return options.sort((a, b) => {
-        const priority = { broker_spec: 0, global_spec: 1 };
-
-        return (priority[a.source] ?? 9) - (priority[b.source] ?? 9)
-            || String(a.value).localeCompare(String(b.value));
-    });
-});
-
-const submitDisabled = computed(() => form.processing
-    || (form.status === 'closed' && form.symbol && !currentSpec.value && !form.use_fallback_estimate));
-
-const estimatedPnl = computed(() => {
-    if (form.status !== 'closed') {
-        return null;
-    }
-
-    const entry = Number(form.entry_price);
-    const exit = Number(form.exit_price);
-    const volume = Number(form.volume);
-    const commission = Number(form.commission) || 0;
-    const swap = Number(form.swap) || 0;
-
-    if (!entry || !exit || !volume) {
-        return null;
-    }
-
-    if (currentSpec.value) {
-        const { tick_size, tick_value } = currentSpec.value;
-        const diff = form.type === 'buy' ? exit - entry : entry - exit;
-        const ticks = diff / tick_size;
-        const gross = ticks * tick_value * volume;
-        return gross - commission + swap;
-    }
-
-    // Fallback naive calculation
-    const naiveGross = form.type === 'buy'
-        ? (exit - entry) * volume
-        : (entry - exit) * volume;
-    return naiveGross - commission + swap;
-});
+    portfolioOptions,
+    symbolOptions,
+    currentSpec,
+    submitDisabled,
+    estimatedPnl,
+} = useTradeCreatePage(props);
 </script>
 
 <template>
@@ -236,7 +107,7 @@ const estimatedPnl = computed(() => {
                             id="trade-portfolio"
                             label="Portfolio"
                             v-model="form.portfolio_id"
-                            :options="portfolios.map(p => ({ value: p.id, label: p.name }))"
+                            :options="portfolioOptions"
                             :error="form.errors.portfolio_id"
                             required
                         />
