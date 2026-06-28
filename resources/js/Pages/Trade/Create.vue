@@ -11,6 +11,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/Common/InputError.vue';
 import FormInput from '@/Components/Common/FormInput.vue';
 import Select from '@/Components/Common/Select.vue';
+import Button from '@/Components/Common/Button.vue';
 import SymbolSelect from '@/Components/Domain/Trade/SymbolSelect.vue';
 import { useTradeCreatePage } from '@/Composables/useTradeCreatePage';
 
@@ -317,7 +318,7 @@ const {
                             </Link>
                             <Button
                                 type="submit"
-                                size="md"
+                                size="lg"
                                 :disabled="submitDisabled"
                                 :loading="form.processing"
                             >
