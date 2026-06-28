@@ -1,6 +1,6 @@
 <script setup>
 import FilterBar from '@/Components/Shared/FilterBar.vue';
-import { Link } from '@inertiajs/vue3';
+import Button from '@/Components/Common/Button.vue';
 import { DatabaseZap, Plus } from 'lucide-vue-next';
 
 defineProps({
@@ -48,7 +48,7 @@ defineEmits(['apply', 'reset']);
 
             <Button
                 :href="route('sync.index', { portfolio_id: portfolio.id })"
-                variant="outline"
+                variant="primary"
             >
                 MT5 Sync
             </Button>

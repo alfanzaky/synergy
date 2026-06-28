@@ -1,5 +1,6 @@
 <script setup>
 import Badge from '@/Components/Common/Badge.vue';
+import Button from '@/Components/Common/Button.vue';
 import Modal from '@/Components/Common/Modal.vue';
 import { useFormatter } from '@/Composables/useFormatter';
 import {
@@ -87,24 +88,26 @@ const statusIcon = (status) => {
                     </div>
 
                     <div class="flex shrink-0 items-center gap-2">
-                        <button
+                        <Button
                             type="button"
                             :disabled="!rawPayloadJson"
-                            class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-black uppercase tracking-widest text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                            variant="outline"
+                            size="md"
                             @click="emit('copy-raw-payload')"
                         >
                             <Check v-if="copiedPayload" class="h-4 w-4 text-emerald-500" />
                             <Clipboard v-else class="h-4 w-4" />
                             {{ copiedPayload ? 'Raw copied' : 'Copy raw JSON' }}
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button
                             type="button"
-                            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+                            variant="outline"
+                            size="icon"
                             @click="emit('close')"
                         >
                             <X class="h-4 w-4" />
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -127,32 +130,6 @@ const statusIcon = (status) => {
                 </div>
 
                 <div v-else class="space-y-5">
-                    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
-                                <Database class="h-3.5 w-3.5" /> Contract size
-                            </div>
-                            <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.contract_size) }}</p>
-                        </div>
-                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
-                                <Gauge class="h-3.5 w-3.5" /> Tick value
-                            </div>
-                            <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.tick_value) }}</p>
-                        </div>
-                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
-                                <Timer class="h-3.5 w-3.5" /> Volume step
-                            </div>
-                            <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.volume_step) }}</p>
-                        </div>
-                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-                            <div class="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-slate-400">
-                                <Coins class="h-3.5 w-3.5" /> Quote currency
-                            </div>
-                            <p class="mt-3 font-mono text-xl font-black text-slate-950 dark:text-white">{{ displayValue(selectedSpec.quote_currency) }}</p>
-                        </div>
-                    </div>
 
                     <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
                         <div class="space-y-5">
