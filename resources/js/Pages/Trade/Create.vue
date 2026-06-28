@@ -4,19 +4,17 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import { 
     ChevronLeft, 
     Clock3, 
-    LoaderCircle, 
     ShieldCheck, 
     BriefcaseBusiness,
     TrendingUp,
     TrendingDown,
-    DollarSign
 } from 'lucide-vue-next';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { useManualTradeForm } from '@/Composables/useManualTradeForm';
 import InputError from '@/Components/Common/InputError.vue';
-import InputLabel from '@/Components/Common/InputLabel.vue';
+import FormInput from '@/Components/Common/FormInput.vue';
+import Select from '@/Components/Common/Select.vue';
 import PrimaryButton from '@/Components/Common/PrimaryButton.vue';
-import TextInput from '@/Components/Common/TextInput.vue';
 import SymbolSelect from '@/Components/Domain/Trade/SymbolSelect.vue';
 
 const props = defineProps({
@@ -235,20 +233,18 @@ const estimatedPnl = computed(() => {
                 <fieldset :disabled="form.processing" class="space-y-5">
                     <!-- Row 1: Portfolio & Trade Status -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <InputLabel for="trade-portfolio" value="Portfolio" />
-                            <select
-                                id="trade-portfolio"
-                                v-model="form.portfolio_id"
-                                class="mt-2 block h-12 w-full rounded-2xl border-none bg-gray-50 px-4 text-sm font-semibold text-gray-900 transition-all focus:ring-2 dark:bg-slate-950 dark:text-white ring-1 ring-transparent hover:ring-gray-200 dark:hover:ring-slate-700 focus:ring-indigo-500/20"
-                                required
-                            >
-                                <option v-for="portfolio in portfolios" :key="portfolio.id" :value="portfolio.id">
-                                    {{ portfolio.name }}
-                                </option>
-                            </select>
-                            <InputError :message="form.errors.portfolio_id" />
-                        </div>
+                        <Select
+                            id="trade-portfolio"
+                            label="Portfolio"
+                            v-model="form.portfolio_id"
+                            :error="form.errors.portfolio_id"
+                            size="sm"
+                            required
+                        >
+                            <option v-for="portfolio in portfolios" :key="portfolio.id" :value="portfolio.id">
+                                {{ portfolio.name }}
+                            </option>
+                        </Select>
 
                         <div>
                             <InputLabel value="Trade Status" />
@@ -315,123 +311,106 @@ const estimatedPnl = computed(() => {
                             <InputError :message="form.errors.type" />
                         </div>
 
-                        <div>
-                            <InputLabel for="trade-volume" value="Volume" />
-                            <TextInput
-                                id="trade-volume"
-                                v-model="form.volume"
-                                type="text"
-                                inputmode="decimal"
-                                class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                placeholder="0.10"
-                                required
-                            />
-                            <InputError :message="form.errors.volume" />
-                        </div>
+                        <FormInput
+                            id="trade-volume"
+                            label="Volume"
+                            type="text"
+                            inputmode="decimal"
+                            v-model="form.volume"
+                            :error="form.errors.volume"
+                            placeholder="0.10"
+                            size="sm"
+                            required
+                        />
                     </div>
 
                     <!-- Row 3: Entry Price, Exit Price -->
                     <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'md:grid-cols-2' : 'md:grid-cols-1'">
-                        <div>
-                            <InputLabel for="trade-entry-price" value="Entry Price" />
-                            <TextInput
-                                id="trade-entry-price"
-                                v-model="form.entry_price"
-                                type="text"
-                                inputmode="decimal"
-                                class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                placeholder="2650.50"
-                                required
-                            />
-                            <InputError :message="form.errors.entry_price" />
-                        </div>
+                        <FormInput
+                            id="trade-entry-price"
+                            label="Entry Price"
+                            type="text"
+                            inputmode="decimal"
+                            v-model="form.entry_price"
+                            :error="form.errors.entry_price"
+                            placeholder="2650.50"
+                            size="sm"
+                            required
+                        />
 
-                        <div v-if="form.status === 'closed'">
-                            <InputLabel for="trade-exit-price" value="Exit Price" />
-                            <TextInput
-                                id="trade-exit-price"
-                                v-model="form.exit_price"
-                                type="text"
-                                inputmode="decimal"
-                                class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                placeholder="2660.00"
-                                required
-                            />
-                            <InputError :message="form.errors.exit_price" />
-                        </div>
+                        <FormInput
+                            v-if="form.status === 'closed'"
+                            id="trade-exit-price"
+                            label="Exit Price"
+                            type="text"
+                            inputmode="decimal"
+                            v-model="form.exit_price"
+                            :error="form.errors.exit_price"
+                            placeholder="2660.00"
+                            size="sm"
+                            required
+                        />
                     </div>
 
                     <!-- Row 3.5: Commission & Swap (Optional) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4" v-if="form.status === 'closed'">
-                        <div>
-                            <InputLabel for="trade-commission" value="Commission (Optional)" />
-                            <TextInput
-                                id="trade-commission"
-                                v-model="form.commission"
-                                type="text"
-                                inputmode="decimal"
-                                class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                placeholder="0.00"
-                            />
-                            <InputError :message="form.errors.commission" />
-                        </div>
-                        <div>
-                            <InputLabel for="trade-swap" value="Swap (Optional)" />
-                            <TextInput
-                                id="trade-swap"
-                                v-model="form.swap"
-                                type="text"
-                                inputmode="decimal"
-                                class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                placeholder="0.00"
-                            />
-                            <InputError :message="form.errors.swap" />
-                        </div>
+                        <FormInput
+                            id="trade-commission"
+                            label="Commission (Optional)"
+                            type="text"
+                            inputmode="decimal"
+                            v-model="form.commission"
+                            :error="form.errors.commission"
+                            placeholder="0.00"
+                            size="sm"
+                        />
+                        <FormInput
+                            id="trade-swap"
+                            label="Swap (Optional)"
+                            type="text"
+                            inputmode="decimal"
+                            v-model="form.swap"
+                            :error="form.errors.swap"
+                            placeholder="0.00"
+                            size="sm"
+                        />
                     </div>
 
                     <!-- Row 4: Opened At, Closed At -->
                     <div class="grid grid-cols-1 gap-4" :class="form.status === 'closed' ? 'md:grid-cols-2' : 'md:grid-cols-1'">
                         <div>
-                            <InputLabel for="trade-opened-at" value="Opened At" />
-                            <div class="relative">
-                                <TextInput
-                                    id="trade-opened-at"
-                                    v-model="form.opened_at"
-                                    type="datetime-local"
-                                    class="mt-2 h-12 rounded-2xl pl-4 pr-10 text-sm w-full"
-                                />
-                                <Clock3 class="pointer-events-none absolute right-4 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-500" />
-                            </div>
-                            <InputError :message="form.errors.opened_at" />
+                            <FormInput
+                                id="trade-opened-at"
+                                label="Opened At"
+                                type="datetime-local"
+                                v-model="form.opened_at"
+                                :error="form.errors.opened_at"
+                                size="sm"
+                            />
                         </div>
 
                         <div v-if="form.status === 'closed'">
-                            <InputLabel for="trade-closed-at" value="Closed At" />
-                            <div class="relative">
-                                <TextInput
-                                    id="trade-closed-at"
-                                    v-model="form.closed_at"
-                                    type="datetime-local"
-                                    class="mt-2 h-12 rounded-2xl pl-4 pr-10 text-sm w-full"
-                                />
-                                <Clock3 class="pointer-events-none absolute right-4 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-500" />
-                            </div>
-                            <InputError :message="form.errors.closed_at" />
+                            <FormInput
+                                id="trade-closed-at"
+                                label="Closed At"
+                                type="datetime-local"
+                                v-model="form.closed_at"
+                                :error="form.errors.closed_at"
+                                size="sm"
+                            />
                         </div>
                     </div>
 
                     <!-- Row 5: Notes -->
-                    <div>
-                        <InputLabel for="trade-notes" value="Notes (Optional)" />
-                        <textarea
-                            id="trade-notes"
-                            v-model="form.notes"
-                            rows="4"
-                            class="mt-2 block w-full rounded-2xl border-none bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 dark:bg-slate-950 dark:text-white dark:placeholder-slate-600 ring-1 ring-transparent hover:ring-gray-200 dark:hover:ring-slate-700 focus:ring-indigo-500/20"
-                            placeholder="Setup context, execution notes, or a reminder for the journal."
-                        ></textarea>
-                        <InputError :message="form.errors.notes" />
-                    </div>
+                    <FormInput
+                        id="trade-notes"
+                        label="Notes (Optional)"
+                        type="textarea"
+                        v-model="form.notes"
+                        :error="form.errors.notes"
+                        placeholder="Setup context, execution notes, or a reminder for the journal."
+                        rows="4"
+                    />
 
                     <!-- Fallback Estimate Warning -->
                     <div v-if="!currentSpec && form.symbol && form.status === 'closed'" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
@@ -469,29 +448,25 @@ const estimatedPnl = computed(() => {
                         </label>
 
                         <div v-if="form.pnl_overridden" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 dark:bg-slate-950 p-4 rounded-2xl">
-                            <div>
-                                <InputLabel for="trade-override-pnl" value="Final Net PnL" />
-                                <TextInput
-                                    id="trade-override-pnl"
-                                    v-model="form.profit_loss_override"
-                                    type="text"
-                                    inputmode="decimal"
-                                    class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                    placeholder="-150.50"
-                                />
-                                <InputError :message="form.errors.profit_loss_override" />
-                            </div>
-                            <div>
-                                <InputLabel for="trade-override-reason" value="Reason for Override" />
-                                <TextInput
-                                    id="trade-override-reason"
-                                    v-model="form.pnl_override_reason"
-                                    type="text"
-                                    class="mt-2 h-12 rounded-2xl px-4 text-sm"
-                                    placeholder="Slippage, split, partial close..."
-                                />
-                                <InputError :message="form.errors.pnl_override_reason" />
-                            </div>
+                            <FormInput
+                                id="trade-override-pnl"
+                                label="Final Net PnL"
+                                type="text"
+                                inputmode="decimal"
+                                v-model="form.profit_loss_override"
+                                :error="form.errors.profit_loss_override"
+                                placeholder="-150.50"
+                                size="sm"
+                            />
+                            <FormInput
+                                id="trade-override-reason"
+                                label="Reason for Override"
+                                type="text"
+                                v-model="form.pnl_override_reason"
+                                :error="form.errors.pnl_override_reason"
+                                placeholder="Slippage, split, partial close..."
+                                size="sm"
+                            />
                         </div>
                     </div>
                 </fieldset>
@@ -513,11 +488,11 @@ const estimatedPnl = computed(() => {
 
                         <PrimaryButton
                             type="submit"
-                            class="h-11 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold uppercase tracking-wider flex items-center gap-2"
+                            size="lg"
                             :disabled="submitDisabled"
+                            :loading="form.processing"
                         >
-                            <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                            <span>{{ form.processing ? 'Saving...' : (form.status === 'closed' ? 'Save Closed Trade' : 'Save Open Trade') }}</span>
+                            {{ form.processing ? 'Saving...' : (form.status === 'closed' ? 'Save Closed Trade' : 'Save Open Trade') }}
                         </PrimaryButton>
                     </div>
                 </div>
