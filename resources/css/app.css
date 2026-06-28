@@ -33,6 +33,24 @@
     textarea {
         font-family: inherit;
     }
+
+    /* Override Browser Autofill Yellow Background */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important; /* match bg-gray-50 */
+        -webkit-text-fill-color: #111827 !important; /* match text-gray-900 */
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .dark input:-webkit-autofill,
+    .dark input:-webkit-autofill:hover,
+    .dark input:-webkit-autofill:focus,
+    .dark input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #0f172a inset !important; /* match bg-slate-900 */
+        -webkit-text-fill-color: #ffffff !important;
+    }
 }
 
 /* Font preferences must beat Tailwind's font-sans/font-serif/font-mono utilities. */

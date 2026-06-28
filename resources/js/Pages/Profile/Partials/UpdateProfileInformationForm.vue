@@ -24,15 +24,15 @@ const form = useForm({
 
 <template>
     <section>
-        <header class="flex items-start gap-4 mb-8 pb-6 border-b border-gray-50 relative z-10">
-            <div class="p-3 bg-blue-50/50 rounded-2xl text-blue-600 transition-colors duration-300">
+        <header class="flex items-start gap-4 mb-8 pb-6 border-b border-gray-50 dark:border-slate-800/50 relative z-10">
+            <div class="p-3 bg-blue-50/50 dark:bg-blue-900/30 rounded-2xl text-blue-600 dark:text-blue-400 transition-colors duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div>
-                <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">
+                <h2 class="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                     Profile Details
                 </h2>
-                <p class="mt-1 text-sm text-gray-500 font-medium">
+                <p class="mt-1 text-sm text-gray-500 dark:text-slate-400 font-medium">
                     Update your account's profile information and email address.
                 </p>
             </div>
@@ -74,13 +74,13 @@ const form = useForm({
             </div>
 
             <div v-if="mustVerifyEmail && user.email_verified_at === null">
-                <p class="mt-2 text-sm text-gray-800">
+                <p class="mt-2 text-sm text-gray-800 dark:text-slate-300">
                     Your email address is unverified.
                     <Link
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        class="rounded-md text-sm text-gray-600 dark:text-slate-400 underline hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
                     >
                         Click here to re-send the verification email.
                     </Link>
@@ -105,7 +105,7 @@ const form = useForm({
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600"
+                        class="text-sm text-gray-600 dark:text-slate-400"
                     >
                         Saved.
                     </p>
